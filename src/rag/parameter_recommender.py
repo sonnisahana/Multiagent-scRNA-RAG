@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import hashlib
 from loguru import logger
 
 from src.schemas.config import PipelineConfig     # the frozen Member 1 <-> 2 contract
@@ -33,6 +34,7 @@ def _first_match(pattern: re.Pattern, hits: list[dict], upper: bool = False):
 
 def _claim(parameter: str, value, hit: dict) -> dict:
     """A citation-backed claim. Member 3's Verifier checks and re-scores these."""
+    passage = hit["text"]
     return {
         "parameter": parameter,
         "value": value,
@@ -40,6 +42,14 @@ def _claim(parameter: str, value, hit: dict) -> dict:
         "title": hit["title"],
         "tissue": hit.get("tissue", "general"),
         "snippet": hit["text"][:160],
+        "retrieval_score": hit.get("score"),
+        "evidence_id": hit.get("evidence_id"),
+        "document_id": hit.get("document_id"),
+        "pmcid": hit.get("pmcid"),
+        "doi": hit.get("doi"),
+        "year": hit.get("year"),
+        "source_passage": passage,
+        "source_passage_sha256": hashlib.sha256(passage.encode("utf-8")).hexdigest(),
         "confidence": "MED",     # default; Verifier upgrades to HIGH or downgrades
     }
 
@@ -94,6 +104,5 @@ def retrieve_alternative(parameter: str, tissue: str, exclude_pmids: set[str]) -
         if m:
             val = m.group(2) if (m.lastindex and m.lastindex >= 2 and m.group(2)) else m.group(1)
             caster = int if parameter == "n_pcs" else float
-            return {"parameter": parameter, "value": caster(val),
-                    "pmid": h["pmid"], "tissue": h.get("tissue", tissue)}
+            return _claim(parameter, caster(val), h)
     return None

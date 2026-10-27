@@ -18,6 +18,20 @@ class Claim:
     tissue: str = "general"   
     verified: bool = False
     confidence: str = "MED"          # HIGH / MED / LOW
+    # Optional retrieval/evidence provenance. Defaults preserve the original
+    # positional constructor and allow legacy callers to remain unchanged.
+    pmcid: str | None = None
+    doi: str | None = None
+    title: str | None = None
+    year: int | None = None
+    snippet: str | None = None
+    retrieval_score: float | None = None
+    evidence_id: str | None = None
+    document_id: str | None = None
+    source_passage: str | None = None
+    source_passage_sha256: str | None = None
+    evidence_outcome: str | None = None
+    evidence_detail: dict[str, Any] = field(default_factory=dict)
 
     def downgrade(self) -> None:
         order = ["HIGH", "MED", "LOW"]
@@ -48,6 +62,8 @@ class PipelineState:
     accumulating results at each step."""
     input_path: str
     config: PipelineConfig = field(default_factory=PipelineConfig)
+    proposed_config: PipelineConfig | None = None
+    trusted_config: PipelineConfig | None = None
     adata: Any = None                        # the AnnData (filled by DataAgent)
     tissue: str = "general"
     disease: str = ""
@@ -58,6 +74,10 @@ class PipelineState:
 
     retry_count: dict[str, int] = field(default_factory=dict)   # per-agent retry tally
     max_retries: int = 2
+
+    def __post_init__(self) -> None:
+        if self.trusted_config is None:
+            self.trusted_config = self.config.model_copy(deep=True)
 
     def log_event(self, agent: str, action: str, detail: Any = None) -> None:
         self.log.append({"t": round(time.time(), 3), "agent": agent,
@@ -77,6 +97,10 @@ class PipelineState:
             "tissue": self.tissue,
             "config": cfg_dict,
             "claims": [{"parameter": c.parameter, "value": c.value, "pmid": c.pmid,
+                        "pmcid": c.pmcid, "doi": c.doi, "title": c.title,
+                        "retrieval_score": c.retrieval_score, "evidence_id": c.evidence_id,
+                        "document_id": c.document_id, "evidence_outcome": c.evidence_outcome,
+                        "evidence_detail": c.evidence_detail,
                         "verified": c.verified, "confidence": c.confidence}
                        for c in self.claims],
             "annotations": [{"cluster": a.cluster_id, "cell_type": a.cell_type,

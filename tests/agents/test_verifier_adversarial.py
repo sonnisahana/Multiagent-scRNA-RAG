@@ -1,12 +1,17 @@
 # tests/agents/test_verifier_adversarial.py — NFR-06: 20-claim adversarial set (Member 3)
+from unittest.mock import patch
+
 from src.schemas.state import PipelineState, Claim
 from src.agents.verifier_agent import VerifierAgent
+
+_RETRIEVE_ALTERNATIVE = "src.rag.parameter_recommender.retrieve_alternative"
 
 
 def _run(claims):
     s = PipelineState(input_path="x", tissue="PBMC")
     s.claims = claims
-    return VerifierAgent().run(s)
+    with patch(_RETRIEVE_ALTERNATIVE, return_value=None):
+        return VerifierAgent().run(s)
 
 
 # 20 deliberately-wrong claims across the three failure modes the Verifier checks:

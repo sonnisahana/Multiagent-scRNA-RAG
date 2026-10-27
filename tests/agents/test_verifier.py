@@ -1,10 +1,15 @@
+from unittest.mock import patch
+
 from src.schemas.state import PipelineState, Claim
 from src.agents.verifier_agent import VerifierAgent
+
+_RETRIEVE_ALTERNATIVE = "src.rag.parameter_recommender.retrieve_alternative"
 
 def _run(claims):
     s = PipelineState(input_path="x", tissue="PBMC")
     s.claims = claims
-    return VerifierAgent().run(s)
+    with patch(_RETRIEVE_ALTERNATIVE, return_value=None):
+        return VerifierAgent().run(s)
 
 def test_good_claim_verified():
     s = _run([Claim("resolution", 0.5, pmid="123")])
@@ -32,7 +37,8 @@ def test_context_mismatch_caught():
     from src.agents.verifier_agent import VerifierAgent
     s = PipelineState(input_path="x", tissue="PBMC")
     s.claims = [Claim("resolution", 0.5, pmid="1", tissue="tumor")]
-    VerifierAgent().run(s)
+    with patch(_RETRIEVE_ALTERNATIVE, return_value=None):
+        VerifierAgent().run(s)
     assert not s.claims[0].verified          # wrong tissue -> not verified
 
 def test_context_general_passes():
@@ -48,6 +54,8 @@ def test_fr08_attempts_alternative_on_failure():
     from src.agents.verifier_agent import VerifierAgent
     s = PipelineState(input_path="x", tissue="PBMC")
     s.claims = [Claim("resolution", 99.0, pmid="bad", tissue="PBMC")]
-    VerifierAgent().run(s)
+    with patch(_RETRIEVE_ALTERNATIVE, return_value=None) as mock_alternative:
+        VerifierAgent().run(s)
     # proof the retry/alternative path executed
     assert any(e["action"] == "claim_failed_retrying" for e in s.log)
+    mock_alternative.assert_called_once()

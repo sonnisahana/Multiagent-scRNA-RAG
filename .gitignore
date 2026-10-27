@@ -13,3 +13,9 @@ data/*
 !data/kb/
 !data/.gitkeep
 scratch.py
+.venv/
+.env
+.env.*
+.pytest_stage*/
+benchmarks/controlled_runs/
+benchmarks/analysis_outputs/

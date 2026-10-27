@@ -1,0 +1,28 @@
+{
+  "dataset_id": "pbmc12k_scvi_tools",
+  "display_name": "PBMC-12k (scvi-tools pbmc_dataset)",
+  "canonical_source_path": "data/raw/zheng68k/zheng68k_full.h5ad",
+  "historical_path_note": "The source path is preserved for reproducibility; this file is PBMC-12k, not full Zheng68k.",
+  "sha256": "791bec985097756a2e3b646d09f5a6a8b26d5891eb1d6fd0bda36d052def8386",
+  "expected_shape": [11990, 3346],
+  "label_column": "str_labels",
+  "ground_truth_columns": ["labels", "str_labels"],
+  "ground_truth_uns_keys": ["cell_types"],
+  "expected_labels": [
+    "B cells",
+    "CD14+ Monocytes",
+    "CD4 T cells",
+    "CD8 T cells",
+    "Dendritic Cells",
+    "FCGR3A+ Monocytes",
+    "Megakaryocytes",
+    "NK cells",
+    "Other"
+  ],
+  "gene_id_namespace": "Ensembl GRCh38",
+  "expected_mitochondrial_gene_count": 0,
+  "mitochondrial_qc": {
+    "available": false,
+    "reason": "The supplied 3346-gene matrix contains no mitochondrial genes, including after Ensembl-to-symbol mapping."
+  }
+}

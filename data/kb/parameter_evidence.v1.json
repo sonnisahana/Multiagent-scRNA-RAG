@@ -1,0 +1,51 @@
+{
+  "manifest_version": "1.0",
+  "description": "Offline parameter evidence. Records fail closed unless bibliography and exact applicability are explicitly verified.",
+  "records": [
+    {
+      "evidence_id": "pmc13328136-resolution-0.8-methods",
+      "document_id": "PMC13328136",
+      "pmid": "42105147",
+      "pmcid": "PMC13328136",
+      "doi": "10.1007/s10875-026-02027-9",
+      "title": "Tofacitinib as a Successful Treatment for Hyper-IgE Syndrome and Autoimmunity Associated with Constitutive Activation of JAK3",
+      "year": 2026,
+      "journal": "Journal of Clinical Immunology",
+      "publication_date": "2026-05-09",
+      "bibliography": {
+        "status": "conflict",
+        "authority_id": "untrusted-local-pmc-corpus",
+        "reference": null,
+        "sha256": null,
+        "note": "The corpus field called pmid contains the PMC numeric identifier 13328136, while the locally stored XML reports PMID 42105147 and PMCID PMC13328136. No independent authoritative snapshot is present."
+      },
+      "source_document": {
+        "reference": "corpus.jsonl",
+        "sha256": "7423930360f211639acb4984b50e3159b1ce58f10523bfb98d62bd617bb51274"
+      },
+      "passage": "The top 2,000 variable genes and the first 12 PCs selected by Seurat were utilized for unsupervised clustering analysis. Harmony was applied after principal component analysis (PCA) based on the sample. Subsequently, Uniform Manifold Approximation and Projection (UMAP) was performed in the “harmony space,” followed by clustering with a resolution set to 0.8 to identify clusters.",
+      "passage_sha256": "68b9fc75e82363875b50b9a4e11e7066061919ce88f73f3c4c58ab21f4f10e1b",
+      "passage_location": {
+        "kind": "jsonl_field_chars",
+        "line_index": 45,
+        "field": "text",
+        "start_char": 19623,
+        "end_char": 20004,
+        "description": "Methods passage in the decoded text field of corpus.jsonl record 46"
+      },
+      "parameter": "resolution",
+      "value": 0.8,
+      "value_range": null,
+      "tissue": "PBMC",
+      "method": "seurat",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 12
+      },
+      "applicability": "related_only",
+      "review_status": "unreviewed",
+      "contradiction": false,
+      "manifest_version": "1.0"
+    }
+  ]
+}
