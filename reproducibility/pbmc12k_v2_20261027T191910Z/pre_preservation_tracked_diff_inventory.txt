@@ -1,0 +1,16 @@
+﻿M	.gitignore
+M	benchmarks/results/accuracy_benchmark_pbmc12k.json
+M	benchmarks/results/ari_summary.png
+M	benchmarks/results/benchmark_full.csv
+M	benchmarks/results/runtime_summary.png
+M	scratch.py
+M	src/agents/parameter_agent.py
+M	src/agents/verifier_agent.py
+M	src/benchmarks/run_benchmarks.py
+M	src/io/readers.py
+M	src/rag/parameter_recommender.py
+M	src/schemas/config.py
+M	src/schemas/state.py
+M	tests/agents/test_state.py
+M	tests/agents/test_verifier.py
+M	tests/agents/test_verifier_adversarial.py

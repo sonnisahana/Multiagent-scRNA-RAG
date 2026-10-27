@@ -1,0 +1,32 @@
+﻿[
+    {
+        "name":  "HF_HUB_OFFLINE",
+        "present":  false,
+        "value_redacted":  true
+    },
+    {
+        "name":  "TRANSFORMERS_OFFLINE",
+        "present":  false,
+        "value_redacted":  true
+    },
+    {
+        "name":  "TOKENIZERS_PARALLELISM",
+        "present":  false,
+        "value_redacted":  true
+    },
+    {
+        "name":  "OMP_NUM_THREADS",
+        "present":  false,
+        "value_redacted":  true
+    },
+    {
+        "name":  "MKL_NUM_THREADS",
+        "present":  false,
+        "value_redacted":  true
+    },
+    {
+        "name":  "OPENBLAS_NUM_THREADS",
+        "present":  false,
+        "value_redacted":  true
+    }
+]

@@ -1,0 +1,7 @@
+﻿"path","size_bytes","sha256","classification"
+"data/raw/zheng68k/zheng68k_full.h5ad","50422982","791bec985097756a2e3b646d09f5a6a8b26d5891eb1d6fd0bda36d052def8386","dataset_verified_by_checksum_not_copied"
+"data/kb/corpus.jsonl","49144826","7423930360f211639acb4984b50e3159b1ce58f10523bfb98d62bd617bb51274","scientific_input_verified_by_checksum"
+"data/kb/ensembl_to_symbol_grch38.tsv","840938","920b9e836ae82aeabe5b95932ac8a7795c6f03decff45381749e1e3cdad1f1fa","scientific_input_verified_by_checksum"
+"data/kb/parameter_evidence.v1.json","2324","b72f4d9775a9d94a0176fad3878ae75d2d2ec3789f5ad42f3f76a552d12b8ba0","scientific_input_verified_by_checksum"
+"data/kb/kb1_index/kb1.faiss","17281581","c485fd23247dae8684e4a820394cf9bd911541813fa96c566d42e70aff6c5fab","retrieval_asset_verified_by_checksum_not_copied"
+"data/kb/kb1_index/kb1_meta.json","63846802","d0170d2034fc01db857a898ec54462d531a274998d851c0fa035751949516520","retrieval_asset_verified_by_checksum_not_copied"

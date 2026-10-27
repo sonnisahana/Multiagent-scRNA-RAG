@@ -1,0 +1,28 @@
+﻿## feat/m4-app...origin/feat/m4-app
+ M .gitignore
+ M benchmarks/results/accuracy_benchmark_pbmc12k.json
+ M benchmarks/results/ari_summary.png
+ M benchmarks/results/benchmark_full.csv
+ M benchmarks/results/runtime_summary.png
+ M scratch.py
+ M src/agents/parameter_agent.py
+ M src/agents/verifier_agent.py
+ M src/benchmarks/run_benchmarks.py
+ M src/io/readers.py
+ M src/rag/parameter_recommender.py
+ M src/schemas/config.py
+ M src/schemas/state.py
+ M tests/agents/test_state.py
+ M tests/agents/test_verifier.py
+ M tests/agents/test_verifier_adversarial.py
+?? benchmarks/manifests/
+?? data/kb/parameter_evidence.v1.json
+?? reproducibility/
+?? src/benchmarks/pbmc12k_preparation.py
+?? src/benchmarks/pbmc12k_three_arm.py
+?? src/benchmarks/verified_rag_resolution_ablation.py
+?? src/rag/evidence.py
+?? tests/agents/conftest.py
+?? tests/agents/test_evidence_verification.py
+?? tests/agents/test_verifier_config.py
+?? tests/benchmarks/
