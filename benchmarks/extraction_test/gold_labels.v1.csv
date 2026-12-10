@@ -1,8 +1,8 @@
 ﻿passage_id,gold_resolution,label_note,labeler
 c731f5f2cc7,0.1,,Claude (AI)
 c639961755f,0.4,,Claude (AI)
-c2bdafed557,null,"range explored, final not stated",Claude (AI)
-c02ce426d93,null,range 0.3-0.5 only,Claude (AI)
+c2bdafed557,null,"range explored, final not stated",Claude (AI); checked by Sahana 2026-12-10
+c02ce426d93,null,range 0.3-0.5 only,Claude (AI); checked by Sahana 2026-12-10
 c20a59985e3,0.8,,Claude (AI)
 c50a5835bff,0.2,,Claude (AI)
 c379ef009c7,0.2,,Claude (AI)
@@ -22,9 +22,9 @@ c7eafc9884c,0.1,,Claude (AI)
 ceb41b68eaf,0.4,,Claude (AI)
 c6f8e37ca03,0.5,,Claude (AI)
 c67342ccd79,0.35,selected value; 0.05-1.2 is the explored range,Claude (AI)
-c8f6026d491,null,range explored,Claude (AI)
+c8f6026d491,null,range explored,Claude (AI); checked by Sahana 2026-12-10
 c57e61a589b,0.1,,Claude (AI)
-cc165e1b17c,null,no value,Claude (AI)
+cc165e1b17c,null,no value,Claude (AI); checked by Sahana 2026-12-10
 cdac58b0ac9,0.001,written 1 x 10^-3,Claude (AI)
 c486f37decc,0.9,,Claude (AI)
 c61ea66f91c,0.8,,Claude (AI)
@@ -35,18 +35,18 @@ cd5d2dacc48,0.5,,Claude (AI)
 c8e26970082,0.1,,Claude (AI)
 c7cc23cf9ac,0.1;0.2,cluster vs subcluster wording ambiguous,Claude (AI)
 ceb33fc734a,0.4,,Claude (AI)
-c0a204ae688,null,multiple resolutions assessed,Claude (AI)
+c0a204ae688,null,multiple resolutions assessed,Claude (AI); checked by Sahana 2026-12-10
 c2d0ae6061f,0.5,main (full dataset); 0.2 is a subset,Claude (AI)
 c0d8a71a0d6,0.3,,Claude (AI)
-cdb52e9aac7,null,0.85 is an ARI threshold,Claude (AI)
-c79b4b2765f,null,search range,Claude (AI)
-c1e27a7e807,null,range,Claude (AI)
+cdb52e9aac7,null,0.85 is an ARI threshold,Claude (AI); checked by Sahana 2026-12-10
+c79b4b2765f,null,search range,Claude (AI); checked by Sahana 2026-12-10
+c1e27a7e807,null,range,Claude (AI); checked by Sahana 2026-12-10
 c6b9431b466,0.5,,Claude (AI)
 c212377657b,0.3,,Claude (AI)
 c9b7d074957,1,,Claude (AI)
 cdfec49cf92,3.0,,Claude (AI)
 c1394320136,0.5,,Claude (AI)
-cd6e2de8799,null,range,Claude (AI)
+cd6e2de8799,null,range,Claude (AI); checked by Sahana 2026-12-10
 c6759390c6a,0.5,,Claude (AI)
 cc6144f7604,1.0,,Claude (AI)
 cf786ed720b,0.6,,Claude (AI)
@@ -61,11 +61,11 @@ c1bc6da8b34,1,,Claude (AI)
 c057afa85c5,1;1.05;0.82;1.3;0.7;0.5;1.2,parallel per-species values,Claude (AI)
 c4bef8828e0,0.65;0.35,parallel,Claude (AI)
 c996ad4cb01,0.65;0.35,parallel,Claude (AI)
-c5e324bacea,null,range,Claude (AI)
-cdb0a6c5fa9,null,range,Claude (AI)
-c6e9bd26bff,null,hypothetical example,Claude (AI)
+c5e324bacea,null,range,Claude (AI); checked by Sahana 2026-12-10
+cdb0a6c5fa9,null,range,Claude (AI); checked by Sahana 2026-12-10
+c6e9bd26bff,null,hypothetical example,Claude (AI); checked by Sahana 2026-12-10
 cd6bb37fc93,0.35;0.5,parallel datasets,Claude (AI)
-cce9cad4b06,null,range,Claude (AI)
+cce9cad4b06,null,range,Claude (AI); checked by Sahana 2026-12-10
 c7ebe59e105,1,,Claude (AI)
 c10b578f711,0.3,,Claude (AI)
 c1a6e15a82c,0.5,,Claude (AI)
@@ -78,11 +78,11 @@ c3d2780dbee,0.35,,Claude (AI)
 c30558b5591,0.6,,Claude (AI)
 cf2dc7c5ae3,0.6,,Claude (AI)
 cacdbc78afa,1.5,,Claude (AI)
-cc572c1b4c9,null,range,Claude (AI)
+cc572c1b4c9,null,range,Claude (AI); checked by Sahana 2026-12-10
 c48741e7083,0.3,,Claude (AI)
 c66278859d6,0.05,,Claude (AI)
 c1cde8ebd10,0.4,,Claude (AI)
-c18e5d1b8c8,null,range,Claude (AI)
+c18e5d1b8c8,null,range,Claude (AI); checked by Sahana 2026-12-10
 c13edefee32,0.5,,Claude (AI)
 c455f7fae68,0.1,,Claude (AI)
 c04ca298fe4,0.1,,Claude (AI)
@@ -94,16 +94,16 @@ cde2164d3e5,0.2,,Claude (AI)
 c1e504e72e1,0.54,,Claude (AI)
 cbc9e06a28c,0.4,,Claude (AI)
 cdaa0aada53,0.4,,Claude (AI)
-c27a23c8371,null,range,Claude (AI)
+c27a23c8371,null,range,Claude (AI); checked by Sahana 2026-12-10
 c6299542f73,0.08,,Claude (AI)
 c8022bf4bde,0.5,,Claude (AI)
 c0e12f21649,1,,Claude (AI)
-c24b5cab92f,null,"several values, final not stated",Claude (AI)
+c24b5cab92f,null,"several values, final not stated",Claude (AI); checked by Sahana 2026-12-10
 cc85b8c5392,1.0,,Claude (AI)
 c6562c5bc06,0.8,,Claude (AI)
 cc6fb4ba376,1.5,,Claude (AI)
 c23b505eb5a,0.4,,Claude (AI)
-ca294d9a45d,null,range,Claude (AI)
+ca294d9a45d,null,range,Claude (AI); checked by Sahana 2026-12-10
 c11a4fbb35e,1.0,main; 1.5 is for subtypes,Claude (AI)
 cc604d19722,0.5,,Claude (AI)
 cb3c7b7bfe8,0.5,,Claude (AI)
@@ -128,16 +128,16 @@ c9b33cb6b4e,0.5,,Claude (AI)
 c4908507402,0.8,"spatial spots, still a clustering resolution",Claude (AI)
 cf71b5abcd1,1.2,,Claude (AI)
 c8c5bb0aed5,0.8,,Claude (AI)
-c6159ab398e,null,range,Claude (AI)
+c6159ab398e,null,range,Claude (AI); checked by Sahana 2026-12-10
 c4c563a27ab,0.3,,Claude (AI)
 ca4c714d92c,0.3,,Claude (AI)
 c1c3454d20a,0.1,,Claude (AI)
 c3e1c238ccb,0.6,,Claude (AI)
-ce14a7b9b4b,null,upper bound only,Claude (AI)
+ce14a7b9b4b,null,upper bound only,Claude (AI); checked by Sahana 2026-12-10
 cf5659488d8,1.25,main; 0.15-0.6 subclustering range,Claude (AI)
 c9376931149,0.5,,Claude (AI)
 c13d8b66830,0.05,,Claude (AI)
-c57d3da4fc0,null,"values tested, final not stated",Claude (AI)
+c57d3da4fc0,null,"values tested, final not stated",Claude (AI); checked by Sahana 2026-12-10
 cd0c3e18a5b,0.5,,Claude (AI)
 cd5f5ef62f1,0.075,,Claude (AI)
 c9d08d5e326,1,,Claude (AI)
@@ -152,53 +152,53 @@ c5e5a7709c2,0.8,,Claude (AI)
 ce2162e2705,0.6,,Claude (AI)
 ca970a6ff8b,0.4,,Claude (AI)
 c22acefe843,1.2,,Claude (AI)
-nc40aad6601,null,negative: no clustering resolution stated,Claude (AI)
-na2d2d4a12c,null,negative: no clustering resolution stated,Claude (AI)
-ndada9d9187,null,negative: no clustering resolution stated,Claude (AI)
-nc5fa75baa4,null,negative: no clustering resolution stated,Claude (AI)
-n9e8395527d,null,negative: no clustering resolution stated,Claude (AI)
-ne244a96597,null,negative: no clustering resolution stated,Claude (AI)
-n6d582a8a26,null,negative: no clustering resolution stated,Claude (AI)
-ne05a501d29,null,negative: no clustering resolution stated,Claude (AI)
-neb41dc66c0,null,negative: no clustering resolution stated,Claude (AI)
-n4b289219f2,null,negative: no clustering resolution stated,Claude (AI)
-n551d48ce92,null,negative: no clustering resolution stated,Claude (AI)
-n4d32ca05fc,null,negative: no clustering resolution stated,Claude (AI)
-nedb84c9c87,null,negative: no clustering resolution stated,Claude (AI)
-n2d0c829bcc,null,negative: no clustering resolution stated,Claude (AI)
-n44f2ebd413,null,negative: no clustering resolution stated,Claude (AI)
-nbba890c288,null,negative: no clustering resolution stated,Claude (AI)
-nb93207baf9,null,negative: no clustering resolution stated,Claude (AI)
-ne8e9cd84e0,null,negative: no clustering resolution stated,Claude (AI)
+nc40aad6601,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+na2d2d4a12c,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+ndada9d9187,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nc5fa75baa4,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n9e8395527d,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+ne244a96597,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n6d582a8a26,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+ne05a501d29,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+neb41dc66c0,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n4b289219f2,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n551d48ce92,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n4d32ca05fc,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nedb84c9c87,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n2d0c829bcc,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n44f2ebd413,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nbba890c288,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nb93207baf9,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+ne8e9cd84e0,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
 n75d32e27f1,0.5,"negative pool, but states a resolution parameter of 0.5",Claude (AI)
-n964dede753,null,negative: no clustering resolution stated,Claude (AI)
-n800b0b1301,null,negative: no clustering resolution stated,Claude (AI)
-n7b1ebdbc1a,null,negative: no clustering resolution stated,Claude (AI)
-ne3c7cc1e28,null,negative: no clustering resolution stated,Claude (AI)
-n9e98081474,null,negative: no clustering resolution stated,Claude (AI)
-n9d67c8bff7,null,negative: no clustering resolution stated,Claude (AI)
-nfcac3520b0,null,negative: no clustering resolution stated,Claude (AI)
-n3a4ab6cdb0,null,negative: no clustering resolution stated,Claude (AI)
-n134550182a,null,negative: no clustering resolution stated,Claude (AI)
-n9edb576e86,null,negative: no clustering resolution stated,Claude (AI)
-n5bc7165989,null,negative: no clustering resolution stated,Claude (AI)
-nff6bef1f22,null,negative: no clustering resolution stated,Claude (AI)
-nebbaf1f194,null,negative: no clustering resolution stated,Claude (AI)
-n3620125ae0,null,negative: no clustering resolution stated,Claude (AI)
-n447d146b0b,null,negative: no clustering resolution stated,Claude (AI)
-n939304c135,null,negative: no clustering resolution stated,Claude (AI)
-n2a63efc992,null,negative: no clustering resolution stated,Claude (AI)
-n1cd45b6dfe,null,negative: no clustering resolution stated,Claude (AI)
-nc1df946745,null,negative: no clustering resolution stated,Claude (AI)
-n4fe30a2f91,null,negative: no clustering resolution stated,Claude (AI)
-nb9d1b1c349,null,negative: no clustering resolution stated,Claude (AI)
-n20940b852f,null,negative: no clustering resolution stated,Claude (AI)
-n31f1d9bce4,null,negative: no clustering resolution stated,Claude (AI)
-nde1a3d1a1d,null,negative: no clustering resolution stated,Claude (AI)
-ncd4752a78d,null,negative: no clustering resolution stated,Claude (AI)
-nfb378c14de,null,negative: no clustering resolution stated,Claude (AI)
-nef67409158,null,negative: no clustering resolution stated,Claude (AI)
-n88979882ef,null,negative: no clustering resolution stated,Claude (AI)
-n61cd9c6741,null,negative: no clustering resolution stated,Claude (AI)
-n2794580dea,null,negative: no clustering resolution stated,Claude (AI)
-nf986717695,null,negative: no clustering resolution stated,Claude (AI)
+n964dede753,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n800b0b1301,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n7b1ebdbc1a,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+ne3c7cc1e28,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n9e98081474,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n9d67c8bff7,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nfcac3520b0,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n3a4ab6cdb0,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n134550182a,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n9edb576e86,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n5bc7165989,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nff6bef1f22,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nebbaf1f194,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n3620125ae0,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n447d146b0b,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n939304c135,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n2a63efc992,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n1cd45b6dfe,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nc1df946745,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n4fe30a2f91,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nb9d1b1c349,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n20940b852f,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n31f1d9bce4,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nde1a3d1a1d,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+ncd4752a78d,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nfb378c14de,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nef67409158,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n88979882ef,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n61cd9c6741,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+n2794580dea,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10
+nf986717695,null,negative: no clustering resolution stated,Claude (AI); checked by Sahana 2026-12-10

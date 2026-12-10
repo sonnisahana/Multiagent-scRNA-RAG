@@ -2,7 +2,7 @@
 
 `passages.v1.csv`: 203 passages, the 153 review-sheet sentences that state a clustering resolution plus
 50 distractors drawn with a fixed seed (`scripts/build_extraction_passages.py`). `gold_labels.v1.csv`:
-correct answer per passage, labelled by Claude (AI) under rules fixed before labelling:
+correct answer per passage, labelled by Claude (AI) under rules fixed before labelling; all 70 "no value" labels were then checked by a team member (Sahana, 2026-12-10, `null_label_check.v1.csv`), with no changes. Rules:
 one value used → that value; main and subclustering in one passage → the main value; parallel values
 for different datasets → any of them; range explored without a final value → null; non-clustering
 "resolution" → null. 133 passages have a value, 70 are null. Frozen in git before any run (`dbd8eb1`).
