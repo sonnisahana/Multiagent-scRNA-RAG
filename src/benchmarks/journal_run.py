@@ -57,6 +57,17 @@ DATASETS: dict[str, dict[str, Any]] = {
     "ts_lung": {"manifest": "benchmarks/manifests/ts_lung.json", "tissue": "lung"},
     "ts_bone_marrow": {"manifest": "benchmarks/manifests/ts_bone_marrow.json", "tissue": "bone_marrow"},
 }
+# Held-out datasets for the exploratory arms (PROTOCOL.md section 10); not part of the frozen run.
+HELDOUT: dict[str, dict[str, Any]] = {
+    "he_blood": {"manifest": "benchmarks/manifests/heldout/he_blood.json", "tissue": "PBMC"},
+    "lawlor": {"manifest": "benchmarks/manifests/heldout/lawlor.json", "tissue": "pancreas"},
+    "segerstolpe": {"manifest": "benchmarks/manifests/heldout/segerstolpe.json", "tissue": "pancreas"},
+}
+HELDOUT_OUT_ROOT = ROOT / "benchmarks/heldout_runs"
+
+
+def _spec(dataset_id: str) -> dict[str, Any]:
+    return DATASETS[dataset_id] if dataset_id in DATASETS else HELDOUT[dataset_id]
 
 
 def _sha_text(value: Any) -> str:
@@ -66,7 +77,7 @@ def _sha_text(value: Any) -> str:
 # ---------------------------------------------------------------- loading + preprocessing
 def load_dataset(dataset_id: str) -> tuple[ad.AnnData, pd.Series, dict[str, Any]]:
     """Counts without labels, labels (same cell order), and the QC rule to apply."""
-    spec = DATASETS[dataset_id]
+    spec = _spec(dataset_id)
     if dataset_id == "baron":
         from src.benchmarks.gate2 import BARON_EXPERIMENT_GLOB
         import glob
@@ -121,7 +132,8 @@ def _valid(value: Any) -> bool:
 def rag_arms(tissue: str, dataset_id: str) -> dict[str, dict[str, Any]]:
     from src.benchmarks.pbmc12k_three_arm import build_three_arm_configs
     setup = build_three_arm_configs(PipelineConfig(), tissue=tissue)
-    decisions = json.loads((ROOT / "benchmarks/router/decisions.v2.json").read_text(encoding="utf-8"))
+    name = "decisions.v2.json" if dataset_id in DATASETS else "decisions_heldout.v1.json"
+    decisions = json.loads((ROOT / "benchmarks/router" / name).read_text(encoding="utf-8"))
     decision = decisions["decisions"][dataset_id]
     a2 = float(setup.verified_rag_config.resolution)
     return {
@@ -222,7 +234,7 @@ def run_dataset(dataset_id: str, seeds=SEEDS, out_root: Path = OUT_ROOT, check_l
     timings: dict[str, float] = {}
     if check_lock:
         verify_lock()
-    spec = DATASETS[dataset_id]
+    spec = _spec(dataset_id)
     adata, labels, load_info = load_dataset(dataset_id)
     graph, prep = preprocess(adata, load_info["qc"], PipelineConfig())
     labels = labels.loc[graph.obs_names]
@@ -282,12 +294,14 @@ def run_dataset(dataset_id: str, seeds=SEEDS, out_root: Path = OUT_ROOT, check_l
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("datasets", nargs="+", choices=list(DATASETS) + ["all"])
+    ap.add_argument("datasets", nargs="+", choices=list(DATASETS) + list(HELDOUT) + ["all"])
     ap.add_argument("--seeds", type=int, default=len(SEEDS))
     args = ap.parse_args()
     ids = list(DATASETS) if "all" in args.datasets else args.datasets
     for ds in ids:
-        res = run_dataset(ds, seeds=tuple(range(args.seeds)))
+        held = ds in HELDOUT
+        res = run_dataset(ds, seeds=tuple(range(args.seeds)), out_root=HELDOUT_OUT_ROOT if held else OUT_ROOT,
+                          check_lock=not held)
         print(f"\n== {ds} -> {res.out_dir}")
         for arm, s in res.summary.items():
             print(f"  {arm}: res {s['resolution']:<5} ARI {s['mean_ari']:.3f} ± {s['sd_ari']:.3f}  "

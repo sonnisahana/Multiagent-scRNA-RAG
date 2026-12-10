@@ -1,0 +1,43 @@
+{
+ "dataset_id": "lawlor",
+ "display_name": "Lawlor et al. 2017 human islets (Fluidigm C1)",
+ "doi": "10.1101/gr.212720.116",
+ "role": "held-out (exploratory)",
+ "canonical_source_path": "data/raw/heldout/lawlor/lawlor.h5ad",
+ "sha256": "232f409debb1ddb3210e9d3f5cfeede8d4303ef56503b6fc2c26f3a2e3af640a",
+ "tissue_query": "pancreas",
+ "label_column": "label",
+ "raw_counts": false,
+ "mitochondrial_qc": {
+  "available": false,
+  "reason": "0 MT- genes in the matrix."
+ },
+ "expected_shape": [
+  617,
+  26616
+ ],
+ "cells_in_source": 638,
+ "expected_label_counts": {
+  "Beta": 264,
+  "Alpha": 239,
+  "Ductal": 28,
+  "Delta": 25,
+  "Acinar": 24,
+  "Stellate": 19,
+  "Gamma/PP": 18
+ },
+ "source": {
+  "export_info": [
+   "scRNAseq 2.26.0",
+   "R R version 4.6.1 (2026-06-24 ucrt)",
+   "dim 26616 x 638",
+   "label_column cell type"
+  ],
+  "source_files_sha256": {
+   "cells.csv": "75c4a66a846a65b5fec8d729aa5df824f6058bbc7d5b071e3907ed78730a544d",
+   "export_info.txt": "0684cabcb4ed4061da82f50bc9cc1392709392314ec4cb0df6ca14f59bda85e3",
+   "genes.csv": "1ba5d6eb437ebd955dce9afbcdb2a214688a341474ecaf812ce529462808939d",
+   "matrix.mtx": "5b30ca507864f3e7602801ffa46a416b3d9a0fa0de066b70e3a771332f545da6"
+  }
+ }
+}

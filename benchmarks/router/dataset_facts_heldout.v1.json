@@ -1,0 +1,6 @@
+{
+ "_note": "Pre-clustering facts for the held-out datasets (exploratory arms, PROTOCOL.md section 10). Written 2026-12-10 before any run on these datasets. No labels or label counts.",
+ "he_blood": {"tissue": "PBMC", "species": "human", "sample": "peripheral blood cells from a healthy adult organ donor (He et al. adult human cell atlas)", "platform": "10x Chromium 3'", "n_cells": 1407},
+ "lawlor": {"tissue": "pancreas", "species": "human", "sample": "pancreatic islet cells from non-diabetic and type 2 diabetic organ donors", "platform": "Fluidigm C1 (full-length)", "n_cells": 617},
+ "segerstolpe": {"tissue": "pancreas", "species": "human", "sample": "pancreatic islet cells from healthy and type 2 diabetic organ donors", "platform": "Smart-seq2", "n_cells": 2127}
+}
