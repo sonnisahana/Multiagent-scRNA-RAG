@@ -3,6 +3,7 @@
   "display_name": "PBMC-12k (scvi-tools pbmc_dataset)",
   "canonical_source_path": "data/raw/zheng68k/zheng68k_full.h5ad",
   "historical_path_note": "The source path is preserved for reproducibility; this file is PBMC-12k, not full Zheng68k.",
+  "produced_by_note": "Written by scripts/get_zheng68k.py via scvi.data.pbmc_dataset() (Lopez et al. 2018), which is why it carries a Zheng68k file name. The real Zheng68k is benchmarks/manifests/zheng68k_real.json.",
   "sha256": "791bec985097756a2e3b646d09f5a6a8b26d5891eb1d6fd0bda36d052def8386",
   "expected_shape": [11990, 3346],
   "label_column": "str_labels",
