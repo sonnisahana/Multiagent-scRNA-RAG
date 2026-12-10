@@ -52,7 +52,7 @@
         "candidate_id": "c267cf51784",
         "reviewer": "Claude (AI first pass)",
         "note": "PBMC GSE217561 (gout); top 20 PCs, Harmony",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -104,9 +104,9 @@
       "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
       "review": {
         "candidate_id": "c8fffca992d",
-        "reviewer": "Claude (AI first pass)",
+        "reviewer": "Claude (AI first pass); verified by team member 2026-12-10",
         "note": "PBMC (K. pneumoniae pneumonia); first 20 Harmony PCs; Louvain stated",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -160,61 +160,7 @@
         "candidate_id": "c7eafc9884c",
         "reviewer": "Claude (AI first pass)",
         "note": "132,810 PBMCs; top 20 PCs, Harmony; Seurat default Louvain",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
-      },
-      "manifest_version": "1.0"
-    },
-    {
-      "evidence_id": "pmc13738982-resolution-0.8-c61ea66f91c",
-      "document_id": "PMC13738982",
-      "pmid": "42996419",
-      "pmcid": "PMC13738982",
-      "doi": "10.64898/2026.10.21.26365630",
-      "title": "Genetic ancestry shapes context-dependent immune regulation across Indigenous South American populations.",
-      "year": 2026,
-      "journal": "medRxiv : the preprint server for health sciences",
-      "publication_date": "2026-10-21",
-      "bibliography": {
-        "status": "verified",
-        "authority_id": "ncbi-pubmed-evidence-v2",
-        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
-        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
-        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
-      },
-      "source_document": {
-        "reference": "evidence_sources/PMC13738982.methods.txt",
-        "sha256": "4cae275a93b807d055455b92e899996edcb06414344182892a041a8664929227"
-      },
-      "passage": "Following integration, a shared nearest neighbors graph was constructed (FindNeigbors, dims = 1:30), clusters were called (FindClusters, resolution = 0.8), and dimensionality reduction was performed via UMAP (RunUMAP, dims = 1:60).",
-      "passage_sha256": "8df68a83c468e63be766a630bb98c65ff51ee74c6e14ddd51c94da21df369679",
-      "passage_location": {
-        "kind": "utf8_bytes",
-        "start_byte": 18838,
-        "end_byte": 19069,
-        "description": "Sentence in the Methods (Cell type assignments, clustering, and UMAP analysis) of PMC13738982 as stored in data/kb/corpus_clean.v2.jsonl."
-      },
-      "parameter": "resolution",
-      "value": 0.8,
-      "value_range": null,
-      "tissue": "PBMC",
-      "method": "louvain",
-      "preprocessing_context": {
-        "use_harmony": false,
-        "n_pcs": 30
-      },
-      "applicability": "exact",
-      "review_status": "reviewed",
-      "contradiction": false,
-      "claim_scope": "reported_use",
-      "promotion_eligible": false,
-      "supports_recommendation": false,
-      "supports_optimality": false,
-      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
-      "review": {
-        "candidate_id": "c61ea66f91c",
-        "reviewer": "Claude (AI first pass)",
-        "note": "PBMC (stimulated and unstimulated); dims 1:30; Seurat default Louvain",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -266,9 +212,9 @@
       "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
       "review": {
         "candidate_id": "c9b7d074957",
-        "reviewer": "Claude (AI first pass)",
-        "note": "PBMC (HIV, MACS cohort); dims 1:30; algorithm = 2 (Louvain, multilevel refinement)",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "reviewer": "Claude (AI first pass); verified by team member 2026-12-10",
+        "note": "PBMC (HIV, MACS cohort); dims 1:30; algorithm = 2 (Louvain, multilevel refinement); team confirmed PBMC, no Harmony",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -320,9 +266,9 @@
       "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
       "review": {
         "candidate_id": "c10b578f711",
-        "reviewer": "Claude (AI first pass)",
+        "reviewer": "Claude (AI first pass); verified by team member 2026-12-10",
         "note": "Bone marrow GSE147287 (postmenopausal osteoporosis); 30 PCs Harmony",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -376,7 +322,7 @@
         "candidate_id": "c1a6e15a82c",
         "reviewer": "Claude (AI first pass)",
         "note": "AML bone marrow; PCA dims 1-30; Louvain stated",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -430,7 +376,7 @@
         "candidate_id": "cee75f4f562",
         "reviewer": "Claude (AI first pass)",
         "note": "Donor-derived bone marrow cells after allo-HSCT; 30 PCs; Louvain stated",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -484,7 +430,7 @@
         "candidate_id": "cbe55a2ebeb",
         "reviewer": "Claude (AI first pass)",
         "note": "LUAD; top 30 PCs, Harmony; Seurat default Louvain",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -538,7 +484,7 @@
         "candidate_id": "cc604d19722",
         "reviewer": "Claude (AI first pass)",
         "note": "NSCLC GSE148071; top 30 PCs; Seurat default Louvain",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -592,61 +538,7 @@
         "candidate_id": "c280b0035dd",
         "reviewer": "Claude (AI first pass)",
         "note": "LUAD; first 20 Harmony dims; Seurat default Louvain",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
-      },
-      "manifest_version": "1.0"
-    },
-    {
-      "evidence_id": "pmc13809634-resolution-0.5-c6770ea2bd2",
-      "document_id": "PMC13809634",
-      "pmid": "43101298",
-      "pmcid": "PMC13809634",
-      "doi": "10.3389/fonc.2026.1948459",
-      "title": "TBRG4 promotes malignant progression in lung adenocarcinoma: an integrated multi-omics and experimental study.",
-      "year": 2026,
-      "journal": "Frontiers in oncology",
-      "publication_date": "2026-11-12",
-      "bibliography": {
-        "status": "verified",
-        "authority_id": "ncbi-pubmed-evidence-v2",
-        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
-        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
-        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
-      },
-      "source_document": {
-        "reference": "evidence_sources/PMC13809634.methods.txt",
-        "sha256": "5f663443ee2347b505a7f4c19be7d44642bb7e07aa686f55b18324f559e2d37a"
-      },
-      "passage": "Cells were clustered via the Louvain algorithm (resolution = 0.5) and visualized by uniform manifold approximation and projection (UMAP).",
-      "passage_sha256": "96fd925e37701429459223b8559a3bff357ef936be00b188a1ca1c99f7660a4a",
-      "passage_location": {
-        "kind": "utf8_bytes",
-        "start_byte": 11638,
-        "end_byte": 11775,
-        "description": "Sentence in the Methods (Single-cell RNA sequencing analysis) of PMC13809634 as stored in data/kb/corpus_clean.v2.jsonl."
-      },
-      "parameter": "resolution",
-      "value": 0.5,
-      "value_range": null,
-      "tissue": "lung",
-      "method": "louvain",
-      "preprocessing_context": {
-        "use_harmony": false,
-        "n_pcs": 30
-      },
-      "applicability": "exact",
-      "review_status": "reviewed",
-      "contradiction": false,
-      "claim_scope": "reported_use",
-      "promotion_eligible": false,
-      "supports_recommendation": false,
-      "supports_optimality": false,
-      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
-      "review": {
-        "candidate_id": "c6770ea2bd2",
-        "reviewer": "Claude (AI first pass)",
-        "note": "LUAD GSE123902; top 30 PCs; Louvain stated",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -700,61 +592,7 @@
         "candidate_id": "c9710ef6dc8",
         "reviewer": "Claude (AI first pass)",
         "note": "LUAD tumour + adjacent; first 30 Harmony dims",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
-      },
-      "manifest_version": "1.0"
-    },
-    {
-      "evidence_id": "pmc13840451-resolution-0.5-c9b33cb6b4e",
-      "document_id": "PMC13840451",
-      "pmid": "43142518",
-      "pmcid": "PMC13840451",
-      "doi": "10.1007/s12032-026-03543-9",
-      "title": "Immunofluorescence staining and single-cell data reveal the role of CD83(+) dendritic cells in stage I-II lung adenocarcinoma.",
-      "year": 2026,
-      "journal": "Medical oncology (Northwood, London, England)",
-      "publication_date": "2026-12-05",
-      "bibliography": {
-        "status": "verified",
-        "authority_id": "ncbi-pubmed-evidence-v2",
-        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
-        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
-        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
-      },
-      "source_document": {
-        "reference": "evidence_sources/PMC13840451.methods.txt",
-        "sha256": "751922592ac00beff24ff49b6fdb64e630bec7842b1131ac2415e95c731a4fee"
-      },
-      "passage": "Cell clustering was conducted using the FindNeighbors and FindClusters functions, based on the first 20 principal components and a resolution parameter of 0.5.",
-      "passage_sha256": "a8bbbbb54222cc601506e28e1924b87f8bac1203398bebcf3697260bd3bd6dc8",
-      "passage_location": {
-        "kind": "utf8_bytes",
-        "start_byte": 6456,
-        "end_byte": 6615,
-        "description": "Sentence in the Methods (Quality control and downstream analysis) of PMC13840451 as stored in data/kb/corpus_clean.v2.jsonl."
-      },
-      "parameter": "resolution",
-      "value": 0.5,
-      "value_range": null,
-      "tissue": "lung",
-      "method": "louvain",
-      "preprocessing_context": {
-        "use_harmony": true,
-        "n_pcs": 20
-      },
-      "applicability": "exact",
-      "review_status": "reviewed",
-      "contradiction": false,
-      "claim_scope": "reported_use",
-      "promotion_eligible": false,
-      "supports_recommendation": false,
-      "supports_optimality": false,
-      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
-      "review": {
-        "candidate_id": "c9b33cb6b4e",
-        "reviewer": "Claude (AI first pass)",
-        "note": "LUAD (4 GEO cohorts); first 20 PCs, Harmony",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -808,7 +646,7 @@
         "candidate_id": "c8c5bb0aed5",
         "reviewer": "Claude (AI first pass)",
         "note": "PDAC; top 20 PCs, Harmony; Seurat FindClusters default Louvain",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -862,7 +700,7 @@
         "candidate_id": "c13d8b66830",
         "reviewer": "Claude (AI first pass)",
         "note": "PDAC; 50 PCs, Harmony, Louvain stated",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -916,7 +754,7 @@
         "candidate_id": "ce2162e2705",
         "reviewer": "Claude (AI first pass)",
         "note": "PDAC GSE155698/GSE205013; dims 1:20; Seurat default Louvain",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     },
@@ -970,7 +808,7 @@
         "candidate_id": "c22acefe843",
         "reviewer": "Claude (AI first pass)",
         "note": "PDAC; dimension = 30 Harmony; Seurat default Louvain",
-        "review_sheet_sha256": "359bdd34ce7e1bd23a16fb010c2238b167324d165a7fd668981519bb3385b78b"
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
       },
       "manifest_version": "1.0"
     }
