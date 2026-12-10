@@ -28,7 +28,16 @@ PRODUCTION_TRUSTED_SNAPSHOT_PINS: dict[str, str] = {
     # checked separately against the original PMC source passage and context.
     "ncbi-pubmed-stage9b-20261028":
         "acd6640c748a3d3e17261970f0389d71b22b2a8af30c49207b042fbad0859887",
+    # NCBI PubMed esummary for the 18 reviewed reported-use papers of
+    # data/kb/parameter_evidence.v2.json (scripts/build_evidence_manifest.py, 2026-12-10).
+    "ncbi-pubmed-evidence-v2":
+        "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
 }
+# Clustering methods whose resolution parameter is treated as one evidence family
+# (Seurat FindClusters defaults to Louvain; Scanpy to Leiden). PROTOCOL.md section 10.
+METHOD_FAMILIES: dict[str, frozenset[str]] = {"leiden": frozenset({"leiden", "louvain"})}
+# Evidence n_pcs inside this range counts as compatible with the pipeline's PCA.
+COMPATIBLE_N_PCS = (20, 50)
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _PMID = re.compile(r"^[1-9][0-9]*$")
 _PMCID = re.compile(r"^PMC[1-9][0-9]*$", re.IGNORECASE)
@@ -74,6 +83,18 @@ class EvidenceVerdict:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def normalize_tissue(value: Any) -> str:
+    """'bone_marrow', 'Bone-Marrow' and 'bone marrow' are the same tissue."""
+    return " ".join(re.split(r"[\s_\-]+", str(value or "").strip().lower()))
+
+
+def _context_compatible(key: str, required: Any, evidence: Any) -> bool:
+    if key == "n_pcs" and isinstance(evidence, int) and isinstance(required, int):
+        lo, hi = COMPATIBLE_N_PCS
+        return evidence == required or (lo <= evidence <= hi and lo <= required <= hi)
+    return evidence == required
 
 
 def sha256_text(value: str) -> str:
@@ -390,11 +411,13 @@ class EvidenceValidator:
         if not value_supported:
             return EvidenceVerdict("value_mismatch", ("claimed_value_not_supported",), **base)
 
-        record_tissue = str(record["tissue"]).lower()
-        if record_tissue not in {str(tissue).lower(), "general"}:
+        record_tissue = normalize_tissue(record["tissue"])
+        if record_tissue not in {normalize_tissue(tissue), "general"}:
             return EvidenceVerdict("tissue_mismatch", ("evidence_tissue_not_applicable",), **base)
-        if expected_method and str(record["method"]).lower() != expected_method.lower():
-            return EvidenceVerdict("method_mismatch", ("evidence_method_not_pipeline_method",), **base)
+        if expected_method:
+            family = METHOD_FAMILIES.get(expected_method.lower(), frozenset({expected_method.lower()}))
+            if str(record["method"]).lower() not in family:
+                return EvidenceVerdict("method_mismatch", ("evidence_method_not_pipeline_method",), **base)
 
         required_context = preprocessing_context or {}
         evidence_context = record["preprocessing_context"]
@@ -410,7 +433,7 @@ class EvidenceValidator:
                 return EvidenceVerdict("method_mismatch", ("clustering_method_not_explicit",), **base)
         mismatches = [
             key for key, expected in required_context.items()
-            if key not in evidence_context or evidence_context[key] != expected
+            if key not in evidence_context or not _context_compatible(key, expected, evidence_context[key])
         ]
         if mismatches:
             return EvidenceVerdict(

@@ -9,6 +9,7 @@ from src.rag.evidence import (
     EvidenceValidator,
     EvidenceVerdict,
     expected_method_for_parameter,
+    normalize_tissue,
 )
 from src.schemas.config import PipelineConfig
 from src.schemas.state import PipelineState
@@ -19,6 +20,11 @@ _RANGES = {
     "n_pcs": (2, 100),
     "resolution": (0.0, 3.0),
 }
+
+# Reported-use consensus (PROTOCOL.md section 10): a parameter is promoted to the
+# median of verified reported-use records only when at least this many distinct
+# publications with exactly the dataset's tissue agree on using it.
+CONSENSUS_MIN_PAPERS = 3
 
 _ALTERNATIVE_PROVENANCE_FIELDS = (
     "pmcid", "doi", "title", "year", "snippet", "retrieval_score",
@@ -57,8 +63,52 @@ class VerifierAgent(BaseAgent):
             return False
 
     def _check_context(self, claim, state) -> bool:
-        claim_tissue = str(getattr(claim, "tissue", "general")).lower()
-        return claim_tissue in (str(state.tissue).lower(), "general")
+        claim_tissue = normalize_tissue(getattr(claim, "tissue", "general"))
+        return claim_tissue in (normalize_tissue(state.tissue), "general")
+
+    def _reported_use_consensus(self, parameter: str, state: PipelineState) -> bool:
+        """Promote the median of verified reported-use evidence when at least
+        CONSENSUS_MIN_PAPERS distinct same-tissue publications support it.
+        Returns True when the parameter was finalized here."""
+        tissue = normalize_tissue(state.tissue)
+        candidates = [c for c in state.claims
+                      if c.parameter == parameter and c.claim_scope == "reported_use"
+                      and normalize_tissue(c.tissue) == tissue]
+        supporting, papers = [], set()
+        for claim in candidates:
+            accepted, _, verdict = self._evaluate(claim, state)
+            paper = claim.pmid or claim.pmcid
+            if accepted and verdict.outcome == "verified_reported_use" and paper and paper not in papers:
+                supporting.append(claim)
+                papers.add(paper)
+        if len(papers) < CONSENSUS_MIN_PAPERS:
+            if candidates:
+                state.log_event(self.agent_id, "consensus_not_reached", {
+                    "parameter": parameter, "tissue": state.tissue,
+                    "verified_papers": sorted(papers), "required": CONSENSUS_MIN_PAPERS,
+                })
+            return False
+        values = sorted(float(c.value) for c in supporting)
+        mid = len(values) // 2
+        median = values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
+        value = int(median) if parameter == "n_pcs" else median
+        state.config = PipelineConfig.model_validate(
+            state.config.model_copy(update={parameter: value}).model_dump())
+        for claim in supporting:
+            claim.verified = True
+            claim.confidence = "HIGH"
+        state.log_event(self.agent_id, "parameter_finalized", {
+            "parameter": parameter,
+            "proposed": [c.value for c in supporting],
+            "rejected": [],
+            "final": getattr(state.config, parameter),
+            "source": "verified_reported_use_consensus",
+            "verified": True,
+            "evidence_outcome": "verified_reported_use",
+            "evidence": {"papers": sorted(papers), "values": values, "rule": "median",
+                         "min_papers": CONSENSUS_MIN_PAPERS},
+        })
+        return True
 
     def _evidence_verdict(self, claim, state: PipelineState) -> EvidenceVerdict:
         if self.evidence is None:
@@ -68,10 +118,10 @@ class VerifierAgent(BaseAgent):
             )
         context: dict[str, Any] = {}
         if claim.parameter == "resolution":
-            context = {
-                "use_harmony": bool(state.trusted_config.use_harmony),
-                "n_pcs": int(state.trusted_config.n_pcs),
-            }
+            # Harmony status is recorded on every record but not matched
+            # (PROTOCOL.md section 10): it only corrects the PCA embedding before
+            # the neighbour graph that the resolution is applied to.
+            context = {"n_pcs": int(state.trusted_config.n_pcs)}
         return self.evidence.validate(
             claim,
             tissue=state.tissue,
@@ -126,6 +176,9 @@ class VerifierAgent(BaseAgent):
             claim.verified = False
 
         finalized_parameters: set[str] = set()
+        for parameter in dict.fromkeys(c.parameter for c in state.claims):
+            if parameter in _RANGES and self._reported_use_consensus(parameter, state):
+                finalized_parameters.add(parameter)
         for claim in state.claims:
             parameter = claim.parameter
             proposed_value = claim.value
