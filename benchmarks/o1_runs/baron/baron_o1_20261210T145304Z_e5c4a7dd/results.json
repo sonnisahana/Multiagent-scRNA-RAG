@@ -1,0 +1,203 @@
+{
+ "dataset_id": "baron",
+ "partition": "A0 baseline: Leiden 0.7, seed 0, Gate 3 graph",
+ "n_clusters": 19,
+ "load": {
+  "source": "D:\\Multiagent-scRNA-RAG\\data\\independent_validation\\baron_pancreas\\baron_pancreas_stage12d1_v1_20261028T153301Z\\prepared\\clustering_input_counts.h5ad",
+  "label_key": "Assigned_cluster",
+  "qc": {
+   "apply": false,
+   "mt": false,
+   "reason": "prepared input; cells already retained by the frozen Baron harness"
+  }
+ },
+ "preprocessing": {
+  "cells_in": 10895,
+  "cells_after_qc": 10895,
+  "genes_used": 2000
+ },
+ "metrics": {
+  "singler_lineage": {
+   "n_cells": 10895,
+   "all_cell_accuracy": 0.8463515374024781,
+   "annotation_ari": 0.8153727884111588,
+   "macro_f1": 0.7473122563040847,
+   "weighted_f1": 0.8680398677430897,
+   "balanced_accuracy": 0.7299703047171804,
+   "prediction_coverage": 0.8915098669114273,
+   "unassigned_rate": 0.10849013308857273,
+   "accuracy_among_assigned": 0.9493462370019562,
+   "taxonomy_eligibility": 1.0,
+   "supported_true_classes": {
+    "n_cells": 10895,
+    "fraction": 1.0,
+    "accuracy": 0.8463515374024781,
+    "coverage": 0.8915098669114273,
+    "accuracy_among_assigned": 0.9493462370019562
+   },
+   "unsupported_true_classes": {
+    "n_cells": 0,
+    "fraction": 0.0,
+    "false_assignment_rate": null,
+    "unassigned_rate": null,
+    "predicted_label_distribution": {}
+   },
+   "cluster_level_accuracy": 0.6842105263157895,
+   "clusters": 19,
+   "clusters_correct": 13,
+   "wilson95": [
+    0.46,
+    0.846
+   ],
+   "accuracy_ci95": [
+    0.66,
+    0.957
+   ],
+   "ari_ci95": [
+    0.61,
+    0.969
+   ],
+   "per_class_f1": {
+    "alpha": 0.972,
+    "beta": 0.748,
+    "acinar": 0.993,
+    "ductal": 0.993,
+    "delta": 0.961,
+    "stellate": 0.991,
+    "gamma": 0.824,
+    "other": 0.0,
+    "endothelial": 0.991,
+    "immune": 0.0
+   }
+  }
+ },
+ "raw_calls": {
+  "singler_segerstolpe": {
+   "0": {
+    "raw": "acinar cell",
+    "pruned": "acinar cell",
+    "delta_next": 0.164785000840012,
+    "main": "acinar"
+   },
+   "1": {
+    "raw": "ductal cell",
+    "pruned": "ductal cell",
+    "delta_next": 0.0894311769708531,
+    "main": "ductal"
+   },
+   "2": {
+    "raw": "beta cell",
+    "pruned": "beta cell",
+    "delta_next": 0.0709539398441507,
+    "main": "beta"
+   },
+   "3": {
+    "raw": "alpha cell",
+    "pruned": "alpha cell",
+    "delta_next": 0.189315695721516,
+    "main": "alpha"
+   },
+   "4": {
+    "raw": "alpha cell",
+    "pruned": "alpha cell",
+    "delta_next": 0.0686475925765845,
+    "main": "alpha"
+   },
+   "5": {
+    "raw": "alpha cell",
+    "pruned": "alpha cell",
+    "delta_next": 0.264685732814874,
+    "main": "alpha"
+   },
+   "6": {
+    "raw": "beta cell",
+    "pruned": "beta cell",
+    "delta_next": 0.0280709845042452,
+    "main": "beta"
+   },
+   "7": {
+    "raw": "endothelial cell",
+    "pruned": "endothelial cell",
+    "delta_next": 0.182238918372169,
+    "main": "endothelial"
+   },
+   "8": {
+    "raw": "MHC class II cell",
+    "pruned": "MHC class II cell",
+    "delta_next": 0.290409315242651,
+    "main": "Unassigned"
+   },
+   "9": {
+    "raw": "beta cell",
+    "pruned": "beta cell",
+    "delta_next": 0.0184146501150037,
+    "main": "beta"
+   },
+   "10": {
+    "raw": "delta cell",
+    "pruned": "delta cell",
+    "delta_next": 0.21300505390936,
+    "main": "delta"
+   },
+   "11": {
+    "raw": "gamma cell",
+    "pruned": "gamma cell",
+    "delta_next": 0.255794308172729,
+    "main": "gamma"
+   },
+   "12": {
+    "raw": "PSC cell",
+    "pruned": "PSC cell",
+    "delta_next": 0.243357941172726,
+    "main": "stellate"
+   },
+   "13": {
+    "raw": "unclassified cell",
+    "pruned": "unclassified cell",
+    "delta_next": 0.462067065637638,
+    "main": "Unassigned"
+   },
+   "14": {
+    "raw": "mast cell",
+    "pruned": "mast cell",
+    "delta_next": 0.0744454863746192,
+    "main": "Unassigned"
+   },
+   "15": {
+    "raw": "co-expression cell",
+    "pruned": "co-expression cell",
+    "delta_next": 0.0055541446656719,
+    "main": "Unassigned"
+   },
+   "16": {
+    "raw": "alpha cell",
+    "pruned": "alpha cell",
+    "delta_next": 0.224320638063013,
+    "main": "alpha"
+   },
+   "17": {
+    "raw": "acinar cell",
+    "pruned": "acinar cell",
+    "delta_next": 0.12579622757998,
+    "main": "acinar"
+   },
+   "18": {
+    "raw": "co-expression cell",
+    "pruned": "co-expression cell",
+    "delta_next": 0.0129946799411062,
+    "main": "Unassigned"
+   }
+  }
+ },
+ "label_map_sha256": "7292a7c7bbdb5a13bcecfcc51b04704985c27ba136468c2e14e78c45e6de6c6f",
+ "provenance": {
+  "git_commit": "13c2d1fa2638cfa3a69db8e45d3eb11f82a8d3dd",
+  "gate2_lock_sha256": "1ddbb6073d798eccf55227f6c668a0468095653c80202f70d9f876a4a3e7ae33",
+  "run_utc": "20261210T145304Z",
+  "bootstrap": {
+   "resamples": 1000,
+   "seed": 0,
+   "unit": "cluster"
+  }
+ }
+}
