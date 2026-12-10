@@ -1,0 +1,177 @@
+# Journal Evaluation Protocol (v1.0, draft)
+
+**Status:** FROZEN. Binding from the tag `protocol-v1-frozen`.
+**Drafted:** 2026-12-10
+**Applies to:** every result reported in the journal paper. Earlier runs (Phase 1 ablation, PBMC-12k v2, Baron v1) count as exploratory only.
+
+## 0. Rules
+
+1. Nothing in this file changes after the freeze tag. Any later change goes in §10 (Deviation log), with the date, the reason, and whether results had already been seen.
+2. Ground-truth labels are never used to choose parameters, references or mappings. The only exception is the oracle sweep arm (C1), which exists to estimate an upper bound and is reported as such.
+3. All arms and datasets listed here are reported, including those where retrieval loses.
+4. Frozen inputs are identified by SHA-256: the datasets, the KB-1 index, the evidence manifest and the label mappings. A run with a different input hash is a different experiment.
+
+## 1. Objectives and hypotheses
+
+These carry over from Project Work 1. Where a target changed, the reason is given.
+
+| ID | Original objective (PW1) | Status here | Test |
+|---|---|---|---|
+| **O1a** | Correct cell type for ≥75% of clusters | Unchanged. Evaluated at the **lineage** level. | §6.2 |
+| **O1b** | Annotation ARI ≥0.75 and accuracy ≥80% on Zheng68k | Unchanged. Evaluated at the **lineage** level. The 11-class level is reported without a target, because the 6 T-cell classes in Zheng68k are not reliably separable by reference correlation. | §6.2 |
+| **O2** | Retrieved parameters beat defaults, Wilcoxon p<0.05 across ≥3 datasets | **Revised.** The test runs across datasets with **≥6 datasets**, because an exact two-sided Wilcoxon with n=5 cannot go below p=0.0625. Data-driven and random controls are added. | §6.1 |
+| **O3a** | Verifier detects ≥90% of bad citations | Unchanged. A realistic claim set is added. | §6.3 |
+| O3b | Expert agreement κ≥0.70 | **Dropped** (no expert reviewer available). Stated in the paper as a limitation. | none |
+
+Hypotheses:
+- **H1 (O2):** for datasets whose tissue is covered by KB-1, the verified retrieved resolution gives higher clustering ARI than the 0.7 baseline and than the random-paper control.
+- **H2 (O3a):** the verifier rejects off-tissue and mis-identified claims before they are applied.
+- **H3 (O1):** reference-based annotation reaches the O1 targets at the lineage level.
+
+## 2. Datasets
+
+### 2.1 Core datasets (required)
+
+| ID | File | Manifest | Label key | Tissue query | Used for |
+|---|---|---|---|---|---|
+| zheng68k | `data/raw/zheng68k_real/zheng68k_real.h5ad` | `benchmarks/manifests/zheng68k_real.json` | `celltype` (11) | `PBMC` | O1, O2 |
+| pbmc12k | `data/raw/zheng68k/zheng68k_full.h5ad` | `benchmarks/manifests/pbmc12k.json` | `str_labels` (9) | `PBMC` | O1, O2 |
+| baron | as in `benchmarks/independent_runs/baron_pancreas/*/experiment_manifest.json` | same | `Assigned_cluster` | `pancreas` | O1, O2 |
+| paul15 | `data/paul15/` (scanpy `paul15`) | to be written | `paul15_clusters` (19) | `bone marrow` | O2 only (mouse; no annotation target) |
+
+### 2.2 Additional datasets (needed to reach ≥6 for O2)
+
+Each one must have a manifest with checksums by **Gate 2** (§9). If it doesn't, it is excluded, and the exclusion is recorded in §10.
+
+| Candidate | Tissue query | Note |
+|---|---|---|
+| Muraro human pancreas | `pancreas` | Second pancreas dataset, different platform (CEL-seq2) |
+| Tabula Sapiens subset (one tissue) | that tissue | Source folder already in `data/raw/tabula_sapiens/` |
+| A labelled human lung dataset | `lung` | KB-1 already has lung papers |
+
+No dataset is added after Gate 2.
+
+## 3. Shared preprocessing
+
+These settings are fixed and identical for every dataset and arm. They match the existing frozen harness (`baron_pancreas_three_arm` `frozen_protocol.json`).
+
+| Step | Setting |
+|---|---|
+| QC (raw-count datasets only) | `min_genes=200`, `min_cells=3`. `pct_counts_mt < 20` where MT- genes exist (Zheng68k yes, PBMC-12k no). |
+| Normalisation | `normalize_total(target_sum=1e4)`, then `log1p` |
+| HVG | 2,000 genes, flavor `seurat` |
+| Scaling | `max_value=10` |
+| PCA | 50 components, `random_state=0` |
+| Neighbours | Scanpy default (k=15) on `X_pca`, seed 0, **built once per dataset and shared by all arms** |
+| Clustering | `src.pipeline.cluster.run_leiden` (igraph, `n_iterations=2`, undirected) |
+| Leiden seeds | 0–29 (30 paired seeds per arm) |
+| Batch correction | None (Harmony off). Donor structure in Baron is reported, not corrected. |
+
+Only the resolution differs between arms.
+
+## 4. Arms
+
+| Arm | Resolution | Uses labels? |
+|---|---|---|
+| **A0 baseline** | 0.7 (trusted default) | No |
+| **A1 direct RAG** | First valid resolution claim retrieved from KB-1 for the tissue query. Falls back to 0.7 if none is found. | No |
+| **A2 verified RAG** | A1's claim if `EvidenceValidator` accepts it. Otherwise 0.7, with the rejection reason logged. | No |
+| **C1 oracle sweep** | Best mean ARI over the grid 0.1, 0.2 … 2.0 | **Yes.** Upper bound only, never a competitor. |
+| **C2 data-driven selector** | Resolution on the same grid that maximises mean pairwise ARI between Leiden runs on 20 random 80% cell subsamples (seed 0). A chooseR-style stability criterion. | No |
+| **C3 random paper** | Resolution from a KB-1 claim drawn at random, with a fixed seed, from claims **not** matching the tissue | No |
+| **C4 wrong tissue** | Resolution from the top claim for a deliberately mismatched tissue query (`tumor`) | No |
+
+For every arm the run records the retrieved passage, its SHA-256, the source identifiers, and the verifier outcome.
+
+## 5. Frozen knowledge inputs
+
+These are frozen at Gate 2, each by checksum:
+- the KB-1 index (`data/kb/kb1_index/`), after corpus cleaning
+- the evidence manifest (`data/kb/parameter_evidence.v1.json`), after fixing and expanding it
+- the extractor setting: regex, or an LLM model name and version, chosen from the extraction test in §6.4
+
+## 6. Metrics and tests
+
+### 6.1 O2: clustering
+
+- **Primary metric:** ARI against the dataset's main label key. NMI is secondary.
+- **Per dataset:** two-sided paired Wilcoxon signed-rank test over the 30 seeds for A1 vs A0, A2 vs A0, A2 vs C2 and A2 vs C3. Report mean paired difference, wins/losses/ties, and Holm-corrected p-values across datasets.
+- **Across datasets (the O2 test):** one value per dataset (mean paired ARI difference, A2 − A0, and separately A1 − A0), compared with an exact two-sided Wilcoxon signed-rank test. **Needs ≥6 datasets.** With fewer, report effect sizes only and state that no significance claim is made.
+- Seeds are algorithmic replicates on one dataset. They are never described as independent samples.
+
+### 6.2 O1: annotation (Zheng68k, PBMC-12k, Baron)
+
+- Annotation runs on the **A0 baseline clustering**, Leiden seed 0, so the result does not depend on retrieval.
+- **References**, fixed now:
+  - blood, lineage level: celldex HPCA main labels
+  - blood, fine level: celldex Monaco Immune fine labels
+  - pancreas: Segerstolpe (as in the existing Baron benchmark)
+- **Label mappings** (reference label → evaluation label) are written to `benchmarks/manifests/label_maps/*.json` and checksummed **before the first annotation run**. Unmapped labels become `Unassigned`.
+- **Zheng68k lineage map:**
+  - 6 T-cell classes → T cell
+  - CD56+ NK → NK cell
+  - CD19+ B → B cell
+  - CD14+ Monocyte → Monocyte
+  - Dendritic → Dendritic cell
+  - CD34+ → Progenitor
+- **Metrics** (reported for SingleR alone, marker overlap, and the 3-method consensus):
+  - cluster-level accuracy (**O1a: ≥75%**)
+  - annotation ARI and cell accuracy (**O1b: ARI ≥0.75 and accuracy ≥80%**, on Zheng68k at the lineage level)
+  - macro-F1, per-class F1, and coverage
+  - accuracy by HIGH/MED/LOW, with Wilson and cluster-bootstrap intervals (1,000 resamples)
+- `Unassigned` counts as incorrect in closed-set scores. Coverage and accuracy among labelled cells are reported separately, following the existing annotation protocol.
+
+### 6.3 O3a: verifier
+
+- Synthetic set: the existing 20 adversarial claims.
+- Realistic set: ≥30 claims built from real KB-1 passages, each with a known defect (wrong tissue, wrong identifier, value not in passage, out-of-range value), plus ≥10 correct claims.
+- Report sensitivity and specificity with Wilson intervals, and the rejection reasons.
+
+### 6.4 Retrieval and extraction (supporting O2)
+
+- **Retrieval:** ≥50 queries with known correct source papers. Report recall@1, recall@5 and MRR, before and after corpus cleaning.
+- **Extraction:** ≥100 passages with hand-labelled parameter values. Report exact-match accuracy for regex, llama3.1 and one other local model. The best is chosen **on this set only**, before Gate 2.
+
+## 7. What counts as success
+
+- **O1a:** met on a dataset if lineage cluster accuracy is ≥75%.
+- **O1b:** met if Zheng68k lineage annotation ARI is ≥0.75 and accuracy ≥80%, by the method named in advance (**SingleR-HPCA**). Consensus results are reported but do not count toward O1b.
+- **O2:** supported if the across-dataset test of A2 − A0 gives p<0.05 **and** A2 is not worse than C2 on average. Partial support (A1 significant but A2 not, or a positive effect without significance) is reported as such.
+- **O3a:** met if synthetic and realistic sensitivity are both ≥90%.
+
+## 8. Reproducibility outputs (every run)
+
+Each run writes the following:
+- a frozen protocol copy
+- input checksums
+- software versions and git commit
+- per-seed metrics and seed-0 assignments
+- retrieval and verifier provenance
+- SHA-256 of all outputs
+
+This follows the existing run folders.
+
+## 9. Gates
+
+| Gate | Date | Condition |
+|---|---|---|
+| G1 | 2026-12-12 | This file reviewed and tagged `protocol-v1-frozen` |
+| G2 | 2026-12-20 | Datasets (≥6), cleaned KB-1, evidence manifest, extractor choice and label maps frozen by checksum |
+| G3 | 2026-12-27 | Full run of all arms on all datasets complete |
+| — | 2026-12-28 to 31 | Analysis and tables only. No code changes affecting results. |
+
+## 10. Deviation log
+
+| Date | Change | Reason | Results seen before? |
+|---|---|---|---|
+| | | | |
+
+## 11. To confirm before tagging (G1)
+
+Confirmed by the team on 2026-12-10:
+
+- [x] The lineage level is the target level for O1a and O1b. The 11-class level is reported without a target.
+- [x] The baseline resolution is 0.7 for all datasets.
+- [x] The references are HPCA (lineage), Monaco (fine) and Segerstolpe (pancreas).
+- [x] The additional datasets are Muraro pancreas, one Tabula Sapiens tissue and one labelled lung dataset (§2.2). Either ≥6 total is reachable by G2, or O2 is reported descriptively.
+- [x] QC thresholds in §3 are acceptable.
