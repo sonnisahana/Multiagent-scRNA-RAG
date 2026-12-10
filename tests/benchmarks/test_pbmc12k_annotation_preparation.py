@@ -9,6 +9,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from tests.local_data import requires_local_data
+
 from src.benchmarks.pbmc12k_annotation_preparation import (
     FROZEN_RUN,
     assert_annotation_input_is_label_isolated,
@@ -23,6 +25,7 @@ PREPARATION = (
 )
 
 
+@requires_local_data("benchmarks/annotation_preparation/pbmc12k_stage11b1_v1_20261028T140825Z/annotation_input.h5ad")
 def test_frozen_seed0_baseline_is_predeclared_condition():
     row = frozen_seed0_baseline(ROOT / FROZEN_RUN)
     assert row["resolution"] == 0.7
@@ -47,6 +50,7 @@ def test_label_isolation_guard_rejects_truth_columns():
         assert_annotation_input_is_label_isolated(a)
 
 
+@requires_local_data("benchmarks/annotation_preparation/pbmc12k_stage11b1_v1_20261028T140825Z/annotation_input.h5ad")
 def test_preserved_annotation_input_is_label_isolated_and_aligned():
     a = ad.read_h5ad(PREPARATION / "annotation_input.h5ad", backed="r")
     try:

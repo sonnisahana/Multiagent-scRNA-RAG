@@ -13,6 +13,8 @@ PBMC3K = Path("data/raw/pbmc3k/pbmc3k_raw.h5ad")
 
 @pytest.fixture(scope="module")
 def graph():
+    if not PBMC3K.exists():
+        pytest.skip("local data not present (git-ignored): data/raw/pbmc3k/pbmc3k_raw.h5ad")
     import anndata as ad
     adata = ad.read_h5ad(PBMC3K)
     g, info = jr.preprocess(adata, {"apply": True, "mt": True}, PipelineConfig())

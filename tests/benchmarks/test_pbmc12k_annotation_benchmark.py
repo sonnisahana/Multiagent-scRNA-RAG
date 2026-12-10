@@ -5,6 +5,8 @@ import json
 import builtins
 from unittest.mock import patch
 
+from tests.local_data import requires_local_data
+
 import numpy as np
 
 from src.benchmarks.pbmc12k_annotation_benchmark import (
@@ -21,6 +23,7 @@ from src.benchmarks.pbmc12k_annotation_benchmark import (
 )
 
 
+@requires_local_data("benchmarks/annotation_preparation/pbmc12k_stage11b1_v1_20261028T140825Z/annotation_input.h5ad")
 def test_prepared_artifact_ledger_and_frozen_shape_are_valid():
     hashes = verify_sha256_ledger(PREPARATION, "artifact_checksums.sha256")
     assert len(hashes) == 10

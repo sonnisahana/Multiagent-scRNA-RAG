@@ -1,5 +1,5 @@
 # src/observability/tracing.py — optional Arize Phoenix tracing (OpenTelemetry / OpenInference)
-"""Turn on with TRACING=1 (or settings.tracing = True) and a running Phoenix server:
+r"""Turn on with TRACING=1 (or settings.tracing = True) and a running Phoenix server:
 
     venv-phoenix\Scripts\phoenix serve          # UI at http://localhost:6006
 
