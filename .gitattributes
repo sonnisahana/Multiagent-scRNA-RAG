@@ -1,0 +1,4 @@
+# Hash-pinned evidence: bytes must never be rewritten (line endings included).
+data/kb/evidence_sources/** -text
+data/kb/evidence_snapshots/** -text
+research/literature_review/** -text
