@@ -50,6 +50,7 @@ class ReviewedEvidenceRetriever:
             "value": record["value"],
             "value_range": record["value_range"],
             "tissue": record["tissue"],
+            "species": record.get("species"),
             "method": record["method"],
             "claim_scope": record.get("claim_scope"),
             "promotion_eligible": record.get("promotion_eligible", False),

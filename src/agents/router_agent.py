@@ -50,6 +50,8 @@ Return ONLY a JSON object, no other text:
 {{"use_rag": true or false, "reason": "<one sentence>"}}
 """
 PROMPT_SHA256 = hashlib.sha256(ROUTER_PROMPT.encode("utf-8")).hexdigest()
+# v1 listed "value | title (year)"; v2 adds the evidence species (PROTOCOL.md section 10)
+EVIDENCE_FORMAT = 2
 
 
 @dataclass
@@ -69,7 +71,8 @@ def evidence_facts(tissue: str, manifest_path: str | None = None) -> list[dict[s
     from src.rag.reviewed_evidence_retriever import ReviewedEvidenceRetriever
     hits = ReviewedEvidenceRetriever(manifest_path).retrieve(parameter="resolution", tissue=tissue)
     t = normalize_tissue(tissue)
-    return [{"value": h["value"], "title": h["title"], "year": h["year"], "pmid": h["pmid"]}
+    return [{"value": h["value"], "species": h.get("species"), "title": h["title"],
+             "year": h["year"], "pmid": h["pmid"]}
             for h in hits if normalize_tissue(h["tissue"]) == t and h.get("claim_scope") == "reported_use"]
 
 
@@ -78,7 +81,8 @@ def _format(dataset: dict[str, Any], evidence: list[dict[str, Any]]) -> tuple[st
     if not evidence:
         ev = "- none"
     else:
-        ev = "\n".join(f"- resolution {e['value']:g} | {e['title']} ({e['year']})" for e in evidence)
+        ev = "\n".join(f"- resolution {e['value']:g} | species: {e.get('species') or 'not stated'} | "
+                       f"{e['title']} ({e['year']})" for e in evidence)
         ev += f"\n- {len(evidence)} papers in total"
     return ds, ev
 
@@ -131,7 +135,7 @@ class RouterAgent(BaseAgent):
         evidence = evidence_facts(str(facts.get("tissue", "general")), self.manifest_path)
         ds, ev = _format(facts, evidence)
         prompt = ROUTER_PROMPT.format(min_papers=CONSENSUS_MIN_PAPERS, dataset=ds, evidence=ev)
-        record = {"dataset": facts, "n_papers": len(evidence),
+        record = {"dataset": facts, "n_papers": len(evidence), "evidence_format": EVIDENCE_FORMAT,
                   "values": [e["value"] for e in evidence], "prompt_sha256": PROMPT_SHA256}
         key = self._key(prompt)
         try:

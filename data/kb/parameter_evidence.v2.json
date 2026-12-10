@@ -36,6 +36,7 @@
       "value_range": null,
       "tissue": "PBMC",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 20
@@ -90,6 +91,7 @@
       "value_range": null,
       "tissue": "PBMC",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 20
@@ -144,6 +146,7 @@
       "value_range": null,
       "tissue": "PBMC",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 20
@@ -198,6 +201,7 @@
       "value_range": null,
       "tissue": "PBMC",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": false,
         "n_pcs": 30
@@ -252,6 +256,7 @@
       "value_range": null,
       "tissue": "bone_marrow",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 30
@@ -306,6 +311,7 @@
       "value_range": null,
       "tissue": "bone_marrow",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 30
@@ -360,6 +366,7 @@
       "value_range": null,
       "tissue": "bone_marrow",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 30
@@ -414,6 +421,7 @@
       "value_range": null,
       "tissue": "lung",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 30
@@ -468,6 +476,7 @@
       "value_range": null,
       "tissue": "lung",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": false,
         "n_pcs": 30
@@ -522,6 +531,7 @@
       "value_range": null,
       "tissue": "lung",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 20
@@ -576,6 +586,7 @@
       "value_range": null,
       "tissue": "lung",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 30
@@ -630,6 +641,7 @@
       "value_range": null,
       "tissue": "pancreas",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 20
@@ -684,6 +696,7 @@
       "value_range": null,
       "tissue": "pancreas",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 50
@@ -738,6 +751,7 @@
       "value_range": null,
       "tissue": "pancreas",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": false,
         "n_pcs": 20
@@ -792,6 +806,7 @@
       "value_range": null,
       "tissue": "pancreas",
       "method": "louvain",
+      "species": "human",
       "preprocessing_context": {
         "use_harmony": true,
         "n_pcs": 30

@@ -180,6 +180,8 @@ def main() -> None:
             },
             "parameter": "resolution", "value": r["value"], "value_range": None,
             "tissue": r["tissue"], "method": r["method"],
+            # the review accepted human data only (benchmarks/evidence_review/README.md)
+            "species": "human",
             "preprocessing_context": {"use_harmony": r["harmony"], "n_pcs": r["n_pcs"]},
             "applicability": "exact", "review_status": "reviewed", "contradiction": False,
             "claim_scope": "reported_use", "promotion_eligible": False,

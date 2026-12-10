@@ -29,6 +29,7 @@ def test_labels_never_reach_the_prompt(tmp_path):
                                      "expected_label_counts": {"B": 10}, "label_column": "celltype"})
     assert d.use_rag and d.decided_by == "gemma3:27b"
     assert "label" not in seen[0].lower() and "expected" not in seen[0]
+    assert seen[0].count("| species: human |") == 4      # evidence species is shown
     assert d.facts["n_papers"] == 4 and sorted(d.facts["values"]) == [0.1, 0.8, 1.0, 2.0]
 
 
