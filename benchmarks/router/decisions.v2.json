@@ -1,0 +1,181 @@
+{
+ "run_utc": "2026-12-10T14:04:59+00:00",
+ "router_prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463",
+ "evidence_format": 2,
+ "facts_sha256": "852ddc8ce838f8c2ad63322afcaa8551da0bb5736d4984b57503def8ff2cfc5c",
+ "decisions": {
+  "zheng68k": {
+   "use_rag": false,
+   "reason": "Although multiple papers report resolutions, they vary significantly and the samples are not consistently comparable to a healthy donor PBMC sample, therefore the default resolution should be used.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "PBMC",
+     "species": "human",
+     "sample": "fresh peripheral blood mononuclear cells from one healthy donor",
+     "platform": "10x GemCode 3'",
+     "n_cells": 68579
+    },
+    "n_papers": 4,
+    "evidence_format": 2,
+    "values": [
+     0.8,
+     2.0,
+     0.1,
+     1.0
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "pbmc12k": {
+   "use_rag": false,
+   "reason": "Although multiple papers report resolutions, they vary significantly and the dataset is a standard, well-characterized PBMC sample where default parameters are often sufficient.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "PBMC",
+     "species": "human",
+     "sample": "peripheral blood mononuclear cells from healthy donors (10x public PBMC samples)",
+     "platform": "10x Chromium 3'",
+     "n_cells": 11990
+    },
+    "n_papers": 4,
+    "evidence_format": 2,
+    "values": [
+     0.8,
+     2.0,
+     0.1,
+     1.0
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "baron": {
+   "use_rag": false,
+   "reason": "The provided papers all focus on pancreatic ductal adenocarcinoma (PDAC), a diseased state, while this dataset represents healthy pancreatic islets, making the reported resolutions unsuitable for this sample.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "pancreas",
+     "species": "human",
+     "sample": "pancreatic islets from human organ donors",
+     "platform": "inDrop",
+     "n_cells": 10895
+    },
+    "n_papers": 4,
+    "evidence_format": 2,
+    "values": [
+     0.05,
+     0.8,
+     0.6,
+     1.2
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "muraro": {
+   "use_rag": false,
+   "reason": "The provided papers all focus on pancreatic ductal adenocarcinoma (PDAC), a tumor type, while this dataset is from healthy islets, making the published resolutions inappropriate for this sample.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "pancreas",
+     "species": "human",
+     "sample": "pancreatic islets from deceased organ donors",
+     "platform": "CEL-seq2",
+     "n_cells": 2122
+    },
+    "n_papers": 4,
+    "evidence_format": 2,
+    "values": [
+     0.05,
+     0.8,
+     0.6,
+     1.2
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "paul15": {
+   "use_rag": false,
+   "reason": "The published papers all use human samples, which are not comparable to this mouse bone marrow dataset, therefore the default resolution should be used.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "bone_marrow",
+     "species": "mouse",
+     "sample": "sorted myeloid progenitor cells from mouse bone marrow",
+     "platform": "MARS-seq",
+     "n_cells": 2730
+    },
+    "n_papers": 3,
+    "evidence_format": 2,
+    "values": [
+     0.3,
+     0.5,
+     1.0
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "ts_lung": {
+   "use_rag": true,
+   "reason": "Multiple papers (3/4) used a resolution of 0.5 for human lung tissue, and the dataset is comparable as it is also human lung tissue, although from healthy donors rather than cancer.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "lung",
+     "species": "human",
+     "sample": "whole lung tissue from deceased organ donors (Tabula Sapiens)",
+     "platform": "10x Chromium 3' v3",
+     "n_cells": 62954
+    },
+    "n_papers": 4,
+    "evidence_format": 2,
+    "values": [
+     0.5,
+     0.5,
+     0.5,
+     0.2
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "ts_bone_marrow": {
+   "use_rag": false,
+   "reason": "While the papers are human bone marrow studies, the samples represent disease states (osteoporosis, leukemia, post-transplant) and do not match the healthy donor bone marrow of this dataset, so the resolutions should not be used.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "bone_marrow",
+     "species": "human",
+     "sample": "bone marrow from deceased organ donors (Tabula Sapiens)",
+     "platform": "10x Chromium 3' v3",
+     "n_cells": 17941
+    },
+    "n_papers": 3,
+    "evidence_format": 2,
+    "values": [
+     0.3,
+     0.5,
+     1.0
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  }
+ }
+}
