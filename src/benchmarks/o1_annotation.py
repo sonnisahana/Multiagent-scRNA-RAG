@@ -83,43 +83,53 @@ def cluster_means(expr: ad.AnnData, leiden: pd.Series) -> tuple[np.ndarray, list
 
 
 # ------------------------------------------------------------------ methods
-def _r():
-    os.environ.setdefault("BIOCONDUCTOR_ONLINE_VERSION_DIAGNOSIS", "FALSE")
-    r_bin = r"C:\Program Files\R\R-4.6.1\bin\x64"
-    os.environ["R_HOME"] = r"C:\Program Files\R\R-4.6.1"
-    if r_bin not in os.environ.get("PATH", ""):
-        os.environ["PATH"] = r_bin + os.pathsep + os.environ.get("PATH", "")
-    import rpy2.robjects as ro
-    from rpy2.robjects.packages import importr
-    importr("SingleR"); importr("celldex")
-    return ro
+RSCRIPT = str(Path("C:/Program Files/R/R-4.6.1/bin/x64/Rscript.exe"))
+R_SCRIPT = ROOT / "scripts/singler_run.R"
+
+
+def _singler_rscript(profiles: np.ndarray, genes: list[str], ids: list[str], ref_args: list[str]) -> dict[str, dict]:
+    """SingleR (fine.tune=TRUE, prune=TRUE) via Rscript; rpy2 cannot start R here without Rtools."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        test = Path(tmp) / "test.csv"
+        out = Path(tmp) / "out.csv"
+        pd.DataFrame(profiles, index=genes, columns=ids).to_csv(test)
+        args = [RSCRIPT, str(R_SCRIPT), str(test), str(out)] + [a(tmp) if callable(a) else a for a in ref_args]
+        proc = subprocess.run(args, capture_output=True, text=True)
+        if proc.returncode != 0 or not out.exists():
+            raise RuntimeError(f"SingleR failed: {proc.stderr[-800:]}")
+        res = pd.read_csv(out, dtype={"cluster_id": str})
+    return {r.cluster_id: {"raw": r.label, "pruned": r.pruned, "delta_next": float(r.delta_next)} for r in res.itertuples()}
 
 
 def singler_celldex(profiles: np.ndarray, genes: list[str], ids: list[str], reference: str, level: str) -> dict[str, dict]:
-    ro = _r()
-    from rpy2.robjects import numpy2ri
-    from rpy2.robjects.conversion import localconverter
-    with localconverter(ro.default_converter + numpy2ri.converter):
-        ro.globalenv["o1_test"] = profiles
-    ro.globalenv["o1_genes"] = ro.StrVector(genes)
-    ro.globalenv["o1_ids"] = ro.StrVector(ids)
-    ro.r("rownames(o1_test) <- o1_genes; colnames(o1_test) <- o1_ids")
-    ro.r(f"o1_ref <- celldex::{reference}()")
-    ro.r(f"o1_pred <- SingleR::SingleR(test=o1_test, ref=o1_ref, labels=o1_ref${level}, fine.tune=TRUE, prune=TRUE)")
-    raw = list(map(str, ro.r("as.character(o1_pred$labels)")))
-    pruned = list(map(str, ro.r('ifelse(is.na(o1_pred$pruned.labels), "Unassigned", as.character(o1_pred$pruned.labels))')))
-    delta = list(map(float, ro.r("as.numeric(o1_pred$delta.next)")))
-    return {cid: {"raw": r, "pruned": p, "delta_next": d} for cid, r, p, d in zip(ids, raw, pruned, delta)}
+    return _singler_rscript(profiles, genes, ids, ["celldex", reference, level])
 
 
 def singler_baron(expr: ad.AnnData, leiden: pd.Series) -> dict[str, dict]:
-    from src.benchmarks.baron_pancreas_annotation_benchmark import run_singler
+    """Frozen Segerstolpe reference (logcounts layer, author labels) and Baron main mapping, as in the Baron harness."""
+    from scipy.io import mmwrite
+    from scipy.sparse import csr_matrix
+    from src.benchmarks.baron_pancreas_annotation_benchmark import map_prediction
     reference = ad.read_h5ad(SEGERSTOLPE)
-    genes = [g for g in expr.var_names if g in set(reference.var_names)]
+    ref_genes = set(map(str, reference.var_names))
+    genes = [g for g in map(str, expr.var_names) if g in ref_genes]
     profiles, ids = cluster_means(expr[:, genes], leiden)
-    rows, _ = run_singler(reference, profiles, genes, ids)
-    return {r["profile_id"]: {"raw": r["raw_label"], "pruned": r["pruned_label"], "main": r["main_prediction"],
-                              "delta_next": r["delta_next"]} for r in rows}
+    ref = reference[:, genes]
+    mat = ref.layers["logcounts"]
+
+    def write_ref(tmp):
+        mmwrite(str(Path(tmp) / "ref.mtx"), csr_matrix(mat).T.tocoo())
+        (Path(tmp) / "genes.txt").write_text("\n".join(genes) + "\n", encoding="utf-8")
+        (Path(tmp) / "labels.txt").write_text(
+            "\n".join(reference.obs["author_label"].astype(str)) + "\n", encoding="utf-8")
+        return str(Path(tmp) / "ref.mtx")
+    calls = _singler_rscript(profiles, genes, ids, ["matrix", write_ref,
+                                                    lambda tmp: str(Path(tmp) / "genes.txt"),
+                                                    lambda tmp: str(Path(tmp) / "labels.txt")])
+    for cid, c in calls.items():
+        c["main"] = map_prediction(c["pruned"], "main")[0]
+    return calls
 
 
 def marker_methods(expr: ad.AnnData, leiden: pd.Series) -> tuple[dict[str, str], dict[str, str]]:
