@@ -1,0 +1,31 @@
+{
+ "_note": "Pre-clustering facts for the fresh held-out set (closed-loop agent). Written 2026-12-10 before any run on these datasets; only file shapes were read, never labels.",
+ "ts_kidney": {
+  "tissue": "kidney",
+  "species": "human",
+  "sample": "kidney tissue from deceased organ donors (Tabula Sapiens)",
+  "platform": "10x Chromium 3' v3",
+  "n_cells": 11024
+ },
+ "ts_pancreas": {
+  "tissue": "pancreas",
+  "species": "human",
+  "sample": "whole pancreas tissue (exocrine and endocrine) from deceased organ donors (Tabula Sapiens)",
+  "platform": "10x Chromium 3' v3",
+  "n_cells": 14140
+ },
+ "ts_skin": {
+  "tissue": "skin",
+  "species": "human",
+  "sample": "skin tissue from deceased organ donors (Tabula Sapiens)",
+  "platform": "10x Chromium 3' v3",
+  "n_cells": 15757
+ },
+ "ts_prostate": {
+  "tissue": "prostate",
+  "species": "human",
+  "sample": "prostate tissue from deceased organ donors (Tabula Sapiens)",
+  "platform": "10x Chromium 3' v3",
+  "n_cells": 20405
+ }
+}
