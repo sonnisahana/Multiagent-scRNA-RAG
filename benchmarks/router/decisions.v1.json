@@ -1,0 +1,173 @@
+{
+ "run_utc": "2026-12-10T12:06:08+00:00",
+ "router_prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463",
+ "facts_sha256": "852ddc8ce838f8c2ad63322afcaa8551da0bb5736d4984b57503def8ff2cfc5c",
+ "decisions": {
+  "zheng68k": {
+   "use_rag": false,
+   "reason": "Although four papers report clustering resolutions for PBMC samples, the resolutions vary widely (0.1, 0.8, 1, 2) and the sample contexts differ (disease, therapy), so a default resolution is more appropriate.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "PBMC",
+     "species": "human",
+     "sample": "fresh peripheral blood mononuclear cells from one healthy donor",
+     "platform": "10x GemCode 3'",
+     "n_cells": 68579
+    },
+    "n_papers": 4,
+    "values": [
+     0.8,
+     2.0,
+     0.1,
+     1.0
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "pbmc12k": {
+   "use_rag": false,
+   "reason": "Although multiple papers report resolutions, they vary significantly and the dataset is healthy PBMC, while the papers cover disease states or specific cell therapies, making the reported resolutions not directly comparable.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "PBMC",
+     "species": "human",
+     "sample": "peripheral blood mononuclear cells from healthy donors (10x public PBMC samples)",
+     "platform": "10x Chromium 3'",
+     "n_cells": 11990
+    },
+    "n_papers": 4,
+    "values": [
+     0.8,
+     2.0,
+     0.1,
+     1.0
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "baron": {
+   "use_rag": false,
+   "reason": "The provided papers all focus on pancreatic ductal adenocarcinoma (PDAC), a cancerous tissue state, while this dataset represents healthy pancreatic islets from organ donors, making the published resolutions inappropriate.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "pancreas",
+     "species": "human",
+     "sample": "pancreatic islets from human organ donors",
+     "platform": "inDrop",
+     "n_cells": 10895
+    },
+    "n_papers": 4,
+    "values": [
+     0.05,
+     0.8,
+     0.6,
+     1.2
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "muraro": {
+   "use_rag": false,
+   "reason": "The provided papers all focus on pancreatic ductal adenocarcinoma (PDAC), a tumor, while this dataset is from healthy islets, making the published resolutions inappropriate.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "pancreas",
+     "species": "human",
+     "sample": "pancreatic islets from deceased organ donors",
+     "platform": "CEL-seq2",
+     "n_cells": 2122
+    },
+    "n_papers": 4,
+    "values": [
+     0.05,
+     0.8,
+     0.6,
+     1.2
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "paul15": {
+   "use_rag": true,
+   "reason": "Three papers report clustering resolutions for mouse bone marrow samples, and the dataset's sorted myeloid progenitor cells are comparable to the samples used in those publications, justifying the use of reported resolutions.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "bone_marrow",
+     "species": "mouse",
+     "sample": "sorted myeloid progenitor cells from mouse bone marrow",
+     "platform": "MARS-seq",
+     "n_cells": 2730
+    },
+    "n_papers": 3,
+    "values": [
+     0.3,
+     0.5,
+     1.0
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "ts_lung": {
+   "use_rag": true,
+   "reason": "Multiple papers (3/4) analyzing human lung adenocarcinoma consistently report using a resolution of 0.5, which is a reasonable starting point given the tissue and species match, despite the sample being whole tissue rather than tumor-specific.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "lung",
+     "species": "human",
+     "sample": "whole lung tissue from deceased organ donors (Tabula Sapiens)",
+     "platform": "10x Chromium 3' v3",
+     "n_cells": 62954
+    },
+    "n_papers": 4,
+    "values": [
+     0.5,
+     0.5,
+     0.5,
+     0.2
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "ts_bone_marrow": {
+   "use_rag": false,
+   "reason": "While the papers all use human bone marrow samples, they focus on osteoporosis and acute myeloid leukemia, which are distinct from the deceased organ donor bone marrow in this dataset, and there is no strong consensus on a single resolution.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "bone_marrow",
+     "species": "human",
+     "sample": "bone marrow from deceased organ donors (Tabula Sapiens)",
+     "platform": "10x Chromium 3' v3",
+     "n_cells": 17941
+    },
+    "n_papers": 3,
+    "values": [
+     0.3,
+     0.5,
+     1.0
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  }
+ }
+}
