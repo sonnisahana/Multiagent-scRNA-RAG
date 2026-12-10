@@ -23,6 +23,7 @@ import scanpy as sc
 from scipy.sparse import issparse
 from sklearn.metrics import (
     accuracy_score,
+    adjusted_rand_score,
     balanced_accuracy_score,
     confusion_matrix,
     f1_score,
@@ -433,6 +434,8 @@ def _score_taxonomy(
     metrics = {
         "macro_f1": float(f1_score(truth, predicted, labels=labels, average="macro", zero_division=0)),
         "accuracy": float(accuracy_score(truth, predicted)),
+        # O1b (PROTOCOL.md 6.2): agreement of predicted and true labels; Unassigned is its own group
+        "annotation_ari": float(adjusted_rand_score(truth, predicted)),
         "weighted_f1": float(f1_score(truth, predicted, labels=labels, average="weighted", zero_division=0)),
         "balanced_accuracy": float(balanced_accuracy_score(truth, predicted)),
         "unknown_unassigned_rate": float((~assigned).mean()),

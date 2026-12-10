@@ -35,3 +35,12 @@ def test_unsupported_false_assignment_rate():
     metrics,_,_=score_predictions(frame,"truth","pred",["alpha","other"],{"alpha"})
     assert metrics["taxonomy_eligibility"]==pytest.approx(1/3)
     assert metrics["unsupported_true_classes"]["false_assignment_rate"]==pytest.approx(.5)
+
+def test_annotation_ari_is_reported():
+    perfect=pd.DataFrame({"truth":["alpha","alpha","beta","beta"],"pred":["alpha","alpha","beta","beta"]})
+    relabelled=pd.DataFrame({"truth":["alpha","alpha","beta","beta"],"pred":["beta","beta","alpha","alpha"]})
+    mixed=pd.DataFrame({"truth":["alpha","alpha","beta","beta"],"pred":["alpha","beta","alpha","beta"]})
+    score=lambda f: score_predictions(f,"truth","pred",["alpha","beta"],{"alpha","beta"})[0]["annotation_ari"]
+    assert score(perfect)==pytest.approx(1.0)
+    assert score(relabelled)==pytest.approx(1.0)   # ARI ignores label names; accuracy does not
+    assert score(mixed)<=0.0

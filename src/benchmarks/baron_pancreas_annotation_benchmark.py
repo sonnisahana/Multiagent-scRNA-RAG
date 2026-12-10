@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 import scanpy as sc
 from scipy.sparse import issparse
-from sklearn.metrics import accuracy_score, balanced_accuracy_score, confusion_matrix, f1_score, precision_recall_fscore_support
+from sklearn.metrics import accuracy_score, adjusted_rand_score, balanced_accuracy_score, confusion_matrix, f1_score, precision_recall_fscore_support
 
 from src.benchmarks.pancreas_reference_preparation import (
     BARON_FINE_CLASSES, BARON_MAIN_CLASSES, FINE_MAPPING, MAIN_MAPPING, sha256_file,
@@ -157,6 +157,7 @@ def score_predictions(frame: pd.DataFrame, truth_column: str, prediction_column:
     precision, recall, f1, support = precision_recall_fscore_support(truth, pred, labels=classes, zero_division=0)
     metrics = {
         "n_cells": len(frame), "all_cell_accuracy": float(accuracy_score(truth, pred)),
+        "annotation_ari": float(adjusted_rand_score(truth, pred)),  # O1b metric (PROTOCOL.md 6.2)
         "macro_f1": float(f1_score(truth, pred, labels=classes, average="macro", zero_division=0)),
         "weighted_f1": float(f1_score(truth, pred, labels=classes, average="weighted", zero_division=0)),
         "balanced_accuracy": float(balanced_accuracy_score(truth, pred)),
