@@ -1,0 +1,219 @@
+{
+ "dataset_id": "ts_lung",
+ "tissue_query": "lung",
+ "n_seeds": 30,
+ "load": {
+  "source": "data/raw/tabula_sapiens/ts_lung_10x.h5ad",
+  "label_key": "cell_type",
+  "qc": {
+   "apply": true,
+   "mt": true,
+   "reason": "raw counts: section 3 QC"
+  }
+ },
+ "preprocessing": {
+  "cells_in": 62954,
+  "cells_after_qc": 59310,
+  "genes_used": 2000
+ },
+ "arms": {
+  "A0": {
+   "resolution": 0.7,
+   "source": "trusted default"
+  },
+  "A1": {
+   "resolution": 0.5,
+   "source": "accepted_direct_proposal",
+   "claim": {
+    "parameter": "resolution",
+    "value": 0.5,
+    "pmid": "43075063",
+    "tissue": "lung",
+    "verified": false,
+    "confidence": "MED",
+    "pmcid": "PMC13789994",
+    "doi": "10.3389/fimmu.2026.2001435",
+    "title": "Integration of bulk and single-cell transcriptomics via the Scissor algorithm reveals APOE-dependent cholesterol metabolic reprogramming in macrophages associated with osimertinib resistance in non-small cell lung cancer.",
+    "year": 2026,
+    "snippet": "Unsupervised clustering was performed with FindNeighbors and FindClusters (resolution = 0.5).",
+    "retrieval_score": null,
+    "evidence_id": "pmc13789994-resolution-0.5-cc604d19722",
+    "document_id": "PMC13789994",
+    "source_passage_sha256": "4b29345c4415786050e2a427dbd56ef452d04ef9265e981b60831ec18231d2cc",
+    "evidence_outcome": null,
+    "evidence_detail": {}
+   }
+  },
+  "A2": {
+   "resolution": 0.5,
+   "source": "verified_reported_use_consensus",
+   "verifier_log": [
+    {
+     "t": 1796920054.431,
+     "agent": "verifier",
+     "action": "parameter_finalized",
+     "detail": {
+      "parameter": "resolution",
+      "proposed": [
+       0.5,
+       0.5,
+       0.5,
+       0.2
+      ],
+      "rejected": [],
+      "final": 0.5,
+      "source": "verified_reported_use_consensus",
+      "verified": true,
+      "evidence_outcome": "verified_reported_use",
+      "evidence": {
+       "papers": [
+        "43075063",
+        "43090370",
+        "43127375",
+        "43127590"
+       ],
+       "values": [
+        0.2,
+        0.5,
+        0.5,
+        0.5
+       ],
+       "rule": "median",
+       "min_papers": 3
+      }
+     }
+    }
+   ]
+  },
+  "A3": {
+   "resolution": 0.5,
+   "source": "router use_rag=True (gemma3:27b)",
+   "reason": "Multiple papers (3/4) used a resolution of 0.5 for human lung tissue, and the dataset is comparable as it is also human lung tissue, although from healthy donors rather than cancer."
+  },
+  "C3": {
+   "resolution": 0.4,
+   "source": "random off-tissue chunk (seed 0, draw 6)",
+   "claim": {
+    "pmcid": "PMC13742446",
+    "pmid": "42999092",
+    "tissue": "other",
+    "sentence": "= 50) and the function ‘FindClusters’ (setting resolution = 0.4) were performed on the SCT assay, and cells were embedded in two dimensions using the function ‘RunUMAP’ (setting dims = 1:30, metric = “euclidean”).",
+    "extractor": "gemma3:27b"
+   }
+  },
+  "C4": {
+   "resolution": 0.4,
+   "source": "top claim for tissue query 'tumor'",
+   "claim": {
+    "pmid": "42628796",
+    "pmcid": "PMC13742103",
+    "title": "Bile extracellular vesicles for early cholangiocarcinoma detection in primary sclerosing cholangitis",
+    "extracted_sentence": "Unsupervised clustering was performed using the Leiden algorithm across multiple resolutions, with a resolution of 0.4 chosen as optimal.",
+    "extractor": "gemma3:27b"
+   }
+  },
+  "C2": {
+   "resolution": 0.1,
+   "source": "stability selector (chooseR-style)",
+   "grid_scores": {
+    "0.1": 0.9353350999149168,
+    "0.2": 0.9039010920540946,
+    "0.3": 0.8984666850953265,
+    "0.4": 0.9244353432780297,
+    "0.5": 0.9284374205070276,
+    "0.6": 0.9217920997589081,
+    "0.7": 0.908884636284849,
+    "0.8": 0.8811281118644633,
+    "0.9": 0.8597593651239492,
+    "1.0": 0.8597596585424945,
+    "1.1": 0.8580864833515278,
+    "1.2": 0.8554408852864707,
+    "1.3": 0.8367625551247598,
+    "1.4": 0.8212537136534401,
+    "1.5": 0.8095780438888862,
+    "1.6": 0.8043933398762279,
+    "1.7": 0.7974249878553238,
+    "1.8": 0.7948266916830888,
+    "1.9": 0.7923525502517829,
+    "2.0": 0.7927257243513057
+   }
+  },
+  "C1": {
+   "resolution": 0.1,
+   "source": "oracle: best mean ARI on the grid (uses labels; upper bound only)"
+  }
+ },
+ "summary": {
+  "A0": {
+   "resolution": 0.7,
+   "mean_ari": 0.48594976806451307,
+   "sd_ari": 0.005789830542687113,
+   "mean_nmi": 0.7422973829580733,
+   "mean_n_clusters": 34.46666666666667
+  },
+  "A1": {
+   "resolution": 0.5,
+   "mean_ari": 0.4963858078384916,
+   "sd_ari": 0.005229954105576737,
+   "mean_nmi": 0.7466776620151153,
+   "mean_n_clusters": 29.0
+  },
+  "A2": {
+   "resolution": 0.5,
+   "mean_ari": 0.4963858078384916,
+   "sd_ari": 0.005229954105576737,
+   "mean_nmi": 0.7466776620151153,
+   "mean_n_clusters": 29.0
+  },
+  "A3": {
+   "resolution": 0.5,
+   "mean_ari": 0.4963858078384916,
+   "sd_ari": 0.005229954105576737,
+   "mean_nmi": 0.7466776620151153,
+   "mean_n_clusters": 29.0
+  },
+  "C1": {
+   "resolution": 0.1,
+   "mean_ari": 0.622567288937664,
+   "sd_ari": 0.004516847402022313,
+   "mean_nmi": 0.7770940482714856,
+   "mean_n_clusters": 14.5
+  },
+  "C2": {
+   "resolution": 0.1,
+   "mean_ari": 0.622567288937664,
+   "sd_ari": 0.004516847402022313,
+   "mean_nmi": 0.7770940482714856,
+   "mean_n_clusters": 14.5
+  },
+  "C3": {
+   "resolution": 0.4,
+   "mean_ari": 0.5029772285003564,
+   "sd_ari": 0.0037559418502316616,
+   "mean_nmi": 0.7483135204600846,
+   "mean_n_clusters": 28.566666666666666
+  },
+  "C4": {
+   "resolution": 0.4,
+   "mean_ari": 0.5029772285003564,
+   "sd_ari": 0.0037559418502316616,
+   "mean_nmi": 0.7483135204600846,
+   "mean_n_clusters": 28.566666666666666
+  }
+ },
+ "timings_seconds": {
+  "load_preprocess": 46.1,
+  "rag_arms": 28.8,
+  "c2": 1120.3,
+  "leiden_all": 2286.9,
+  "total": 3482.1
+ },
+ "provenance": {
+  "git_commit": "5516f780cf9850da17007f1437dc4ae898c9c326",
+  "gate2_lock_sha256": "1ddbb6073d798eccf55227f6c668a0468095653c80202f70d9f876a4a3e7ae33",
+  "lock_verified": true,
+  "labels_sha256": "10762c97099ca992d6a006e2d6b6b9ef2da3863d34eb62e5b394c7e09458b7fb",
+  "cell_ids_sha256": "da087e64c15cf9d1b9b276a2b3c4e68d5e11b7e093bc711ff69ffaec66c8d705",
+  "run_utc": "20261210T172441Z"
+ }
+}

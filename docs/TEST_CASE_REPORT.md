@@ -1,7 +1,7 @@
 # Test Case Report: Multi-Agent RAG Framework for scRNA-seq Analysis
 
 **Project:** A Multi-Agent Retrieval-Augmented Framework for Reliable scRNA-seq UMAP Analysis and Cell Type Annotation
-**Report date:** 2026-12-10 · **Code version:** branch `paper/journal-v1` · **Frozen inputs:** tag `gate2-frozen`
+**Report date:** 2026-12-10 (updated after the full run) · **Code version:** branch `paper/journal-v1` · **Frozen inputs:** tag `gate2-frozen`
 
 This report summarises the results of every test case run on the project. It follows the
 standard structure: test plan, test case specifications (Test Case ID, Objective,
@@ -51,7 +51,7 @@ fixed defect.
 |---|---|---|
 | Protocol frozen (G1) | 2026-12-12 | Done early |
 | Inputs frozen by checksum (G2) | 2026-12-20 | Done 2026-12-10 (`gate2-frozen`) |
-| Full benchmark run (G3) | 2026-12-27 | 5 of 7 datasets complete, 2 running |
+| Full benchmark run (G3) | 2026-12-27 | Done 2026-12-10 (7 datasets) plus 3 held-out datasets |
 | Analysis and tables | 2026-12-28 to 31 | Not started |
 
 ### 1.5 Risk management
@@ -184,7 +184,7 @@ the counts are from the run of 2026-12-10.
 | Steps | Call health; upload a bad extension; run with a missing file; query an unknown job; run on preprocessed data |
 | Input Data | Test client requests |
 | Expected Result | 200 for health; 4xx for bad input; failed status written; pipeline within the time budget |
-| Actual Result | As expected (`tests/integration/*`: 10 checks) |
+| Actual Result | As expected (`tests/integration/*`: 14 checks, including the demo endpoints: examples, use-example path safety, PDF-only paper check, dataset context) |
 | Status | **PASS** |
 
 ### TC-10: Benchmark harnesses (arm parity and label isolation)
@@ -224,6 +224,32 @@ the counts are from the run of 2026-12-10.
 | Input Data | Synthetic results |
 | Expected Result | Correct values, no duplicate citations |
 | Actual Result | As expected (`tests/reporting/test_reporting.py`: 3 checks) |
+| Status | **PASS** |
+
+### TC-13: Demo front end, examples and paper check
+
+| Field | Description |
+|---|---|
+| Test Case ID | TC-13 |
+| Test Case Objective | The Streamlit app runs every page against the API, example datasets run end to end, and "Check a paper" returns a verdict |
+| Pre-requisite | API (`uvicorn src.api.main:app`), Streamlit (`streamlit run src/ui/app.py`), Ollama, examples built (`scripts/build_examples.py`) |
+| Steps | 1. Run example 04 (mouse bone marrow) and 05 (lung) through the API. 2. Check the six example papers. 3. Open Home, Analyse data, Results, Evidence & decisions and Check a paper in headless Chromium (Playwright) and screenshot |
+| Input Data | `examples/datasets/*.h5ad`, `examples/papers/*.pdf` |
+| Expected Result | Mouse → router skips RAG; lung → router uses RAG, resolution 0.5 from the 3-paper median; each paper gets the verdict in its file name; pages render with no console errors |
+| Actual Result | As expected. Mouse: skipped ("human samples, not comparable"); lung: 0.5 via `verified_reported_use_consensus`, 6 claims shown; all six papers matched their expected verdict; 5 pages rendered, 0 console errors. Found and fixed D-12 and D-13 during this test |
+| Status | **PASS** (after D-12, D-13) |
+
+### TC-14: Observability (Arize Phoenix tracing)
+
+| Field | Description |
+|---|---|
+| Test Case ID | TC-14 |
+| Test Case Objective | With `TRACING=1`, retrievals, LLM calls, verifier outcomes and router decisions reach Phoenix; with tracing off nothing changes |
+| Pre-requisite | Phoenix server running (`venv-phoenix\Scripts\phoenix serve`) |
+| Steps | 1. Traced retrieval + paper check. 2. Query the Phoenix REST API for the project's spans. 3. Run the full test suite with tracing off |
+| Input Data | One retrieval query; example paper PDF |
+| Expected Result | RETRIEVER span with documents and an LLM span arrive; test suite unaffected |
+| Actual Result | Spans `kb1_retrieval` (5 documents) and `ChatCompletion` received; 231/231 tests pass with tracing off |
 | Status | **PASS** |
 
 ---
@@ -269,8 +295,8 @@ before any run. A FAIL here means a target was not reached, not that the code is
 | Steps | Run the verifier on both sets; compute sensitivity and specificity with Wilson intervals |
 | Input Data | Synthetic adversarial claims; realistic set |
 | Expected Result | Sensitivity ≥ 90% on both sets |
-| Actual Result | Synthetic set: detection-rate test passes. **Realistic set not yet built** |
-| Status | **PARTIAL**: synthetic PASS, realistic **NOT EXECUTED** |
+| Actual Result | Synthetic set: detection-rate test passes. Realistic set (`benchmarks/verifier_test/`, 53 claims built before running): **sensitivity 38/38 = 1.000** (95% CI 0.908–1.000), **specificity 15/15 = 1.000** (0.796–1.000); every rejection had the expected reason (tissue_mismatch, identifier_conflict, value_mismatch, malformed_evidence, missing_evidence) |
+| Status | **PASS** |
 
 ### TC-EV-04: Router decisions on benchmark datasets
 
@@ -295,8 +321,8 @@ before any run. A FAIL here means a target was not reached, not that the code is
 | Steps | `python -m src.benchmarks.journal_run <datasets>` (A0–A3, C1–C4, 30 seeds) then `scripts/analyze_journal_run.py` |
 | Input Data | 7 benchmark datasets |
 | Expected Result | Per-dataset paired tests and the across-dataset test reported |
-| Actual Result | 5 of 7 datasets complete; Zheng68k and TS Lung running. Known before the run: A2 = A0 on Baron and Muraro (pancreas consensus 0.7), so at most 5 non-zero differences and p ≥ 0.0625 |
-| Status | **IN PROGRESS** (expected to fail the significance test; effect sizes will be reported) |
+| Actual Result | All 7 datasets complete. A2 − A0: +0.008 (PBMC-12k), +0.021 (TS Bone Marrow), +0.010 (TS Lung), −0.002 (Zheng68k), −0.021 (Paul15), 0 (Baron, Muraro); exact Wilcoxon p = 0.625. A1 − A0: 2 up / 3 down (down to −0.192), p = 0.44. C2 stability selector beats A2 on 5 of 7 datasets (up to +0.44) |
+| Status | **FAIL** (O2 not supported: no significant improvement; verification removes the large losses of unverified values) |
 
 ### TC-EV-06: O1a, cluster-level annotation accuracy ≥ 75%
 
@@ -324,6 +350,32 @@ before any run. A FAIL here means a target was not reached, not that the code is
 | Actual Result | ARI **0.622**, accuracy **0.774**. Cause: SingleR pruning marked two correct "T cell" calls (10,758 cells) as Unassigned, and one cluster mixes NK and T cells. Post hoc, not used for the verdict: unpruned accuracy 0.870, ceiling for this clustering 0.898 |
 | Status | **FAIL** |
 
+### TC-EV-08: Exploratory arms on held-out datasets (post hoc)
+
+| Field | Description |
+|---|---|
+| Test Case ID | TC-EV-08 |
+| Test Case Objective | Test whether an LLM-only choice (L1) or a literature-informed hybrid (H1: expected cell-type count + stability) improves on the stability selector, on datasets unused in their design |
+| Pre-requisite | Arms, held-out data, facts and router decisions committed before any held-out run |
+| Steps | Run He Blood, Lawlor, Segerstolpe through the journal runner; `src/benchmarks/exploratory_arms.py` on all 10 datasets |
+| Input Data | 7 development + 3 held-out datasets |
+| Expected Result | H1 > C2 on held-out datasets |
+| Actual Result | H1 chose the same resolution as C2 on 9 of 10 datasets (all 3 held-out); on Zheng68k +0.005. L1 beats the 0.7 default on 7 of 10 but stays below C2. Held-out datasets reproduce the main pattern (A1 down to −0.20; A2/A3 never below A0) |
+| Status | **FAIL** (no improvement over C2; reported as a negative exploratory result) |
+
+### TC-EV-09: LLM-judge retrieval evaluation (Phoenix evals)
+
+| Field | Description |
+|---|---|
+| Test Case ID | TC-EV-09 |
+| Test Case Objective | Rate every retrieved passage with an independent LLM judge and compare with the known-source ground truth |
+| Pre-requisite | 52 queries traced to Phoenix project `scrna-rag-retrieval` |
+| Steps | `scripts/phoenix_eval_retrieval.py` (Phoenix RetrievalRelevanceEvaluator, judge llama3.1) |
+| Input Data | 260 retrieved documents |
+| Expected Result | Judgements logged to Phoenix; precision and agreement reported |
+| Actual Result | Precision@5 0.912; all 52 queries have a relevant passage; agreement with known-source labels only 0.496 (the judge accepts any clustering passage for the tissue) |
+| Status | **PASS** (evaluation ran; shows LLM-judge relevance is lenient) |
+
 ---
 
 ## 4. Execution summary
@@ -332,12 +384,12 @@ before any run. A FAIL here means a target was not reached, not that the code is
 
 | Level | Test files | Tests | Passed | Failed | Skipped |
 |---|---|---|---|---|---|
-| Unit + integration (agents, RAG, pipeline, API, reporting) | 24 | 144 | 144 | 0 | 0 |
+| Unit + integration (agents, RAG, pipeline, API, reporting) | 25 | 150 | 150 | 0 | 0 |
 | Benchmark harness tests | 10 | 73 | 73 | 0 | 0 |
 | System (end-to-end graph, retries, audit) and reproducibility | 4 | 8 | 8 | 0 | 0 |
-| **Total** | **38** | **225** | **225** | **0** | **0** |
+| **Total** | **39** | **231** | **231** | **0** | **0** |
 
-Command: `venv\Scripts\python -m pytest -q` (≈95 s).
+Command: `venv\Scripts\python -m pytest -q` (≈125 s, run of 2026-12-10 evening).
 
 ### 4.2 Evaluation and acceptance tests
 
@@ -345,11 +397,13 @@ Command: `venv\Scripts\python -m pytest -q` (≈95 s).
 |---|---|
 | TC-EV-01 Retrieval | PASS |
 | TC-EV-02 Extraction | PASS |
-| TC-EV-03 Verifier sensitivity | PARTIAL (realistic set not executed) |
+| TC-EV-03 Verifier sensitivity | PASS (38/38, 15/15) |
 | TC-EV-04 Router decisions | PASS (after D-08) |
-| TC-EV-05 O2 clustering | IN PROGRESS |
+| TC-EV-05 O2 clustering | FAIL (no significant effect) |
 | TC-EV-06 O1a | 1 PASS, 2 FAIL |
 | TC-EV-07 O1b | FAIL |
+| TC-EV-08 Exploratory hybrid (held-out) | FAIL (no gain over C2) |
+| TC-EV-09 LLM-judge retrieval eval | PASS |
 
 ### 4.3 Defect log (defects found by testing)
 
@@ -366,18 +420,23 @@ Command: `venv\Scripts\python -m pytest -q` (≈95 s).
 | D-09 | rpy2 could not start R on this machine (no Rtools) | O1 run | SingleR called through Rscript with identical settings | Closed |
 | D-10 | Regex extractor read ranges as values and missed integers | TC-EV-02 | gemma3:27b adopted; regex kept only as logged fallback | Closed |
 | D-11 | Old index stored the PMC number in the `pmid` field | TC-EV-01 | Handled in evaluation; fixed in v2 corpus | Closed |
+| D-12 | App annotation silently ran without SingleR (rpy2 cannot start R without Rtools) | TC-13 | `method_singler` uses the Rscript bridge | Closed |
+| D-13 | PBMC-only marker panels labelled lung cells as blood types | TC-13 | Marker and KB-2 methods abstain on non-PBMC tissue; regression test added | Closed |
+| D-14 | Evidence-review candidate finder required the word "cluster" and missed "annotated at resolution 0.8" (PMC13793541, rejected as range-only) | Paper check | Logged as a limitation; frozen evidence unchanged | Open (limitation) |
+| D-15 | Paper check listed an out-of-range value (resolution = 10) as usable | TC-13 | Values outside (0, 3] are flagged, as for arm A1 | Closed |
 
 ### 4.4 Traceability: objectives to test cases
 
 | Objective / requirement | Test cases |
 |---|---|
 | O1: annotation (O1a cluster accuracy, O1b Zheng68k ARI/accuracy) | TC-07, TC-EV-06, TC-EV-07 |
-| O2: RAG improves clustering over defaults | TC-03, TC-05, TC-06, TC-10, TC-EV-01, TC-EV-02, TC-EV-04, TC-EV-05 |
+| O2: RAG improves clustering over defaults | TC-03, TC-05, TC-06, TC-10, TC-EV-01, TC-EV-02, TC-EV-04, TC-EV-05, TC-EV-08, TC-EV-09 |
 | O3a: verifier rejects unsafe claims | TC-04, TC-EV-03 |
-| Reliability and reproducibility | TC-08, TC-09, TC-11 |
+| Reliability and reproducibility | TC-08, TC-09, TC-11, TC-14 |
+| Demonstration and usability | TC-13 |
 
 ### 4.5 Open items
 
-1. TC-EV-05: finish Zheng68k and TS Lung, then run the O2 analysis.
-2. TC-EV-03: build the realistic verifier test set (≥30 defective and ≥10 correct claims from real KB-1 passages).
-3. The 133 extraction gold labels that have a value are labelled by Claude (AI) and not yet checked by a person (the 70 "no value" labels were checked).
+1. The 133 extraction gold labels that have a value are labelled by Claude (AI) and not yet checked by a person (the 70 "no value" labels were checked).
+2. D-14: the evidence review may contain other false rejections where the final value is stated without the word "cluster".
+3. He et al. Bone Marrow and Lung could not be downloaded (server errors), so the held-out set has 3 datasets instead of 5.

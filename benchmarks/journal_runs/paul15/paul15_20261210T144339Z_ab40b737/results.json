@@ -1,0 +1,216 @@
+{
+ "dataset_id": "paul15",
+ "tissue_query": "bone_marrow",
+ "n_seeds": 30,
+ "load": {
+  "source": "data/raw/extra/paul15.h5ad",
+  "label_key": "paul15_clusters",
+  "qc": {
+   "apply": true,
+   "mt": false,
+   "reason": "raw counts: section 3 QC"
+  }
+ },
+ "preprocessing": {
+  "cells_in": 2730,
+  "cells_after_qc": 2730,
+  "genes_used": 2000
+ },
+ "arms": {
+  "A0": {
+   "resolution": 0.7,
+   "source": "trusted default"
+  },
+  "A1": {
+   "resolution": 0.5,
+   "source": "accepted_direct_proposal",
+   "claim": {
+    "parameter": "resolution",
+    "value": 0.3,
+    "pmid": "43093514",
+    "tissue": "bone_marrow",
+    "verified": false,
+    "confidence": "MED",
+    "pmcid": "PMC13806390",
+    "doi": "10.3390/molecules31224114",
+    "title": "Integrative Multi-Omics and Single-Cell Transcriptomics Reveal Associations Between Angiogenesis- and Programmed Cell Death-Related Transcriptional Programs and Identify EGFL7 and PROC as Candidate Biomarkers in Postmenopausal Osteoporosis.",
+    "year": 2026,
+    "snippet": "Unsupervised Louvain clustering (optimal resolution 0.3, evaluated via clustree) and canonical marker profiling delineated cell lineages.",
+    "retrieval_score": null,
+    "evidence_id": "pmc13806390-resolution-0.3-c10b578f711",
+    "document_id": "PMC13806390",
+    "source_passage_sha256": "423842ece0963667a43185bf0946452c83fc275c7ac2d8533c9e64f00e1c8063",
+    "evidence_outcome": null,
+    "evidence_detail": {}
+   }
+  },
+  "A2": {
+   "resolution": 0.5,
+   "source": "verified_reported_use_consensus",
+   "verifier_log": [
+    {
+     "t": 1796913698.956,
+     "agent": "verifier",
+     "action": "parameter_finalized",
+     "detail": {
+      "parameter": "resolution",
+      "proposed": [
+       0.3,
+       0.5,
+       1.0
+      ],
+      "rejected": [],
+      "final": 0.5,
+      "source": "verified_reported_use_consensus",
+      "verified": true,
+      "evidence_outcome": "verified_reported_use",
+      "evidence": {
+       "papers": [
+        "43093398",
+        "43093514",
+        "43155737"
+       ],
+       "values": [
+        0.3,
+        0.5,
+        1.0
+       ],
+       "rule": "median",
+       "min_papers": 3
+      }
+     }
+    }
+   ]
+  },
+  "A3": {
+   "resolution": 0.7,
+   "source": "router use_rag=False (gemma3:27b)",
+   "reason": "The published papers all use human samples, which are not comparable to this mouse bone marrow dataset, therefore the default resolution should be used."
+  },
+  "C3": {
+   "resolution": 0.4,
+   "source": "random off-tissue chunk (seed 0, draw 26)",
+   "claim": {
+    "pmcid": "PMC13738486",
+    "pmid": "42995897",
+    "tissue": "other",
+    "sentence": "A resolution of 0.4 was used for GEX, BCR, CE, and CF, and a resolution of 0.3 was used for GEX with IG genes retained.",
+    "extractor": "gemma3:27b"
+   }
+  },
+  "C4": {
+   "resolution": 0.4,
+   "source": "top claim for tissue query 'tumor'",
+   "claim": {
+    "pmid": "42628796",
+    "pmcid": "PMC13742103",
+    "title": "Bile extracellular vesicles for early cholangiocarcinoma detection in primary sclerosing cholangitis",
+    "extracted_sentence": "Unsupervised clustering was performed using the Leiden algorithm across multiple resolutions, with a resolution of 0.4 chosen as optimal.",
+    "extractor": "gemma3:27b"
+   }
+  },
+  "C2": {
+   "resolution": 0.1,
+   "source": "stability selector (chooseR-style)",
+   "grid_scores": {
+    "0.1": 0.891913557804404,
+    "0.2": 0.8823934155545334,
+    "0.3": 0.7432721014624947,
+    "0.4": 0.7504292680121685,
+    "0.5": 0.7172914145932463,
+    "0.6": 0.7095139618163774,
+    "0.7": 0.7071522591502782,
+    "0.8": 0.6996143786126694,
+    "0.9": 0.6841835541163777,
+    "1.0": 0.6423867899476429,
+    "1.1": 0.6214390208554846,
+    "1.2": 0.6138619398988328,
+    "1.3": 0.6087849036681381,
+    "1.4": 0.5931837246389159,
+    "1.5": 0.5960071305213711,
+    "1.6": 0.5968009867722597,
+    "1.7": 0.579027609212165,
+    "1.8": 0.5781154302885803,
+    "1.9": 0.5681786906819424,
+    "2.0": 0.558412294874194
+   }
+  },
+  "C1": {
+   "resolution": 1.0,
+   "source": "oracle: best mean ARI on the grid (uses labels; upper bound only)"
+  }
+ },
+ "summary": {
+  "A0": {
+   "resolution": 0.7,
+   "mean_ari": 0.31809221734851045,
+   "sd_ari": 0.01236428239921491,
+   "mean_nmi": 0.5431658955576898,
+   "mean_n_clusters": 7.966666666666667
+  },
+  "A1": {
+   "resolution": 0.5,
+   "mean_ari": 0.29748122454632103,
+   "sd_ari": 0.012874598761185345,
+   "mean_nmi": 0.5344479711161729,
+   "mean_n_clusters": 6.733333333333333
+  },
+  "A2": {
+   "resolution": 0.5,
+   "mean_ari": 0.29748122454632103,
+   "sd_ari": 0.012874598761185345,
+   "mean_nmi": 0.5344479711161729,
+   "mean_n_clusters": 6.733333333333333
+  },
+  "A3": {
+   "resolution": 0.7,
+   "mean_ari": 0.31809221734851045,
+   "sd_ari": 0.01236428239921491,
+   "mean_nmi": 0.5431658955576898,
+   "mean_n_clusters": 7.966666666666667
+  },
+  "C1": {
+   "resolution": 1.0,
+   "mean_ari": 0.3317262605481704,
+   "sd_ari": 0.017638229996864808,
+   "mean_nmi": 0.556160120528472,
+   "mean_n_clusters": 10.033333333333333
+  },
+  "C2": {
+   "resolution": 0.1,
+   "mean_ari": 0.16844912507831863,
+   "sd_ari": 0.0003290485744051782,
+   "mean_nmi": 0.4214433287212034,
+   "mean_n_clusters": 4.0
+  },
+  "C3": {
+   "resolution": 0.4,
+   "mean_ari": 0.27925666830879187,
+   "sd_ari": 0.014669453296479517,
+   "mean_nmi": 0.5272453878137703,
+   "mean_n_clusters": 5.933333333333334
+  },
+  "C4": {
+   "resolution": 0.4,
+   "mean_ari": 0.27925666830879187,
+   "sd_ari": 0.014669453296479517,
+   "mean_nmi": 0.5272453878137703,
+   "mean_n_clusters": 5.933333333333334
+  }
+ },
+ "timings_seconds": {
+  "load_preprocess": 11.1,
+  "rag_arms": 27.7,
+  "c2": 40.2,
+  "leiden_all": 59.2,
+  "total": 138.3
+ },
+ "provenance": {
+  "git_commit": "e70dbdab1dfc3fb3bb9c79bf5bcb4ab34134acb9",
+  "gate2_lock_sha256": "1ddbb6073d798eccf55227f6c668a0468095653c80202f70d9f876a4a3e7ae33",
+  "lock_verified": true,
+  "labels_sha256": "42e81766781ffeb58e026494ea6c79128f19d9fcdb256c94d2d1bdb67b07938a",
+  "cell_ids_sha256": "4917c5eab5f381b8e4b247ba3e5874118228a8d6e7203853a0e30cbb32085411",
+  "run_utc": "20261210T144339Z"
+ }
+}
