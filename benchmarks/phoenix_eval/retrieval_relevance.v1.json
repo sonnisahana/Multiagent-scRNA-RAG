@@ -1,0 +1,18 @@
+{
+ "judge": "llama3.1",
+ "evaluator": "phoenix.evals RetrievalRelevanceEvaluator (per document)",
+ "queries": 52,
+ "documents_judged": 260,
+ "precision@5_llm_judge": 0.912,
+ "queries_with_a_relevant_doc_in_top5": 1.0,
+ "precision@5_by_tissue": {
+  "PBMC": 0.969,
+  "bone_marrow": 0.969,
+  "lung": 0.908,
+  "pancreas": 0.8
+ },
+ "agreement_with_known_source_labels": 0.496,
+ "judge_relevant_but_not_known_source": 118,
+ "known_source_but_judged_irrelevant": 13,
+ "unjudged_documents": 0
+}

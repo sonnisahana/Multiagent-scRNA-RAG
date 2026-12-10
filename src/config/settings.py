@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     router_model: str = "gemma3:27b"
     router_cache: str = "data/kb/router_cache.jsonl"
 
+    # Observability (Arize Phoenix); off by default, enable with TRACING=1
+    tracing: bool = False
+    phoenix_endpoint: str = "http://localhost:6006"
+
     log_level: str = "INFO"
     max_retries: int = 3
 

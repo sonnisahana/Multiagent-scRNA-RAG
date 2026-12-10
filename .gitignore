@@ -21,3 +21,9 @@ benchmarks/controlled_runs/
 benchmarks/analysis_outputs/
 *.h5ad
 .pytest_tmp*/
+
+# demo files (regenerate: python scripts/build_examples.py)
+examples/datasets/
+examples/papers/
+venv-phoenix/
+.phoenix/

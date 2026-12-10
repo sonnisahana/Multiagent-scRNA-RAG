@@ -149,6 +149,10 @@ class VerifierAgent(BaseAgent):
         verdict = self._evidence_verdict(claim, state)
         claim.evidence_outcome = verdict.outcome
         claim.evidence_detail = verdict.to_dict()
+        from src.observability.tracing import set_output, span
+        with span("verify_claim", "EVALUATOR", parameter=claim.parameter, value=str(claim.value),
+                  pmid=claim.pmid or "", tissue=state.tissue) as s:
+            set_output(s, {"outcome": verdict.outcome, "verified": verdict.verified, "reasons": list(verdict.reasons)})
         if not verdict.verified:
             reasons.extend(verdict.reasons or (verdict.outcome,))
             if verdict.outcome not in reasons:

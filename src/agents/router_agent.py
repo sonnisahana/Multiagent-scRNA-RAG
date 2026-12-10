@@ -155,7 +155,10 @@ class RouterAgent(BaseAgent):
         dataset = {"tissue": state.tissue, **(state.dataset_context or {})}
         if state.adata is not None and "n_cells" not in dataset:
             dataset["n_cells"] = int(state.adata.n_obs)
-        decision = self.decide(dataset)
+        from src.observability.tracing import set_output, span
+        with span("router_decision", "CHAIN", tissue=str(dataset.get("tissue")), model=self.model) as s:
+            decision = self.decide(dataset)
+            set_output(s, {"use_rag": decision.use_rag, "reason": decision.reason, "decided_by": decision.decided_by})
         state.use_rag = decision.use_rag
         state.log_event(self.agent_id, "routed", decision.to_dict())
         return state

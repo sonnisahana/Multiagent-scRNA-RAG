@@ -15,6 +15,7 @@ class Retriever:
                  k: int = 5, overfetch: int = 4) -> list[dict]:
         """Fetch k*overfetch by similarity, then prefer this tissue, then
         'general', then everything else. Returns the top k."""
+        from src.observability.tracing import record_retrieval, span
         hits = self.store.search(query, k=k * overfetch)
 
         def rank(h: dict) -> int:
@@ -26,4 +27,6 @@ class Retriever:
             return 2            # other tissues last
 
         hits.sort(key=lambda h: (rank(h), -h["score"]))
+        with span("kb1_retrieval", "RETRIEVER", tissue=tissue, k=k) as s:
+            record_retrieval(s, query, hits[:k])
         return hits[:k]
