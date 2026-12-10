@@ -7,6 +7,7 @@ from loguru import logger
 
 from src.schemas.config import PipelineConfig     # the frozen Member 1 <-> 2 contract
 from src.rag.retriever import Retriever
+from src.rag.reviewed_evidence_retriever import ReviewedEvidenceRetriever
 from src.rag.llm_extractor import extract_parameters_llm
 
 # --- regex heuristics: find the number tied to each parameter's keyword ---
@@ -50,7 +51,32 @@ def _claim(parameter: str, value, hit: dict) -> dict:
         "year": hit.get("year"),
         "source_passage": passage,
         "source_passage_sha256": hashlib.sha256(passage.encode("utf-8")).hexdigest(),
+        "claim_scope": "untrusted_discovery",
+        "promotion_eligible": False,
+        "supports_recommendation": False,
+        "supports_optimality": False,
+        "retrieval_source": "untrusted_faiss",
         "confidence": "MED",     # default; Verifier upgrades to HIGH or downgrades
+    }
+
+
+
+def _reviewed_claim(hit: dict) -> dict:
+    """Preserve a reviewed record's structured value and exact provenance."""
+    return {
+        "parameter": hit["parameter"], "value": hit["value"],
+        "pmid": hit.get("pmid", ""), "pmcid": hit.get("pmcid"),
+        "doi": hit.get("doi"), "title": hit.get("title"),
+        "year": hit.get("year"), "tissue": hit.get("tissue", "general"),
+        "snippet": hit["source_passage"][:160], "retrieval_score": None,
+        "evidence_id": hit["evidence_id"], "document_id": hit["document_id"],
+        "source_passage": hit["source_passage"],
+        "source_passage_sha256": hit["source_passage_sha256"],
+        "claim_scope": hit.get("claim_scope"),
+        "promotion_eligible": bool(hit.get("promotion_eligible", False)),
+        "supports_recommendation": bool(hit.get("supports_recommendation", False)),
+        "supports_optimality": bool(hit.get("supports_optimality", False)),
+        "retrieval_source": hit.get("retrieval_source"), "confidence": "MED",
     }
 
 
@@ -66,6 +92,13 @@ def recommend_parameters(tissue: str = "general", disease: str = "") -> tuple[Pi
 
     cfg = PipelineConfig()          # start from defaults; override what we find
     claims: list[dict] = []
+
+    # Reviewed candidates are separate from FAISS and still require full
+    # EvidenceValidator authentication before they can be trusted.
+    reviewed = ReviewedEvidenceRetriever()
+    for parameter in ("mito_pct", "n_pcs", "resolution"):
+        for hit in reviewed.retrieve(parameter=parameter, tissue=tissue):
+            claims.append(_reviewed_claim(hit))
 
     mito, h = _first_match(_MITO, hits, upper=True)
     if mito is not None:

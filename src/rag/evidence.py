@@ -22,12 +22,21 @@ DEFAULT_EVIDENCE_MANIFEST = Path("data/kb/parameter_evidence.v1.json")
 # Production intentionally has no trust anchor until an independently obtained
 # authoritative snapshot is reviewed and its digest is pinned in code. Manifest
 # fields and environment variables cannot add trust anchors.
-PRODUCTION_TRUSTED_SNAPSHOT_PINS: dict[str, str] = {}
+PRODUCTION_TRUSTED_SNAPSHOT_PINS: dict[str, str] = {
+    # Independently acquired NCBI PubMed record preserved by Stage 9B.  This
+    # pin authenticates publication identity only; claim support is still
+    # checked separately against the original PMC source passage and context.
+    "ncbi-pubmed-stage9b-20261028":
+        "acd6640c748a3d3e17261970f0389d71b22b2a8af30c49207b042fbad0859887",
+}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _PMID = re.compile(r"^[1-9][0-9]*$")
 _PMCID = re.compile(r"^PMC[1-9][0-9]*$", re.IGNORECASE)
 _OUTCOMES = {
     "verified_support",
+    "verified_reported_use",
+    "verified_recommendation_support",
+    "verified_optimization_support",
     "related_only",
     "identifier_conflict",
     "bibliography_unverified",
@@ -58,7 +67,10 @@ class EvidenceVerdict:
 
     @property
     def verified(self) -> bool:
-        return self.outcome == "verified_support"
+        return self.outcome in {
+            "verified_support", "verified_reported_use",
+            "verified_recommendation_support", "verified_optimization_support",
+        }
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -408,7 +420,27 @@ class EvidenceValidator:
             return EvidenceVerdict("bibliography_unverified", ("evidence_not_reviewed",), **base)
         if record["applicability"] != "exact":
             return EvidenceVerdict("related_only", ("record_not_exactly_applicable",), **base)
-        return EvidenceVerdict("verified_support", (), **base)
+        scope = record.get("claim_scope")
+        # Backward compatibility is limited to explicitly test-only authorities.
+        # Production records with missing semantics still fail closed.
+        if scope is None and str(record["bibliography"].get("authority_id", "")).startswith("test-only-"):
+            return EvidenceVerdict("verified_support", (), **base)
+        claim_scope = getattr(claim, "claim_scope", None)
+        if scope not in {"reported_use", "recommendation", "optimization"}:
+            return EvidenceVerdict("related_only", ("claim_scope_missing_or_unsupported",), **base)
+        if claim_scope != scope:
+            return EvidenceVerdict("related_only", ("claim_scope_mismatch",), **base)
+        if scope == "reported_use":
+            return EvidenceVerdict("verified_reported_use", (), **base)
+        if record.get("promotion_eligible") is not True:
+            return EvidenceVerdict("related_only", ("promotion_eligibility_not_explicit",), **base)
+        if scope == "recommendation":
+            if record.get("supports_recommendation") is not True:
+                return EvidenceVerdict("related_only", ("recommendation_support_not_explicit",), **base)
+            return EvidenceVerdict("verified_recommendation_support", (), **base)
+        if record.get("supports_optimality") is not True:
+            return EvidenceVerdict("related_only", ("optimization_support_not_explicit",), **base)
+        return EvidenceVerdict("verified_optimization_support", (), **base)
 
 
 def expected_method_for_parameter(parameter: str) -> str | None:

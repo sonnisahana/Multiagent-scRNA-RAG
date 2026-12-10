@@ -19,6 +19,11 @@ class ParameterAgent(BaseAgent):
                 retrieval_score=c.get("retrieval_score"), evidence_id=c.get("evidence_id"),
                 document_id=c.get("document_id"), source_passage=c.get("source_passage"),
                 source_passage_sha256=c.get("source_passage_sha256"),
+                claim_scope=c.get("claim_scope"),
+                promotion_eligible=bool(c.get("promotion_eligible", False)),
+                supports_recommendation=bool(c.get("supports_recommendation", False)),
+                supports_optimality=bool(c.get("supports_optimality", False)),
+                retrieval_source=c.get("retrieval_source"),
             ))
         state.log_event(self.agent_id, "recommended",
                         {"n_claims": len(claims), "resolution": cfg.resolution})

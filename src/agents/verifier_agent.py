@@ -23,6 +23,8 @@ _RANGES = {
 _ALTERNATIVE_PROVENANCE_FIELDS = (
     "pmcid", "doi", "title", "year", "snippet", "retrieval_score",
     "evidence_id", "document_id", "source_passage", "source_passage_sha256",
+    "claim_scope", "promotion_eligible", "supports_recommendation",
+    "supports_optimality", "retrieval_source",
 )
 
 
@@ -152,6 +154,21 @@ class VerifierAgent(BaseAgent):
 
             while True:
                 accepted, reasons, verdict = self._evaluate(claim, state)
+                if accepted:
+                    if claim.claim_scope == "reported_use":
+                        claim.verified = True
+                        claim.confidence = "HIGH"
+                        source = "verified_reported_use_no_promotion"
+                        break
+                    if verdict.outcome != "verified_support" and not claim.promotion_eligible:
+                        reasons = ["verified_evidence_not_promotion_eligible"]
+                        accepted = False
+                    elif verdict.outcome != "verified_support" and claim.claim_scope == "recommendation" and not claim.supports_recommendation:
+                        reasons = ["recommendation_support_not_explicit"]
+                        accepted = False
+                    elif verdict.outcome != "verified_support" and claim.claim_scope == "optimization" and not claim.supports_optimality:
+                        reasons = ["optimization_support_not_explicit"]
+                        accepted = False
                 if accepted:
                     try:
                         value = int(float(claim.value)) if parameter == "n_pcs" else float(claim.value)

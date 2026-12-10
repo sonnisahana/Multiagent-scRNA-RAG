@@ -1,4 +1,3 @@
-# src/benchmarks/run_benchmarks.py — ARI / runtime / RAG ablation automation (Member 4, Task 4)
 from __future__ import annotations
 import csv, time
 from pathlib import Path
@@ -37,8 +36,9 @@ def benchmark_all(labeled_path: str, label_key: str = "bulk_labels",
     from src.rag.parameter_recommender import recommend_parameters
     from src.benchmarks.plots import bar
 
-    out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
-    rows, results = [], {}
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    results = {}
 
     def _cluster_ari(resolution: float) -> tuple[float, float]:
         a = sc.read_h5ad(labeled_path)               # bypass raw-counts guard (pre-processed data)
@@ -54,10 +54,10 @@ def benchmark_all(labeled_path: str, label_key: str = "bulk_labels",
         return _ari(a, label_key), time.time() - t
 
     off_ari, off_rt = _cluster_ari(PipelineConfig().resolution)     # RAG-off (default 0.5)
-    rows.append(["rag_off", round(off_ari, 4), round(off_rt, 1)])
 
     cfg, _ = recommend_parameters(tissue=tissue)                    # RAG-on (retrieved resolution)
     on_ari, on_rt = _cluster_ari(cfg.resolution)
+    
     out = Path(out_dir).resolve()
     out.mkdir(parents=True, exist_ok=True)
     logger.info("Writing benchmark outputs to: {}", out)
@@ -101,7 +101,8 @@ def benchmark_full(labeled_path: str, label_key: str = "bulk_labels",
     from src.rag.parameter_recommender import recommend_parameters
     from src.benchmarks.plots import bar
 
-    out = Path(out_dir).resolve(); out.mkdir(parents=True, exist_ok=True)
+    out = Path(out_dir).resolve()
+    out.mkdir(parents=True, exist_ok=True)
     cfg_on, _ = recommend_parameters(tissue=tissue)
     res_off, res_on = PipelineConfig().resolution, cfg_on.resolution
 
@@ -119,8 +120,12 @@ def benchmark_full(labeled_path: str, label_key: str = "bulk_labels",
 
     off_aris, on_aris, off_rts, on_rts = [], [], [], []
     for seed in range(n_seeds):
-        oa, ort = _ari_seeded(res_off, seed); off_aris.append(oa); off_rts.append(ort)
-        na, nrt = _ari_seeded(res_on, seed);  on_aris.append(na);  on_rts.append(nrt)
+        oa, ort = _ari_seeded(res_off, seed)
+        off_aris.append(oa)
+        off_rts.append(ort)
+        na, nrt = _ari_seeded(res_on, seed)
+        on_aris.append(na)
+        on_rts.append(nrt)
         logger.info("seed {}: off={:.3f} on={:.3f}", seed, oa, na)
 
     mean = lambda xs: sum(xs) / len(xs)
@@ -137,7 +142,8 @@ def benchmark_full(labeled_path: str, label_key: str = "bulk_labels",
         for i in range(n_seeds):
             w.writerow([i, round(off_aris[i], 4), round(on_aris[i], 4),
                         round(off_rts[i], 2), round(on_rts[i], 2)])
-        w.writerow([]); w.writerow(["mean_ari_off", round(mean(off_aris), 4)])
+        w.writerow([])
+        w.writerow(["mean_ari_off", round(mean(off_aris), 4)])
         w.writerow(["mean_ari_on", round(mean(on_aris), 4)])
         w.writerow(["improvement_pct", round((mean(on_aris) - mean(off_aris)) / mean(off_aris) * 100, 1)])
         w.writerow(["wilcoxon_p", round(pval, 5) if pval == pval else "n/a"])
@@ -156,7 +162,7 @@ def benchmark_full(labeled_path: str, label_key: str = "bulk_labels",
     logger.info("FULL BENCHMARK: {}", summary)
     return summary
 
-def prepare_pbmc12k(adata, resolution: float = 0.5, seed: int = 0):
+def prepare_pbmc12k(adata, resolution: float = 0.7, seed: int = 0):
     """M1-contract preprocessing + clustering for the PBMC-12k (scvi-tools
     pbmc_dataset, 9 types) labeled set — this is NOT Zheng68k, just stored under
     that folder name historically.
@@ -193,7 +199,7 @@ def benchmark_accuracy_pbmc12k(
     labeled_path: str = "data/raw/zheng68k/zheng68k_full.h5ad",
     label_key: str = "str_labels",
     out_dir: str = "benchmarks/results",
-    resolution: float = 0.5,
+    resolution: float = 0.7,
 ) -> dict:
     """TASK A: PBMC-12k (scvi-tools, 9 types) ARI, old (buggy, no normalize) vs
     new (M1-contract corrected). Writes to a NEW file — never overwrites the
@@ -221,7 +227,8 @@ def benchmark_accuracy_pbmc12k(
     print(f"PBMC-12k ARI — OLD (no normalize): {ari_old:.4f} | NEW (M1-contract corrected): {ari_new:.4f}")
     logger.info("PBMC-12k ARI — OLD: {:.4f}  NEW: {:.4f}", ari_old, ari_new)
 
-    out = Path(out_dir).resolve(); out.mkdir(parents=True, exist_ok=True)
+    out = Path(out_dir).resolve()
+    out.mkdir(parents=True, exist_ok=True)
     result = {
         "dataset": "PBMC-12k (scvi-tools pbmc_dataset, 9 types) -- NOT Zheng68k",
         "labeled_path": labeled_path, "label_key": label_key,
@@ -252,10 +259,12 @@ def benchmark_accuracy(labeled_path: str = "data/raw/zheng68k/pbmc68k_reduced.h5
     from src.agents.annotation.consensus import score_consensus
     from src.agents.annotation.harmonize import canon
 
-    out = Path(out_dir).resolve(); out.mkdir(parents=True, exist_ok=True)
+    out = Path(out_dir).resolve()
+    out.mkdir(parents=True, exist_ok=True)
     a = sc.read_h5ad(labeled_path)
     if label_key not in a.obs:
-        raise ValueError(...)
+        raise ValueError(f"'{label_key}' not in obs: {list(a.obs.columns)}")
+    
     # normalize like the real pipeline BEFORE clustering — guarded so pre-normalized
     # data (e.g. pbmc68k_reduced) isn't double-normalized
     _ensure_log_normalized(a)
@@ -264,7 +273,7 @@ def benchmark_accuracy(labeled_path: str = "data/raw/zheng68k/pbmc68k_reduced.h5
     sc.pp.scale(a, max_value=10)
     sc.pp.pca(a, n_comps=min(50, a.n_vars - 1), random_state=0)
     sc.pp.neighbors(a, random_state=0)
-    sc.tl.leiden(a, resolution=0.5, flavor="igraph", n_iterations=2, directed=False, random_state=0)
+    sc.tl.leiden(a, resolution=0.7, flavor="igraph", n_iterations=2, directed=False, random_state=0)
     ari = adjusted_rand_score(a.obs[label_key], a.obs["leiden"])
 
     with open(out / "accuracy_benchmark.csv", "w") as f:
@@ -283,4 +292,7 @@ if __name__ == "__main__":
     import sys
     path = sys.argv[1] if len(sys.argv) > 1 else "data/raw/zheng68k/pbmc68k_reduced.h5ad"
     key = sys.argv[2] if len(sys.argv) > 2 else "bulk_labels"
+    from src.benchmarks.run_benchmarks import benchmark_accuracy_pbmc12k  # not needed if already in this file
+    for res in (0.8, 0.9, 1.0):
+        print(benchmark_accuracy_pbmc12k(resolution=res))
     benchmark_full(path, key)

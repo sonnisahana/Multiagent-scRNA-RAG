@@ -46,6 +46,63 @@
       "review_status": "unreviewed",
       "contradiction": false,
       "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc9876931-pbmc-n-pcs-50-reported-use",
+      "document_id": "PMC9876931-Par64",
+      "pmid": "36697445",
+      "pmcid": "PMC9876931",
+      "doi": "10.1038/s41467-023-36016-y",
+      "title": "Decision level integration of unimodal and multimodal single cell data with scTriangulate.",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "publication_date": "2023-01-25",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-stage9b-20261028",
+        "reference": "../../research/literature_review/stage9c_v1/ncbi_pubmed_bibliography_snapshot.v1.json",
+        "sha256": "acd6640c748a3d3e17261970f0389d71b22b2a8af30c49207b042fbad0859887",
+        "note": "Identity transcribed from the independently acquired NCBI PubMed XML record for PMID 36697445."
+      },
+      "source_document": {
+        "reference": "../../research/literature_review/stage9b/original_sources/PMC9876931.xml",
+        "sha256": "bfe305c9ac6e2284370b05d7209d9a117b427d3794e0d1c0165350a4bdf383f8"
+      },
+      "passage": "Pre-processed sparse-matrix counts (h5) were obtained from a human 10x Chromium (3’ version 3 chemistry) PBMC sample, available from the 10x Genomics website (<ext-link xmlns:xlink=\"http://www.w3.org/1999/xlink\" ext-link-type=\"uri\" xlink:href=\"https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_10k_v3\">https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_10k_v3</ext-link>). Cell barcodes were filtered based on a min_gene &gt; 300, min_count &gt; 500, pct_counts_mt  &lt; 20%, to yield 11,022 single cells. The raw UMI count matrix was adjusted to logarithmic Counts Per Ten Thousand (CPTT), we then performed hypervariable gene selection (top 3000), neighbor graph construction (<italic toggle=\"yes\">n_neighbor</italic> = <italic toggle=\"yes\">15</italic>), dimension reduction (<italic toggle=\"yes\">n_pc</italic> = <italic toggle=\"yes\">50</italic>), and Leiden clustering sequentially through the scTriangulate preprocessing module wrapper function scanpy_recipe. Separate Leiden clusters (annotations) were obtained using a resolution of 1,2 and 3.",
+      "passage_sha256": "ebc508599575fc3c0c6abd7bb608dcff8975e5460b4be41e0241e0108a8c59d8",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 137076,
+        "end_byte": 138206,
+        "description": "Exact UTF-8 byte slice within PMC9876931 paragraph Par64 (section: scRNA-Seq PBMC)."
+      },
+      "parameter": "n_pcs",
+      "value": 50,
+      "value_range": null,
+      "tissue": "PBMC",
+      "method": "scanpy_leiden",
+      "preprocessing_context": {
+        "normalization": "logarithmic Counts Per Ten Thousand",
+        "n_hvg": 3000,
+        "n_neighbors": 15,
+        "scanpy_version": "1.7.2",
+        "reported_leiden_resolutions": [
+          1,
+          2,
+          3
+        ],
+        "harmony_status": "not stated; no inference made"
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "supports_resolution_0_8": false,
+      "interpretation": "This record supports only that this publication reported using 50 PCs in the stated PBMC Scanpy workflow. It does not establish optimality or support resolution 0.8.",
+      "manifest_version": "1.0"
     }
   ]
 }

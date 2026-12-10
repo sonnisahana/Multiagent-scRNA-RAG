@@ -30,6 +30,11 @@ class Claim:
     document_id: str | None = None
     source_passage: str | None = None
     source_passage_sha256: str | None = None
+    claim_scope: str | None = None
+    promotion_eligible: bool = False
+    supports_recommendation: bool = False
+    supports_optimality: bool = False
+    retrieval_source: str | None = None
     evidence_outcome: str | None = None
     evidence_detail: dict[str, Any] = field(default_factory=dict)
 
@@ -100,6 +105,11 @@ class PipelineState:
                         "pmcid": c.pmcid, "doi": c.doi, "title": c.title,
                         "retrieval_score": c.retrieval_score, "evidence_id": c.evidence_id,
                         "document_id": c.document_id, "evidence_outcome": c.evidence_outcome,
+                        "claim_scope": c.claim_scope,
+                        "promotion_eligible": c.promotion_eligible,
+                        "supports_recommendation": c.supports_recommendation,
+                        "supports_optimality": c.supports_optimality,
+                        "retrieval_source": c.retrieval_source,
                         "evidence_detail": c.evidence_detail,
                         "verified": c.verified, "confidence": c.confidence}
                        for c in self.claims],
