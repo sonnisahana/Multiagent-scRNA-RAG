@@ -1,0 +1,38 @@
+{
+  "experiment": "Stage 12E-2 controlled coverage-aware Baron pancreas SingleR benchmark",
+  "created_utc": "2026-10-28T16:22:20.018935+00:00",
+  "prediction_manifest_sha256": "478b8b2b13f96148344f3435f5ab6d487f9821649d11c9e6433181a5136739ae",
+  "input_checksums": {
+    "query": "bffd0536c2ca0180f355666554baf83fb110874c5e1a94f01e219157ab6f0a69",
+    "labels": "cd56db52c12b9049cdfe2de066e8f2ca3a3e1add933ee568abb72a3a109c7973",
+    "reference": "62c4f33ab41d246e5560ad3645794a7e48fdabdd93ef2444f3df4f4cb549ddcf",
+    "baseline_assignments": "b282a46d3e3845e304fa4973da751cf4fd543ea6a0fc21a72fafb1cf4c50beaa",
+    "direct_assignments": "5dbf2bd7a2f6410d6532df6d8836b2f6701502f89f6bc7587c3ce9ef7c92e45a"
+  },
+  "clusters": {
+    "baseline_resolution_0.7": 19,
+    "exploratory_direct_rag_resolution_0.25": 14
+  },
+  "singler": {
+    "runtime_seconds": 3.054206599947065,
+    "fine_tune": true,
+    "prune": true,
+    "reference_cells": 2209,
+    "genes": 15703,
+    "profiles": 33
+  },
+  "runtime_seconds": 16.101428600028157,
+  "scientific_scope": "cluster-level decisions expanded to correlated cells; cells are not independent annotation decisions",
+  "no_marker_or_hpca_fallback": true,
+  "production_agents_modified": false,
+  "software_versions": {
+    "python": "3.14.0",
+    "anndata": "0.12.19",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scanpy": "1.12.2",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "rpy2": "3.6.7"
+  }
+}

@@ -1,0 +1,10 @@
+class,precision,recall,f1,support
+B cells,0.0,0.0,0.0,1621.0
+CD14+ Monocytes,0.0,0.0,0.0,2227.0
+CD4 T cells,0.0,0.0,0.0,4996.0
+CD8 T cells,0.0,0.0,0.0,1448.0
+Dendritic Cells,0.0,0.0,0.0,339.0
+FCGR3A+ Monocytes,0.0,0.0,0.0,351.0
+Megakaryocytes,0.0,0.0,0.0,88.0
+NK cells,0.0,0.0,0.0,457.0
+Other,0.0,0.0,0.0,463.0

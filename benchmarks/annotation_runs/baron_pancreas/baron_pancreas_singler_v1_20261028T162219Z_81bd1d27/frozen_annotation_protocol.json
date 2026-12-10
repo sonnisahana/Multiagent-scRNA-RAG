@@ -1,0 +1,120 @@
+{
+  "prediction_unit": "fixed Leiden cluster",
+  "primary_partition": "baseline_resolution_0.7",
+  "sensitivity_partition": "exploratory_direct_rag_resolution_0.25",
+  "reference_sha256": "62c4f33ab41d246e5560ad3645794a7e48fdabdd93ef2444f3df4f4cb549ddcf",
+  "mapping_sha256": "298b9784bca0d705d393a2f6b3a2a26183619339b8eac9d493aa0f9f9377e837",
+  "query_normalization": "normalize_total(10000), log1p, then cluster mean",
+  "reference_expression": "frozen logcounts layer",
+  "gene_intersection_count": 15703,
+  "singler": {
+    "fine_tune": true,
+    "prune": true,
+    "pruned_policy": "Unassigned"
+  },
+  "unsupported_mapping_policy": "Unassigned",
+  "labels_available_to_prediction": false,
+  "platforms": {
+    "reference": "Smart-seq2",
+    "query": "inDrop"
+  },
+  "reference_donors": "six healthy plus four T2D",
+  "mapping": {
+    "mapping_frozen_before_predictions": true,
+    "mapping_used_baron_evaluation_labels_or_accuracy": false,
+    "main_mapping": {
+      "alpha cell": "alpha",
+      "beta cell": "beta",
+      "acinar cell": "acinar",
+      "ductal cell": "ductal",
+      "delta cell": "delta",
+      "PSC cell": "stellate",
+      "gamma cell": "gamma",
+      "endothelial cell": "endothelial",
+      "mast cell": null,
+      "MHC class II cell": null,
+      "epsilon cell": null,
+      "co-expression cell": null,
+      "unclassified endocrine cell": null,
+      "unclassified cell": null
+    },
+    "fine_mapping": {
+      "alpha cell": "alpha",
+      "beta cell": "beta",
+      "acinar cell": "acinar",
+      "ductal cell": "ductal",
+      "delta cell": "delta",
+      "PSC cell": "stellate",
+      "gamma cell": "gamma",
+      "endothelial cell": "endothelial",
+      "mast cell": "immune__mast"
+    },
+    "baron_main_classes": [
+      "alpha",
+      "beta",
+      "acinar",
+      "ductal",
+      "delta",
+      "stellate",
+      "gamma",
+      "other",
+      "endothelial",
+      "immune"
+    ],
+    "baron_fine_classes": [
+      "alpha",
+      "beta",
+      "acinar",
+      "ductal",
+      "delta",
+      "stellate",
+      "gamma",
+      "endothelial",
+      "other__stressed_beta",
+      "immune__t_cell",
+      "immune__macrophage",
+      "immune__mast",
+      "immune__b_cell",
+      "other__schwann"
+    ],
+    "supported_main": [
+      "acinar",
+      "alpha",
+      "beta",
+      "delta",
+      "ductal",
+      "endothelial",
+      "gamma",
+      "stellate"
+    ],
+    "unsupported_main": [
+      "immune",
+      "other"
+    ],
+    "supported_fine": [
+      "acinar",
+      "alpha",
+      "beta",
+      "delta",
+      "ductal",
+      "endothelial",
+      "gamma",
+      "immune__mast",
+      "stellate"
+    ],
+    "unsupported_fine": [
+      "immune__b_cell",
+      "immune__macrophage",
+      "immune__t_cell",
+      "other__schwann",
+      "other__stressed_beta"
+    ],
+    "abstention_policy": "Any missing/None mapping is Unassigned; no post-evaluation remapping.",
+    "notes": {
+      "PSC cell": "mapped to stellate at the broad pancreas class level",
+      "mast cell": "fine immune__mast only; insufficient to claim coverage of the broad immune class",
+      "MHC class II cell": "ambiguous lineage; abstain",
+      "epsilon/co-expression/unclassified": "not forced into Baron other"
+    }
+  }
+}

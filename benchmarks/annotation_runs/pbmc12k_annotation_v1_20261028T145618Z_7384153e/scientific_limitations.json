@@ -1,0 +1,10 @@
+{
+  "biological_replicates": false,
+  "fixed_dataset_and_clustering": true,
+  "cluster_assigned_predictions_create_cell_pseudoreplication": true,
+  "marker_panel_is_pbmc_domain_specific": true,
+  "marker_and_kb2_are_not_independent": true,
+  "singler_reference": "HPCA 2024-02-26; main labels are coarse for T cells and monocytes",
+  "no_statistical_significance_claim": true,
+  "no_biological_generalization_claim": true
+}

@@ -1,0 +1,6 @@
+{
+  "cluster_predictions_frozen.csv": "701242292a53f5a4c7d848607f7fb5fa8f04d60f7be28e079345114a17a72c3d",
+  "cell_predictions_frozen.csv": "7c66ae0b0cb04273013e991d13442adaf7b231ed89a9c321399d3ccc8b586652",
+  "frozen_annotation_protocol.json": "9b2525d0d2ab95706911fc30d4d5eee3e13eca410a67b0a9e53e24584017585d",
+  "frozen_before_evaluation_labels_loaded": true
+}

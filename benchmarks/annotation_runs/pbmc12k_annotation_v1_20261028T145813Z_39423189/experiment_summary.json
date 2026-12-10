@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "metrics": {
+    "arms": {
+      "marker": {
+        "fine": {
+          "macro_f1": 0.25993097865835835,
+          "accuracy": 0.28056713928273563,
+          "weighted_f1": 0.3413652476633774,
+          "balanced_accuracy": 0.24076329938932922,
+          "unknown_unassigned_rate": 0.700583819849875,
+          "coverage": 0.2994161801501251,
+          "accuracy_among_assigned": 0.9370473537604457,
+          "cluster_level_accuracy": 0.25,
+          "cluster_level_accuracy_among_assigned": 1.0,
+          "mean_cluster_purity": 0.9336575500165806,
+          "cell_weighted_cluster_purity": 0.951209341117598
+        },
+        "coarse": {
+          "macro_f1": 0.3263989491035157,
+          "accuracy": 0.2890742285237698,
+          "weighted_f1": 0.36552251969263216,
+          "balanced_accuracy": 0.30247168526553153,
+          "unknown_unassigned_rate": 0.700583819849875,
+          "coverage": 0.2994161801501251,
+          "accuracy_among_assigned": 0.9654596100278552,
+          "cluster_level_accuracy": 0.25,
+          "cluster_level_accuracy_among_assigned": 1.0,
+          "mean_cluster_purity": 0.9458395798179325,
+          "cell_weighted_cluster_purity": 0.9696413678065054
+        }
+      },
+      "singler": {
+        "fine": {
+          "macro_f1": 0.2137294703579079,
+          "accuracy": 0.17105921601334445,
+          "weighted_f1": 0.166996017480189,
+          "balanced_accuracy": 0.21740353820127362,
+          "unknown_unassigned_rate": 0.8182652210175146,
+          "coverage": 0.1817347789824854,
+          "accuracy_among_assigned": 0.9412574575493345,
+          "cluster_level_accuracy": 0.16666666666666666,
+          "cluster_level_accuracy_among_assigned": 1.0,
+          "mean_cluster_purity": 0.9336575500165806,
+          "cell_weighted_cluster_purity": 0.951209341117598
+        },
+        "coarse": {
+          "macro_f1": 0.5485011923209057,
+          "accuracy": 0.9203502919099249,
+          "weighted_f1": 0.899511251657584,
+          "balanced_accuracy": 0.5638587791053158,
+          "unknown_unassigned_rate": 0.029608006672226857,
+          "coverage": 0.9703919933277732,
+          "accuracy_among_assigned": 0.9484314568113451,
+          "cluster_level_accuracy": 0.5833333333333334,
+          "cluster_level_accuracy_among_assigned": 0.875,
+          "mean_cluster_purity": 0.9458395798179325,
+          "cell_weighted_cluster_purity": 0.9696413678065054
+        }
+      },
+      "consensus": {
+        "fine": {
+          "macro_f1": 0.1072177298592393,
+          "accuracy": 0.13436196830692243,
+          "weighted_f1": 0.13045867063523287,
+          "balanced_accuracy": 0.11042566317088216,
+          "unknown_unassigned_rate": 0.8567139282735613,
+          "coverage": 0.1432860717264387,
+          "accuracy_among_assigned": 0.9377182770663562,
+          "cluster_level_accuracy": 0.08333333333333333,
+          "cluster_level_accuracy_among_assigned": 1.0,
+          "mean_cluster_purity": 0.9336575500165806,
+          "cell_weighted_cluster_purity": 0.951209341117598
+        },
+        "coarse": {
+          "macro_f1": 0.19333263846711166,
+          "accuracy": 0.26413678065054214,
+          "weighted_f1": 0.3391867102564198,
+          "balanced_accuracy": 0.17647084245052944,
+          "unknown_unassigned_rate": 0.7258548790658882,
+          "coverage": 0.27414512093411175,
+          "accuracy_among_assigned": 0.9634925463948889,
+          "cluster_level_accuracy": 0.16666666666666666,
+          "cluster_level_accuracy_among_assigned": 1.0,
+          "mean_cluster_purity": 0.9458395798179325,
+          "cell_weighted_cluster_purity": 0.9696413678065054
+        }
+      }
+    },
+    "prediction_hashes_verified_before_truth_load": true
+  },
+  "limitations": {
+    "biological_replicates": false,
+    "fixed_dataset_and_clustering": true,
+    "cluster_assigned_predictions_create_cell_pseudoreplication": true,
+    "marker_panel_is_pbmc_domain_specific": true,
+    "marker_and_kb2_are_not_independent": true,
+    "singler_reference": "HPCA 2024-02-26; main labels are coarse for T cells and monocytes",
+    "no_statistical_significance_claim": true,
+    "no_biological_generalization_claim": true
+  }
+}

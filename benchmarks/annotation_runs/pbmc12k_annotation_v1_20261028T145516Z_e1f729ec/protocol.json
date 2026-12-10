@@ -1,0 +1,97 @@
+{
+  "protocol_name": "PBMC-12k controlled annotation preparation",
+  "protocol_version": "11B-1.0",
+  "status": "predeclared_before_annotation_predictions_or_scoring",
+  "frozen_source_run": "benchmarks/controlled_runs/pbmc12k_three_arm_v2_20261027T191910Z_1bee0c33",
+  "clustering_condition": {
+    "arm": "baseline",
+    "resolution": 0.7,
+    "preprocessing_pca_seed": 0,
+    "neighbor_seed": 0,
+    "leiden_seed": 0,
+    "preprocessing": "src.benchmarks.pbmc12k_preparation.load_and_prepare_pbmc12k",
+    "neighbor_graph": "src.benchmarks.pbmc12k_three_arm.build_shared_neighbor_graph",
+    "clustering": "src.pipeline.cluster.run_leiden"
+  },
+  "expected_frozen_seed0": {
+    "ari": 0.7237367681002627,
+    "nmi": 0.8187647025847878,
+    "n_clusters": 12,
+    "pca_sha256": "98a9f2a406619785925e34ef65ebe07fb1b505b78446f1ef92be7f20a7eb658e",
+    "connectivities_sha256": "4fd6634ac904c727ad66c1776bf7cf60c993c9edd8a4a76cf34304fa170275eb",
+    "distances_sha256": "98de8b7c4bbb2ce6c706a8723d793842e31eb02482128988e4194e921eb88591",
+    "cell_order_sha256": "58bc744f510c01f3f987675cda45d58aacd84fa36e96d107b5febe4a7fa9699a"
+  },
+  "fine_taxonomy": {
+    "labels": ["B cells", "CD14+ Monocytes", "CD4 T cells", "CD8 T cells", "Dendritic Cells", "FCGR3A+ Monocytes", "Megakaryocytes", "NK cells", "Other"],
+    "prediction_mapping": {
+      "B cell": "B cells",
+      "B cells": "B cells",
+      "CD14 Monocyte": "CD14+ Monocytes",
+      "CD4 T cell": "CD4 T cells",
+      "CD8 T cell": "CD8 T cells",
+      "Dendritic cell": "Dendritic Cells",
+      "FCGR3A Monocyte": "FCGR3A+ Monocytes",
+      "Megakaryocyte": "Megakaryocytes",
+      "Platelet": "Megakaryocytes",
+      "NK cell": "NK cells",
+      "Other": "Other"
+    },
+    "unmapped_prediction_policy": "Unassigned; never silently mapped to Other",
+    "singler_label_main_eligibility": "Only labels that distinguish a fine class may enter fine-taxonomy scoring; coarse T-cell or monocyte labels are Unassigned"
+  },
+  "coarse_taxonomy": {
+    "labels": ["B cell", "Dendritic cell", "Monocyte", "NK cell", "Megakaryocyte/Platelet", "T cell", "Other"],
+    "truth_mapping": {
+      "B cells": "B cell",
+      "CD14+ Monocytes": "Monocyte",
+      "CD4 T cells": "T cell",
+      "CD8 T cells": "T cell",
+      "Dendritic Cells": "Dendritic cell",
+      "FCGR3A+ Monocytes": "Monocyte",
+      "Megakaryocytes": "Megakaryocyte/Platelet",
+      "NK cells": "NK cell",
+      "Other": "Other"
+    },
+    "singler_label_main_mapping": {
+      "B_cell": "B cell",
+      "B cells": "B cell",
+      "DC": "Dendritic cell",
+      "Dendritic cells": "Dendritic cell",
+      "Monocyte": "Monocyte",
+      "Monocytes": "Monocyte",
+      "NK_cell": "NK cell",
+      "NK cells": "NK cell",
+      "Platelets": "Megakaryocyte/Platelet",
+      "T_cells": "T cell",
+      "T cells": "T cell"
+    },
+    "unmapped_reference_label_policy": "Unassigned; mapping may not be expanded after viewing PBMC-12k evaluation performance"
+  },
+  "unknown_and_ambiguity_policy": {
+    "Unknown": "Unassigned",
+    "empty_or_missing": "Unassigned",
+    "ambiguous_tie": "Unassigned",
+    "Other_truth": "remains a distinct truth class; Unassigned predictions are not counted as Other",
+    "closed_set_scoring": "Unassigned predictions count as incorrect",
+    "coverage_scoring": "report assigned coverage and performance conditional on assignment separately"
+  },
+  "marker_family_policy": {
+    "category": "one correlated marker-family evidence source",
+    "overlap_and_kb2_independence": false,
+    "minimum_distinct_marker_hits": 2,
+    "tie_policy": "Unassigned when two or more cell types share the maximum qualifying hit count",
+    "missingness": "Record present and absent panel genes per cell type and cluster; no imputation",
+    "kb2_role": "corroborative retrieval only; it cannot add an independent consensus vote or raise confidence",
+    "threshold_selection": "predeclared without PBMC-12k truth labels"
+  },
+  "metrics": {
+    "primary": ["macro_f1", "per_class_f1", "confusion_matrix", "assigned_coverage", "unknown_unassigned_rate"],
+    "secondary": ["cell_accuracy", "weighted_f1", "balanced_accuracy", "per_class_precision", "per_class_recall", "cluster_label_accuracy", "cluster_purity"],
+    "confidence": ["performance_by_ordinal_confidence", "high_confidence_error_rate", "coverage_risk"],
+    "prohibited": ["probabilistic_ECE_from_HIGH_MED_LOW"],
+    "dependence_limitation": "All cells in one Leiden cluster share a prediction; cell-level observations are pseudoreplicated. Report cluster-level results and do not treat cells or Leiden seeds as independent biological replicates."
+  },
+  "ground_truth_policy": "Labels remain in a separate evaluation file and are unavailable to clustering, marker detection, annotation, mapping selection, and threshold selection.",
+  "singleR_policy": "SingleR-only remains blocked unless the exact HPCA expression and colData payloads are locally available, versioned, hashed, and inspected. No substitute reference is permitted."
+}

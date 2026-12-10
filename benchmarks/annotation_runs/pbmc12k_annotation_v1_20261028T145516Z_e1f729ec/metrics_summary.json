@@ -1,0 +1,89 @@
+{
+  "arms": {
+    "marker": {
+      "fine": {
+        "macro_f1": 0.25993097865835835,
+        "accuracy": 0.28056713928273563,
+        "weighted_f1": 0.3413652476633774,
+        "balanced_accuracy": 0.24076329938932922,
+        "unknown_unassigned_rate": 0.700583819849875,
+        "coverage": 0.2994161801501251,
+        "accuracy_among_assigned": 0.9370473537604457,
+        "cluster_level_accuracy": 0.25,
+        "cluster_level_accuracy_among_assigned": 1.0,
+        "mean_cluster_purity": 0.9336575500165806,
+        "cell_weighted_cluster_purity": 0.951209341117598
+      },
+      "coarse": {
+        "macro_f1": 0.3263989491035157,
+        "accuracy": 0.2890742285237698,
+        "weighted_f1": 0.36552251969263216,
+        "balanced_accuracy": 0.30247168526553153,
+        "unknown_unassigned_rate": 0.700583819849875,
+        "coverage": 0.2994161801501251,
+        "accuracy_among_assigned": 0.9654596100278552,
+        "cluster_level_accuracy": 0.25,
+        "cluster_level_accuracy_among_assigned": 1.0,
+        "mean_cluster_purity": 0.9458395798179325,
+        "cell_weighted_cluster_purity": 0.9696413678065054
+      }
+    },
+    "singler": {
+      "fine": {
+        "macro_f1": 0.0,
+        "accuracy": 0.0,
+        "weighted_f1": 0.0,
+        "balanced_accuracy": 0.0,
+        "unknown_unassigned_rate": 1.0,
+        "coverage": 0.0,
+        "accuracy_among_assigned": null,
+        "cluster_level_accuracy": 0.0,
+        "cluster_level_accuracy_among_assigned": null,
+        "mean_cluster_purity": 0.9336575500165806,
+        "cell_weighted_cluster_purity": 0.951209341117598
+      },
+      "coarse": {
+        "macro_f1": 0.0,
+        "accuracy": 0.0,
+        "weighted_f1": 0.0,
+        "balanced_accuracy": 0.0,
+        "unknown_unassigned_rate": 1.0,
+        "coverage": 0.0,
+        "accuracy_among_assigned": null,
+        "cluster_level_accuracy": 0.0,
+        "cluster_level_accuracy_among_assigned": null,
+        "mean_cluster_purity": 0.9458395798179325,
+        "cell_weighted_cluster_purity": 0.9696413678065054
+      }
+    },
+    "consensus": {
+      "fine": {
+        "macro_f1": 0.0,
+        "accuracy": 0.0,
+        "weighted_f1": 0.0,
+        "balanced_accuracy": 0.0,
+        "unknown_unassigned_rate": 1.0,
+        "coverage": 0.0,
+        "accuracy_among_assigned": null,
+        "cluster_level_accuracy": 0.0,
+        "cluster_level_accuracy_among_assigned": null,
+        "mean_cluster_purity": 0.9336575500165806,
+        "cell_weighted_cluster_purity": 0.951209341117598
+      },
+      "coarse": {
+        "macro_f1": 0.0,
+        "accuracy": 0.0,
+        "weighted_f1": 0.0,
+        "balanced_accuracy": 0.0,
+        "unknown_unassigned_rate": 1.0,
+        "coverage": 0.0,
+        "accuracy_among_assigned": null,
+        "cluster_level_accuracy": 0.0,
+        "cluster_level_accuracy_among_assigned": null,
+        "mean_cluster_purity": 0.9458395798179325,
+        "cell_weighted_cluster_purity": 0.9696413678065054
+      }
+    }
+  },
+  "prediction_hashes_verified_before_truth_load": true
+}

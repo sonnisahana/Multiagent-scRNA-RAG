@@ -1,0 +1,196 @@
+{
+  "permitted_difference": [
+    "resolution"
+  ],
+  "direct_fallback_policy": "If no valid cited resolution claim is proposed, use the trusted baseline resolution and record the failure.",
+  "direct_valid_range": [
+    0.0,
+    3.0
+  ],
+  "baseline_resolution": 0.7,
+  "direct_proposed_resolution": 0.25,
+  "direct_effective_resolution": 0.25,
+  "direct_resolution_status": "accepted_direct_proposal",
+  "direct_failure_reasons": [],
+  "verified_effective_resolution": 0.7,
+  "verification_outcome": "safe_default",
+  "full_original_rag_claims": [
+    {
+      "parameter": "resolution",
+      "value": 0.25,
+      "pmid": "13339379",
+      "tissue": "tumor",
+      "verified": false,
+      "confidence": "MED",
+      "pmcid": null,
+      "doi": null,
+      "title": "<?xml version=\"1.0\"  ?><!DOCTYPE pmc-articleset PUBLIC \"-//NLM//DTD ARTICLE SET 2.0//EN\" \"https://dtd.nlm.nih.gov/ncbi/pmc/articleset/nlm-articleset-2.0.dtd\"><pmc-articleset><article article-type=\"res",
+      "year": null,
+      "snippet": "were displayed.</p></sec><sec id=\"Sec13\"><title>scRNA-Seq</title><p id=\"Par44\">The scRNA-seq data were processed using the Seurat package [v 5.1.0 [<xref ref-ty",
+      "retrieval_score": 0.6171233654022217,
+      "evidence_id": null,
+      "document_id": null,
+      "source_passage_sha256": "6a3a53252abbd2c7e2297cb3d00b5d694d49e3eafc6a6d72ea55038bc1138b4f",
+      "evidence_outcome": null,
+      "evidence_detail": {}
+    }
+  ],
+  "resolution_claims_sent_to_verifier": [
+    {
+      "parameter": "resolution",
+      "value": 0.25,
+      "pmid": "13339379",
+      "tissue": "tumor",
+      "verified": false,
+      "confidence": "MED",
+      "pmcid": null,
+      "doi": null,
+      "title": "<?xml version=\"1.0\"  ?><!DOCTYPE pmc-articleset PUBLIC \"-//NLM//DTD ARTICLE SET 2.0//EN\" \"https://dtd.nlm.nih.gov/ncbi/pmc/articleset/nlm-articleset-2.0.dtd\"><pmc-articleset><article article-type=\"res",
+      "year": null,
+      "snippet": "were displayed.</p></sec><sec id=\"Sec13\"><title>scRNA-Seq</title><p id=\"Par44\">The scRNA-seq data were processed using the Seurat package [v 5.1.0 [<xref ref-ty",
+      "retrieval_score": 0.6171233654022217,
+      "evidence_id": null,
+      "document_id": null,
+      "source_passage_sha256": "6a3a53252abbd2c7e2297cb3d00b5d694d49e3eafc6a6d72ea55038bc1138b4f",
+      "evidence_outcome": null,
+      "evidence_detail": {}
+    }
+  ],
+  "post_verification_resolution_claims": [
+    {
+      "parameter": "resolution",
+      "value": 0.25,
+      "pmid": "13339379",
+      "tissue": "tumor",
+      "verified": false,
+      "confidence": "LOW",
+      "pmcid": null,
+      "doi": null,
+      "title": "<?xml version=\"1.0\"  ?><!DOCTYPE pmc-articleset PUBLIC \"-//NLM//DTD ARTICLE SET 2.0//EN\" \"https://dtd.nlm.nih.gov/ncbi/pmc/articleset/nlm-articleset-2.0.dtd\"><pmc-articleset><article article-type=\"res",
+      "year": null,
+      "snippet": "were displayed.</p></sec><sec id=\"Sec13\"><title>scRNA-Seq</title><p id=\"Par44\">The scRNA-seq data were processed using the Seurat package [v 5.1.0 [<xref ref-ty",
+      "retrieval_score": 0.6171233654022217,
+      "evidence_id": null,
+      "document_id": null,
+      "source_passage_sha256": "6a3a53252abbd2c7e2297cb3d00b5d694d49e3eafc6a6d72ea55038bc1138b4f",
+      "evidence_outcome": "tissue_mismatch",
+      "evidence_detail": {
+        "outcome": "tissue_mismatch",
+        "reasons": [
+          "tissue_mismatch"
+        ]
+      }
+    }
+  ],
+  "excluded_non_resolution_claims": [],
+  "proposed_config": {
+    "min_genes": 200,
+    "min_cells": 3,
+    "mito_pct": 5.0,
+    "target_sum": 10000.0,
+    "n_hvg": 2000,
+    "n_pcs": 50,
+    "resolution": 0.25,
+    "n_top_markers": 10,
+    "use_harmony": false,
+    "batch_key": null,
+    "random_state": 0
+  },
+  "baseline_config": {
+    "min_genes": 200,
+    "min_cells": 3,
+    "mito_pct": 5.0,
+    "target_sum": 10000.0,
+    "n_hvg": 2000,
+    "n_pcs": 50,
+    "resolution": 0.7,
+    "n_top_markers": 10,
+    "use_harmony": false,
+    "batch_key": null,
+    "random_state": 0
+  },
+  "direct_rag_config": {
+    "min_genes": 200,
+    "min_cells": 3,
+    "mito_pct": 5.0,
+    "target_sum": 10000.0,
+    "n_hvg": 2000,
+    "n_pcs": 50,
+    "resolution": 0.25,
+    "n_top_markers": 10,
+    "use_harmony": false,
+    "batch_key": null,
+    "random_state": 0
+  },
+  "verified_rag_config": {
+    "min_genes": 200,
+    "min_cells": 3,
+    "mito_pct": 5.0,
+    "target_sum": 10000.0,
+    "n_hvg": 2000,
+    "n_pcs": 50,
+    "resolution": 0.7,
+    "n_top_markers": 10,
+    "use_harmony": false,
+    "batch_key": null,
+    "random_state": 0
+  },
+  "verifier_decisions": [
+    {
+      "t": 1793202408.024,
+      "agent": "verifier",
+      "action": "claim_failed_retrying",
+      "detail": {
+        "param": "resolution",
+        "pmid": "13339379",
+        "pmcid": null,
+        "evidence_id": null,
+        "evidence_outcome": "tissue_mismatch",
+        "reasons": [
+          "tissue_mismatch"
+        ]
+      }
+    },
+    {
+      "t": 1793202408.558,
+      "agent": "verifier",
+      "action": "parameter_finalized",
+      "detail": {
+        "parameter": "resolution",
+        "proposed": 0.25,
+        "rejected": [
+          {
+            "value": 0.25,
+            "pmid": "13339379",
+            "pmcid": null,
+            "evidence_id": null,
+            "outcome": "tissue_mismatch",
+            "reasons": [
+              "tissue_mismatch"
+            ]
+          }
+        ],
+        "final": 0.7,
+        "source": "safe_default",
+        "verified": false,
+        "evidence_outcome": "tissue_mismatch",
+        "evidence": {
+          "outcome": "tissue_mismatch",
+          "reasons": [
+            "tissue_mismatch"
+          ]
+        }
+      }
+    },
+    {
+      "t": 1793202408.558,
+      "agent": "verifier",
+      "action": "verified",
+      "detail": {
+        "passed": 0,
+        "total": 1,
+        "verification_standard": "deterministic_offline_evidence_v1"
+      }
+    }
+  ]
+}

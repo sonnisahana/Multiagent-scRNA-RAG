@@ -1,0 +1,11 @@
+,B cells,CD14+ Monocytes,CD4 T cells,CD8 T cells,Dendritic Cells,FCGR3A+ Monocytes,Megakaryocytes,NK cells,Other,Unassigned
+B cells,0,0,0,0,0,0,0,0,0,1621
+CD14+ Monocytes,0,0,0,0,0,0,0,0,0,2227
+CD4 T cells,0,0,0,0,0,0,0,0,0,4996
+CD8 T cells,0,0,0,0,0,0,0,0,0,1448
+Dendritic Cells,0,0,0,0,0,0,0,0,0,339
+FCGR3A+ Monocytes,0,0,0,0,0,0,0,0,0,351
+Megakaryocytes,0,0,0,0,0,0,0,0,0,88
+NK cells,0,0,0,0,0,0,0,0,0,457
+Other,0,0,0,0,0,0,0,0,0,463
+Unassigned,0,0,0,0,0,0,0,0,0,0

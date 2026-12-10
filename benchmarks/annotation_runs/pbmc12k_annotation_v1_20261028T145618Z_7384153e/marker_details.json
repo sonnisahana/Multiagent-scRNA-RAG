@@ -1,0 +1,722 @@
+{
+  "0": {
+    "cluster_id": "0",
+    "top_markers": [
+      "IL32",
+      "LTB",
+      "IL7R",
+      "CD3D",
+      "CD2",
+      "GSTK1",
+      "CD3E",
+      "RPS18",
+      "AES",
+      "KLRB1",
+      "CD3G",
+      "RPS29",
+      "ANXA1",
+      "EVL",
+      "RPL36"
+    ],
+    "label": "CD4 T cell",
+    "scores": {
+      "CD4 T cell": 3,
+      "CD8 T cell": 1,
+      "B cell": 0,
+      "NK cell": 0,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 0,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 2,
+    "reason": "unique_qualifying_winner"
+  },
+  "1": {
+    "cluster_id": "1",
+    "top_markers": [
+      "RPL32",
+      "RPS15A",
+      "RPS12",
+      "RPS25",
+      "RPS27",
+      "RPS27A",
+      "RPS29",
+      "RPL30",
+      "RPL9",
+      "RPL11",
+      "RPL19",
+      "RPS23",
+      "RPS18",
+      "RPS8",
+      "RPL10A"
+    ],
+    "label": "Unassigned",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 0,
+      "NK cell": 0,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 0,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 0,
+    "reason": "insufficient_marker_evidence"
+  },
+  "2": {
+    "cluster_id": "2",
+    "top_markers": [
+      "S100A9",
+      "TYROBP",
+      "S100A6",
+      "FCN1",
+      "MNDA",
+      "CSTA",
+      "GPX1",
+      "CST3",
+      "S100A12",
+      "S100A4",
+      "S100A11",
+      "LGALS2",
+      "FCER1G",
+      "GSTP1",
+      "TSPO"
+    ],
+    "label": "Unassigned",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 0,
+      "NK cell": 0,
+      "CD14 Monocyte": 1,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 1,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 0,
+    "reason": "insufficient_marker_evidence"
+  },
+  "3": {
+    "cluster_id": "3",
+    "top_markers": [
+      "NKG7",
+      "CST7",
+      "GZMA",
+      "IL32",
+      "CTSW",
+      "GZMK",
+      "CD3D",
+      "KLRG1",
+      "DUSP2",
+      "GZMM",
+      "CD3E",
+      "PRF1",
+      "MYO1F",
+      "PFN1",
+      "RARRES3"
+    ],
+    "label": "Unassigned",
+    "scores": {
+      "CD4 T cell": 2,
+      "CD8 T cell": 2,
+      "B cell": 0,
+      "NK cell": 1,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 0,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 0,
+    "reason": "equal_qualifying_scores"
+  },
+  "4": {
+    "cluster_id": "4",
+    "top_markers": [
+      "CD79A",
+      "CD79B",
+      "CD74",
+      "CD37",
+      "HLA-DPB1",
+      "BANK1",
+      "HLA-DMA",
+      "RPL8",
+      "HLA-DMB",
+      "VPREB3",
+      "RALGPS2",
+      "RPS23",
+      "EAF2",
+      "IRF8",
+      "HLA-DOB"
+    ],
+    "label": "B cell",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 2,
+      "NK cell": 0,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 0,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 2,
+    "reason": "unique_qualifying_winner"
+  },
+  "5": {
+    "cluster_id": "5",
+    "top_markers": [
+      "NKG7",
+      "CTSW",
+      "KLRF1",
+      "PRF1",
+      "GZMA",
+      "CST7",
+      "KLRB1",
+      "GZMB",
+      "RHOC",
+      "IL2RB",
+      "PFN1",
+      "IFITM2",
+      "CD247",
+      "PLAC8",
+      "ITGB2"
+    ],
+    "label": "Unassigned",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 0,
+      "NK cell": 1,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 0,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 1,
+    "reason": "insufficient_marker_evidence"
+  },
+  "6": {
+    "cluster_id": "6",
+    "top_markers": [
+      "FCER1A",
+      "HLA-DPB1",
+      "CST3",
+      "CD74",
+      "VIM",
+      "COTL1",
+      "HLA-DMA",
+      "ALDH2",
+      "IGSF6",
+      "HLA-DMB",
+      "S100A10",
+      "CTSH",
+      "CFP",
+      "SPI1",
+      "SAMHD1"
+    ],
+    "label": "Dendritic cell",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 0,
+      "NK cell": 0,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 2,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 2,
+    "reason": "unique_qualifying_winner"
+  },
+  "7": {
+    "cluster_id": "7",
+    "top_markers": [
+      "COTL1",
+      "FCER1G",
+      "S100A11",
+      "IFITM3",
+      "SPI1",
+      "RHOC",
+      "HCK",
+      "CFD",
+      "STXBP2",
+      "IFITM2",
+      "S100A4",
+      "NPC2",
+      "CSTB",
+      "CEBPB",
+      "ARPC3"
+    ],
+    "label": "Unassigned",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 0,
+      "NK cell": 0,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 0,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 0,
+    "reason": "insufficient_marker_evidence"
+  },
+  "8": {
+    "cluster_id": "8",
+    "top_markers": [
+      "CD74",
+      "HLA-DPB1",
+      "C1orf54",
+      "IRF8",
+      "GSTP1",
+      "CST3",
+      "BASP1",
+      "LSP1",
+      "FLT3",
+      "HLA-DMA",
+      "RAB32",
+      "PPT1",
+      "LGMN",
+      "VIM",
+      "S100A10"
+    ],
+    "label": "Unassigned",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 0,
+      "NK cell": 0,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 1,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 1,
+    "reason": "insufficient_marker_evidence"
+  },
+  "9": {
+    "cluster_id": "9",
+    "top_markers": [
+      "S100A9",
+      "S100A12",
+      "FCN1",
+      "LGALS2",
+      "CSTA",
+      "MNDA",
+      "GPX1",
+      "S100A6",
+      "TYROBP",
+      "CST3",
+      "CSF3R",
+      "MS4A6A",
+      "S100A11",
+      "FGL2",
+      "CLEC7A"
+    ],
+    "label": "Unassigned",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 0,
+      "NK cell": 0,
+      "CD14 Monocyte": 1,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 1,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 0,
+    "reason": "insufficient_marker_evidence"
+  },
+  "10": {
+    "cluster_id": "10",
+    "top_markers": [
+      "GPX1",
+      "NPC2",
+      "SEC61B",
+      "VAMP8",
+      "IRF8",
+      "RNASE6",
+      "LILRA4",
+      "IRF7",
+      "PLAC8",
+      "CYBA",
+      "FCER1G",
+      "ITM2C",
+      "PLP2",
+      "PPP1R14B",
+      "ALOX5AP"
+    ],
+    "label": "Unassigned",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 0,
+      "NK cell": 0,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 0,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 0,
+    "reason": "insufficient_marker_evidence"
+  },
+  "11": {
+    "cluster_id": "11",
+    "top_markers": [
+      "RPS24",
+      "CYTL1",
+      "IMPDH2",
+      "ANKRD28",
+      "TSC22D1",
+      "CDK6",
+      "LYL1",
+      "EGFL7",
+      "H1F0",
+      "NUCB2",
+      "AKR1C3",
+      "TALDO1",
+      "HTR1F",
+      "FAM117A",
+      "NFE2"
+    ],
+    "label": "Unassigned",
+    "scores": {
+      "CD4 T cell": 0,
+      "CD8 T cell": 0,
+      "B cell": 0,
+      "NK cell": 0,
+      "CD14 Monocyte": 0,
+      "FCGR3A Monocyte": 0,
+      "Dendritic cell": 0,
+      "Platelet": 0
+    },
+    "missing_markers": {
+      "CD4 T cell": [],
+      "CD8 T cell": [
+        "CD8B"
+      ],
+      "B cell": [
+        "MS4A1"
+      ],
+      "NK cell": [
+        "GNLY",
+        "KLRD1",
+        "NCAM1"
+      ],
+      "CD14 Monocyte": [
+        "LYZ",
+        "S100A8"
+      ],
+      "FCGR3A Monocyte": [
+        "CDKN1C",
+        "FCGR3A",
+        "MS4A7"
+      ],
+      "Dendritic cell": [],
+      "Platelet": [
+        "ITGA2B"
+      ]
+    },
+    "margin": 0,
+    "reason": "insufficient_marker_evidence"
+  }
+}

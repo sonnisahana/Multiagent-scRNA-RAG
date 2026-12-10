@@ -1,0 +1,13 @@
+cluster_id,majority_truth,purity,prediction
+0,T cell,0.9917144678138942,T cell
+1,T cell,0.9959965684872748,Unassigned
+2,Monocyte,0.9499575911789653,Unassigned
+3,T cell,0.9815471965933286,Unassigned
+4,B cell,0.9377182770663562,B cell
+6,Dendritic cell,0.9867986798679867,Unassigned
+7,Monocyte,0.996875,Unassigned
+5,NK cell,0.9544468546637744,Unassigned
+8,Dendritic cell,0.9285714285714286,Unassigned
+9,Other,0.9726027397260274,Unassigned
+10,Other,0.6538461538461539,Unassigned
+11,Megakaryocyte/Platelet,1.0,Unassigned

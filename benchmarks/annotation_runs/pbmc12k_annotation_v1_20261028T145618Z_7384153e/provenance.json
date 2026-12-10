@@ -1,0 +1,30 @@
+{
+  "experiment": "PBMC-12k controlled annotation benchmark",
+  "protocol_version": "11B-2.0",
+  "preparation": "benchmarks\\annotation_preparation\\pbmc12k_stage11b1_v1_20261028T140825Z",
+  "preparation_artifact_hashes_verified": {
+    "annotation_input.h5ad": "ec4c40b60eddc2d3a8ab00af291c99559f75ef3f65e3c542f7247014d4e62306",
+    "evaluation_labels.csv": "53839e58e0b32433fe02943d6322ca9c6c232ffeb1b3edb9ed7d8a981a2f3ba9",
+    "hpca_cache_checksums.tsv": "4f3da99e8852523ee53e98490449b8090caa79961a606c39a26d1dcd42162eab",
+    "leiden_assignments.csv": "5f04ca90322aec44c42f318b26a47ab01fdc7c2c814e633885969db7f789a57c",
+    "marker_family_provenance.json": "05e8cb94c80324d8f8732f540a6e4f68c63038d138c06d64b3b7126ed7c21a79",
+    "pbmc12k_gene_symbols.txt": "30ee928160891f7d16360d044350e064a8bb630180b5d4d9eaa9675b1c62548c",
+    "preservation_preflight.json": "b708571420416ac46a065b966fbcf22a0d42bf6509076fe2e2613362b408e3d6",
+    "protocol.json": "546cd507b09118549703f25315aec79f2a3e281fbb68e08c8a37573b53d8c0cc",
+    "reconstruction_report.json": "50fe44b1bd36169bfbd7c33c6b5f0b91e4a85243b9ef18cded809e0e53e596ee",
+    "singler_reference_preflight.json": "2b236afa1094abff93bdac33ccbc7711b918b5470855bf940040cbad210136bf"
+  },
+  "resolution": 0.7,
+  "preprocessing_seed": 0,
+  "neighbor_seed": 0,
+  "leiden_seed": 0,
+  "cells": 11990,
+  "clusters": 12,
+  "ground_truth_available_to_prediction": false,
+  "marker_panel_sha256": "cccff4d829d2715ca334f36fcec72ca3b2c6a0d48077b237df4f57c49952e388",
+  "marker_top_n": 15,
+  "minimum_marker_hits": 2,
+  "singler_available": true,
+  "prediction_runtime_seconds": 20.95995349995792,
+  "created_utc": "2026-10-28T14:56:39.916010+00:00"
+}

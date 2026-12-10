@@ -1,0 +1,49 @@
+{
+  "stage": "11B-1",
+  "git_operations": {
+    "status_inspected": true,
+    "commit_push_or_tag_performed": false
+  },
+  "preexisting_unrelated_dirty_paths_left_untouched": [
+    "benchmarks/results/accuracy_benchmark_pbmc12k.json",
+    "benchmarks/results/ari_summary.png",
+    "benchmarks/results/benchmark_full.csv",
+    "benchmarks/results/runtime_summary.png",
+    "scratch.py",
+    "src/benchmarks/run_benchmarks.py",
+    "src/io/readers.py"
+  ],
+  "uncommitted_stage9c_10b_paths_identified": [
+    "data/kb/parameter_evidence.v1.json",
+    "src/schemas/state.py",
+    "src/rag/evidence.py",
+    "src/rag/reviewed_evidence_retriever.py",
+    "src/rag/parameter_recommender.py",
+    "src/agents/parameter_agent.py",
+    "src/agents/verifier_agent.py",
+    "tests/rag/test_real_publication_evidence.py",
+    "tests/rag/test_reviewed_evidence_integration.py",
+    "research/literature_review/stage9c_v1/",
+    "research/literature_review/stage10b_v1/"
+  ],
+  "relevant_source_sha256_before_stage11b1": {
+    "src/benchmarks/pbmc12k_preparation.py": "426243a5644ff952a7ea3b2ba18e731cf0e0b17953c40e866c7227a4a3c0210f",
+    "src/benchmarks/pbmc12k_three_arm.py": "4c332c5b9464ce75c647e5406079d7b85de8b3f5fcb92ccb39486280549433e1",
+    "src/pipeline/cluster.py": "fc93d4c569be55dbaa7176ea968244ac084e598151765bfd69c9c39486df7c41",
+    "data/kb/markers_seed.jsonl": "cccff4d829d2715ca334f36fcec72ca3b2c6a0d48077b237df4f57c49952e388",
+    "benchmarks/manifests/pbmc12k.json": "6dc5698e7487ff3dc8008d67a2f1c8be753f46fa1fa099c335c2218250032c8a"
+  },
+  "stage9c_10b_sha256_at_preflight": {
+    "src/schemas/state.py": "30d054e8ccf635eefd60e38fb70695b28abd9adfa95d0140979b74716e892085",
+    "src/rag/evidence.py": "dfcebb5e0cad8284ca8bb64308465209bebcf901b464687a15828b716eff147e",
+    "src/rag/reviewed_evidence_retriever.py": "2b86ae276613d44d84e5e45c4564199d17ea891f23c7c15896c5efec63acaf13",
+    "src/rag/parameter_recommender.py": "74947751ccb725e11ac1b497cb11b6e4962a221f612701adda7379bc1d8225c1",
+    "src/agents/parameter_agent.py": "86155cb97687b136c4e00487729e879a553cf63c09de42624da365707b3bf8ff",
+    "src/agents/verifier_agent.py": "4c078b9bb41c88d40f9aa7e01c2a2874e8f9ccce77c7c3bc4aabce848990aa83",
+    "data/kb/parameter_evidence.v1.json": "1ba57c5efebba506a550ae6fca4316591531fc7d962a449bf9ae6de68731de07"
+  },
+  "preservation_ledgers_at_preflight": {
+    "frozen_benchmark": {"passed": 6, "failed": 0},
+    "stage6_analysis": {"passed": 22, "failed": 0}
+  }
+}

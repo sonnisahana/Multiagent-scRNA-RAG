@@ -1,0 +1,134 @@
+{
+  "baseline_resolution_0.7": {
+    "main": {
+      "n_cells": 10895,
+      "all_cell_accuracy": 0.8463515374024781,
+      "macro_f1": 0.7473122563040847,
+      "weighted_f1": 0.8680398677430897,
+      "balanced_accuracy": 0.7299703047171804,
+      "prediction_coverage": 0.8915098669114273,
+      "unassigned_rate": 0.10849013308857273,
+      "accuracy_among_assigned": 0.9493462370019562,
+      "taxonomy_eligibility": 0.949885268471776,
+      "supported_true_classes": {
+        "n_cells": 10349,
+        "fraction": 0.949885268471776,
+        "accuracy": 0.8910039617354334,
+        "coverage": 0.911682288143782,
+        "accuracy_among_assigned": 0.9773184949655538
+      },
+      "unsupported_true_classes": {
+        "n_cells": 546,
+        "fraction": 0.05011473152822395,
+        "false_assignment_rate": 0.5091575091575091,
+        "unassigned_rate": 0.4908424908424908,
+        "predicted_label_distribution": {
+          "Unassigned": 268,
+          "beta": 265,
+          "delta": 5,
+          "acinar": 5,
+          "alpha": 2,
+          "endothelial": 1
+        }
+      }
+    },
+    "fine": {
+      "n_cells": 10895,
+      "all_cell_accuracy": 0.8492886645250115,
+      "macro_f1": 0.602024745974133,
+      "weighted_f1": 0.8708454817108826,
+      "balanced_accuracy": 0.592835931940843,
+      "prediction_coverage": 0.8947223497016981,
+      "unassigned_rate": 0.10527765029830197,
+      "accuracy_among_assigned": 0.9492203528929011,
+      "taxonomy_eligibility": 0.9528223955943094,
+      "supported_true_classes": {
+        "n_cells": 10381,
+        "fraction": 0.9528223955943094,
+        "accuracy": 0.89133994798189,
+        "coverage": 0.9122435218187073,
+        "accuracy_among_assigned": 0.9770855332629356
+      },
+      "unsupported_true_classes": {
+        "n_cells": 514,
+        "fraction": 0.04717760440569068,
+        "false_assignment_rate": 0.5408560311284046,
+        "unassigned_rate": 0.4591439688715953,
+        "predicted_label_distribution": {
+          "beta": 265,
+          "Unassigned": 236,
+          "delta": 5,
+          "acinar": 5,
+          "alpha": 2,
+          "endothelial": 1
+        }
+      }
+    }
+  },
+  "exploratory_direct_rag_resolution_0.25": {
+    "main": {
+      "n_cells": 10895,
+      "all_cell_accuracy": 0.8472693896282698,
+      "macro_f1": 0.7472129950563251,
+      "weighted_f1": 0.868607852290831,
+      "balanced_accuracy": 0.729620092147659,
+      "prediction_coverage": 0.8917852225791647,
+      "unassigned_rate": 0.10821477742083524,
+      "accuracy_among_assigned": 0.9500823384108686,
+      "taxonomy_eligibility": 0.949885268471776,
+      "supported_true_classes": {
+        "n_cells": 10349,
+        "fraction": 0.949885268471776,
+        "accuracy": 0.8919702386704029,
+        "coverage": 0.9119721712242729,
+        "accuracy_among_assigned": 0.9780673871582962
+      },
+      "unsupported_true_classes": {
+        "n_cells": 546,
+        "fraction": 0.05011473152822395,
+        "false_assignment_rate": 0.5091575091575091,
+        "unassigned_rate": 0.4908424908424908,
+        "predicted_label_distribution": {
+          "Unassigned": 268,
+          "beta": 267,
+          "acinar": 5,
+          "delta": 3,
+          "alpha": 2,
+          "endothelial": 1
+        }
+      }
+    },
+    "fine": {
+      "n_cells": 10895,
+      "all_cell_accuracy": 0.8502065167508032,
+      "macro_f1": 0.6019538450828762,
+      "weighted_f1": 0.871413466258624,
+      "balanced_accuracy": 0.5925857801054707,
+      "prediction_coverage": 0.8949977053694356,
+      "unassigned_rate": 0.10500229463056449,
+      "accuracy_among_assigned": 0.9499538508870885,
+      "taxonomy_eligibility": 0.9528223955943094,
+      "supported_true_classes": {
+        "n_cells": 10381,
+        "fraction": 0.9528223955943094,
+        "accuracy": 0.8923032463153838,
+        "coverage": 0.9125325113187555,
+        "accuracy_among_assigned": 0.9778317322917767
+      },
+      "unsupported_true_classes": {
+        "n_cells": 514,
+        "fraction": 0.04717760440569068,
+        "false_assignment_rate": 0.5408560311284046,
+        "unassigned_rate": 0.4591439688715953,
+        "predicted_label_distribution": {
+          "beta": 267,
+          "Unassigned": 236,
+          "acinar": 5,
+          "delta": 3,
+          "alpha": 2,
+          "endothelial": 1
+        }
+      }
+    }
+  }
+}

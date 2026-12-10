@@ -1,0 +1,16 @@
+,alpha,beta,acinar,ductal,delta,stellate,gamma,endothelial,other__stressed_beta,immune__t_cell,immune__macrophage,immune__mast,immune__b_cell,other__schwann,Unassigned
+alpha,2762,33,3,0,10,1,5,0,0,0,0,0,0,0,10
+beta,2,1816,5,0,4,0,2,0,0,0,0,0,0,0,888
+acinar,2,1,1908,2,0,0,1,1,0,0,0,0,0,0,1
+ductal,2,1,6,928,0,0,1,0,0,0,0,0,0,0,1
+delta,2,15,0,0,726,1,0,0,0,0,0,0,0,0,4
+stellate,0,1,0,0,0,510,0,2,0,0,0,0,0,0,4
+gamma,89,3,0,0,18,0,292,0,0,0,0,3,0,0,3
+endothelial,0,1,0,0,0,0,0,279,0,0,0,0,0,0,0
+other__stressed_beta,0,265,5,0,5,0,0,0,0,0,0,0,0,0,0
+immune__t_cell,2,0,0,0,0,0,0,0,0,0,0,0,0,0,136
+immune__macrophage,0,0,0,0,0,0,0,1,0,0,0,0,0,0,55
+immune__mast,0,0,0,0,0,0,0,0,0,0,0,32,0,0,0
+immune__b_cell,0,0,0,0,0,0,0,0,0,0,0,0,0,0,31
+other__schwann,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14
+Unassigned,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

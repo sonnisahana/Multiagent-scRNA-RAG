@@ -1,0 +1,349 @@
+{
+  "experiment": "Baron pancreas independent controlled three-arm Leiden benchmark",
+  "experiment_protocol_version": "1.0",
+  "created_utc": "2026-10-28T15:48:21.798802+00:00",
+  "protocol": {
+    "protocol_version": "1.0",
+    "stability_scope": "Leiden algorithmic seed stability on a fixed PCA representation and fixed neighbor graph.",
+    "preprocessing": {
+      "target_sum": 10000.0,
+      "n_hvg": 2000,
+      "hvg_flavor": "seurat",
+      "scale_max_value": 10.0,
+      "n_pcs": 50,
+      "random_state": 0
+    },
+    "fixed_preprocessing_pca_seed": 0,
+    "fixed_neighbor_seed": 0,
+    "variable_leiden_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "baseline_resolution": 0.7,
+    "harmony": false,
+    "primary_taxonomy": "Assigned_cluster",
+    "secondary_taxonomy": "Assigned_subcluster",
+    "labels_used_for_parameter_selection_or_preprocessing": false,
+    "silhouette": {
+      "metric": "sampled_silhouette_leiden_pca",
+      "sample_size": 2000,
+      "sample_seed": 0,
+      "sampling_method": "numpy_generator_choice_without_replacement_preserve_draw_order"
+    }
+  },
+  "preparation_provenance": {
+    "dataset": "Baron human pancreas author-lab reprocessing GSE114412/GSM3142001 of GSE84133",
+    "stage12d1_directory": "D:\\Multiagent-scRNA-RAG\\data\\independent_validation\\baron_pancreas\\baron_pancreas_stage12d1_v1_20261028T153301Z",
+    "input_path": "D:\\Multiagent-scRNA-RAG\\data\\independent_validation\\baron_pancreas\\baron_pancreas_stage12d1_v1_20261028T153301Z\\prepared\\clustering_input_counts.h5ad",
+    "input_sha256": "bffd0536c2ca0180f355666554baf83fb110874c5e1a94f01e219157ab6f0a69",
+    "evaluation_labels_path": "D:\\Multiagent-scRNA-RAG\\data\\independent_validation\\baron_pancreas\\baron_pancreas_stage12d1_v1_20261028T153301Z\\prepared\\evaluation_labels.csv",
+    "evaluation_labels_sha256": "cd56db52c12b9049cdfe2de066e8f2ca3a3e1add933ee568abb72a3a109c7973",
+    "evaluation_labels_content_sha256": "b7c8ddc19e11fa430706f5fc40e15534b8d415cf2b42b5dc16f953ec8904b25f",
+    "input_shape": [
+      10895,
+      16817
+    ],
+    "retained_cell_count": 10895,
+    "retained_gene_count_after_hvg": 2000,
+    "retained_cell_ids_sha256": "b7f18d291df30784a50517acc7e50774e47face594ea45fa9a47a549a21bfa9e",
+    "ground_truth_in_clustering_adata": false,
+    "ground_truth_loaded_after_preprocessing_pca": true,
+    "preserved_obs_columns": [
+      "donor_id",
+      "library_batch"
+    ],
+    "preprocessing": {
+      "target_sum": 10000.0,
+      "n_hvg": 2000,
+      "hvg_flavor": "seurat",
+      "scale_max_value": 10.0,
+      "n_pcs": 50,
+      "random_state": 0,
+      "effective_n_pcs": 50,
+      "effective_n_hvg": 2000,
+      "order": [
+        "normalize_total",
+        "log1p",
+        "HVG",
+        "scale",
+        "PCA"
+      ]
+    },
+    "barcode_gate": {
+      "count_ids": 10895,
+      "metadata_ids": 10895,
+      "unique_count_ids": 10895,
+      "unique_metadata_ids": 10895,
+      "duplicate_count_ids": [],
+      "duplicate_metadata_ids": [],
+      "missing_from_metadata": [],
+      "missing_from_counts": [],
+      "ambiguous_ids": [],
+      "exact_set_equality": true,
+      "join_key": "count first column == metadata library.barcode",
+      "indrops_barcode_sequence_used": false
+    },
+    "software_versions": {
+      "python": "3.14.0",
+      "anndata": "0.12.19",
+      "scanpy": "1.12.2",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scipy": "1.18.0",
+      "scikit-learn": "1.9.0",
+      "igraph": "1.0.0",
+      "leidenalg": "0.12.0"
+    }
+  },
+  "effective_resolutions": {
+    "baseline": 0.7,
+    "direct_rag": 0.25,
+    "verified_rag": 0.7
+  },
+  "fixed_representation": {
+    "pca_sha256": "c2f1e257e6601bd13996993e14f34573c44d50371aa8fb56bb06f0503a07cd54",
+    "connectivities_sha256": "452aafd54281c0572237273b3f18d5a47c0ade293a790a99e4b3fd862a1b5270",
+    "distances_sha256": "8f6949118138f4eaec0b6b87d8ea9c0fa047fb25bbf65dfa7556cf8d5618411d",
+    "cell_order_sha256": "b7f18d291df30784a50517acc7e50774e47face594ea45fa9a47a549a21bfa9e",
+    "silhouette_sampled_cell_ids_sha256": "064f342f9bbf128abf6125c420cc5563564323ffa75201b84cd8984d4fe7f041",
+    "nearest_neighbor_backend": "unknown"
+  },
+  "runtime_provenance": {
+    "preprocessing_pca_seconds": 11.898929400369525,
+    "neighbor_graph_seconds": 41.2824963000603,
+    "total_compute_seconds": 106.5600642003119
+  },
+  "rag_and_verifier": {
+    "permitted_difference": [
+      "resolution"
+    ],
+    "direct_fallback_policy": "If no valid cited resolution claim is proposed, use the trusted baseline resolution and record the failure.",
+    "direct_valid_range": [
+      0.0,
+      3.0
+    ],
+    "baseline_resolution": 0.7,
+    "direct_proposed_resolution": 0.25,
+    "direct_effective_resolution": 0.25,
+    "direct_resolution_status": "accepted_direct_proposal",
+    "direct_failure_reasons": [],
+    "verified_effective_resolution": 0.7,
+    "verification_outcome": "safe_default",
+    "full_original_rag_claims": [
+      {
+        "parameter": "resolution",
+        "value": 0.25,
+        "pmid": "13339379",
+        "tissue": "tumor",
+        "verified": false,
+        "confidence": "MED",
+        "pmcid": null,
+        "doi": null,
+        "title": "<?xml version=\"1.0\"  ?><!DOCTYPE pmc-articleset PUBLIC \"-//NLM//DTD ARTICLE SET 2.0//EN\" \"https://dtd.nlm.nih.gov/ncbi/pmc/articleset/nlm-articleset-2.0.dtd\"><pmc-articleset><article article-type=\"res",
+        "year": null,
+        "snippet": "were displayed.</p></sec><sec id=\"Sec13\"><title>scRNA-Seq</title><p id=\"Par44\">The scRNA-seq data were processed using the Seurat package [v 5.1.0 [<xref ref-ty",
+        "retrieval_score": 0.6171233654022217,
+        "evidence_id": null,
+        "document_id": null,
+        "source_passage_sha256": "6a3a53252abbd2c7e2297cb3d00b5d694d49e3eafc6a6d72ea55038bc1138b4f",
+        "evidence_outcome": null,
+        "evidence_detail": {}
+      }
+    ],
+    "resolution_claims_sent_to_verifier": [
+      {
+        "parameter": "resolution",
+        "value": 0.25,
+        "pmid": "13339379",
+        "tissue": "tumor",
+        "verified": false,
+        "confidence": "MED",
+        "pmcid": null,
+        "doi": null,
+        "title": "<?xml version=\"1.0\"  ?><!DOCTYPE pmc-articleset PUBLIC \"-//NLM//DTD ARTICLE SET 2.0//EN\" \"https://dtd.nlm.nih.gov/ncbi/pmc/articleset/nlm-articleset-2.0.dtd\"><pmc-articleset><article article-type=\"res",
+        "year": null,
+        "snippet": "were displayed.</p></sec><sec id=\"Sec13\"><title>scRNA-Seq</title><p id=\"Par44\">The scRNA-seq data were processed using the Seurat package [v 5.1.0 [<xref ref-ty",
+        "retrieval_score": 0.6171233654022217,
+        "evidence_id": null,
+        "document_id": null,
+        "source_passage_sha256": "6a3a53252abbd2c7e2297cb3d00b5d694d49e3eafc6a6d72ea55038bc1138b4f",
+        "evidence_outcome": null,
+        "evidence_detail": {}
+      }
+    ],
+    "post_verification_resolution_claims": [
+      {
+        "parameter": "resolution",
+        "value": 0.25,
+        "pmid": "13339379",
+        "tissue": "tumor",
+        "verified": false,
+        "confidence": "LOW",
+        "pmcid": null,
+        "doi": null,
+        "title": "<?xml version=\"1.0\"  ?><!DOCTYPE pmc-articleset PUBLIC \"-//NLM//DTD ARTICLE SET 2.0//EN\" \"https://dtd.nlm.nih.gov/ncbi/pmc/articleset/nlm-articleset-2.0.dtd\"><pmc-articleset><article article-type=\"res",
+        "year": null,
+        "snippet": "were displayed.</p></sec><sec id=\"Sec13\"><title>scRNA-Seq</title><p id=\"Par44\">The scRNA-seq data were processed using the Seurat package [v 5.1.0 [<xref ref-ty",
+        "retrieval_score": 0.6171233654022217,
+        "evidence_id": null,
+        "document_id": null,
+        "source_passage_sha256": "6a3a53252abbd2c7e2297cb3d00b5d694d49e3eafc6a6d72ea55038bc1138b4f",
+        "evidence_outcome": "tissue_mismatch",
+        "evidence_detail": {
+          "outcome": "tissue_mismatch",
+          "reasons": [
+            "tissue_mismatch"
+          ]
+        }
+      }
+    ],
+    "excluded_non_resolution_claims": [],
+    "proposed_config": {
+      "min_genes": 200,
+      "min_cells": 3,
+      "mito_pct": 5.0,
+      "target_sum": 10000.0,
+      "n_hvg": 2000,
+      "n_pcs": 50,
+      "resolution": 0.25,
+      "n_top_markers": 10,
+      "use_harmony": false,
+      "batch_key": null,
+      "random_state": 0
+    },
+    "baseline_config": {
+      "min_genes": 200,
+      "min_cells": 3,
+      "mito_pct": 5.0,
+      "target_sum": 10000.0,
+      "n_hvg": 2000,
+      "n_pcs": 50,
+      "resolution": 0.7,
+      "n_top_markers": 10,
+      "use_harmony": false,
+      "batch_key": null,
+      "random_state": 0
+    },
+    "direct_rag_config": {
+      "min_genes": 200,
+      "min_cells": 3,
+      "mito_pct": 5.0,
+      "target_sum": 10000.0,
+      "n_hvg": 2000,
+      "n_pcs": 50,
+      "resolution": 0.25,
+      "n_top_markers": 10,
+      "use_harmony": false,
+      "batch_key": null,
+      "random_state": 0
+    },
+    "verified_rag_config": {
+      "min_genes": 200,
+      "min_cells": 3,
+      "mito_pct": 5.0,
+      "target_sum": 10000.0,
+      "n_hvg": 2000,
+      "n_pcs": 50,
+      "resolution": 0.7,
+      "n_top_markers": 10,
+      "use_harmony": false,
+      "batch_key": null,
+      "random_state": 0
+    },
+    "verifier_decisions": [
+      {
+        "t": 1793202408.024,
+        "agent": "verifier",
+        "action": "claim_failed_retrying",
+        "detail": {
+          "param": "resolution",
+          "pmid": "13339379",
+          "pmcid": null,
+          "evidence_id": null,
+          "evidence_outcome": "tissue_mismatch",
+          "reasons": [
+            "tissue_mismatch"
+          ]
+        }
+      },
+      {
+        "t": 1793202408.558,
+        "agent": "verifier",
+        "action": "parameter_finalized",
+        "detail": {
+          "parameter": "resolution",
+          "proposed": 0.25,
+          "rejected": [
+            {
+              "value": 0.25,
+              "pmid": "13339379",
+              "pmcid": null,
+              "evidence_id": null,
+              "outcome": "tissue_mismatch",
+              "reasons": [
+                "tissue_mismatch"
+              ]
+            }
+          ],
+          "final": 0.7,
+          "source": "safe_default",
+          "verified": false,
+          "evidence_outcome": "tissue_mismatch",
+          "evidence": {
+            "outcome": "tissue_mismatch",
+            "reasons": [
+              "tissue_mismatch"
+            ]
+          }
+        }
+      },
+      {
+        "t": 1793202408.558,
+        "agent": "verifier",
+        "action": "verified",
+        "detail": {
+          "passed": 0,
+          "total": 1,
+          "verification_standard": "deterministic_offline_evidence_v1"
+        }
+      }
+    ]
+  },
+  "production_leiden": "src.pipeline.cluster.run_leiden; igraph; n_iterations=2; directed=False",
+  "excluded": [
+    "UMAP",
+    "annotation",
+    "marker ranking",
+    "Harmony"
+  ],
+  "scientific_scope": "Paired algorithmic Leiden seed trials on one independent dataset and one fixed graph; not biological replicates.",
+  "git_commit": "2a29e339c63fd24d3068c9c05112e8c8fdf0e801"
+}

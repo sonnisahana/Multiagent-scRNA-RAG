@@ -1,0 +1,48 @@
+{
+  "stage": "11B-1",
+  "protocol_sha256": "546cd507b09118549703f25315aec79f2a3e281fbb68e08c8a37573b53d8c0cc",
+  "frozen_run": "benchmarks\\controlled_runs\\pbmc12k_three_arm_v2_20261027T191910Z_1bee0c33",
+  "expected": {
+    "ari": 0.7237367681002627,
+    "nmi": 0.8187647025847878,
+    "n_clusters": 12,
+    "pca_sha256": "98a9f2a406619785925e34ef65ebe07fb1b505b78446f1ef92be7f20a7eb658e",
+    "connectivities_sha256": "4fd6634ac904c727ad66c1776bf7cf60c993c9edd8a4a76cf34304fa170275eb",
+    "distances_sha256": "98de8b7c4bbb2ce6c706a8723d793842e31eb02482128988e4194e921eb88591",
+    "cell_order_sha256": "58bc744f510c01f3f987675cda45d58aacd84fa36e96d107b5febe4a7fa9699a",
+    "resolution": 0.7,
+    "effective_neighbor_seed": 0,
+    "effective_leiden_seed": 0
+  },
+  "observed": {
+    "ari": 0.7237367681002627,
+    "nmi": 0.8187647025847878,
+    "n_clusters": 12,
+    "pca_sha256": "98a9f2a406619785925e34ef65ebe07fb1b505b78446f1ef92be7f20a7eb658e",
+    "connectivities_sha256": "4fd6634ac904c727ad66c1776bf7cf60c993c9edd8a4a76cf34304fa170275eb",
+    "distances_sha256": "98de8b7c4bbb2ce6c706a8723d793842e31eb02482128988e4194e921eb88591",
+    "cell_order_sha256": "58bc744f510c01f3f987675cda45d58aacd84fa36e96d107b5febe4a7fa9699a",
+    "resolution": 0.7,
+    "effective_neighbor_seed": 0,
+    "effective_leiden_seed": 0
+  },
+  "exact_reconstruction": true,
+  "ground_truth": {
+    "physically_separate": true,
+    "annotation_input_obs_truth_columns": [],
+    "annotation_input_uns_truth_keys": [],
+    "used_for_annotation_or_marker_thresholds": false,
+    "used_only_for_clustering_reconstruction_metrics": true
+  },
+  "annotation_input": {
+    "n_cells": 11990,
+    "hvg_matrix_genes": 2000,
+    "log_normalized_raw_genes": 3346,
+    "x_sha256": "9497e0863b893b86f46c8ed47157c8234943a35e42cd58b354a43fe5f0f717fb",
+    "raw_x_sha256": "ce731ba908ea5047e2e2ff96b6e30024457aaf9bb23aea325d2bfbeb33c54601",
+    "pca_sha256": "98a9f2a406619785925e34ef65ebe07fb1b505b78446f1ef92be7f20a7eb658e",
+    "connectivities_sha256": "4fd6634ac904c727ad66c1776bf7cf60c993c9edd8a4a76cf34304fa170275eb",
+    "distances_sha256": "98de8b7c4bbb2ce6c706a8723d793842e31eb02482128988e4194e921eb88591"
+  },
+  "files": {}
+}

@@ -1,0 +1,55 @@
+{
+  "dataset_id": "zheng68k_donor_a",
+  "display_name": "Zheng68k (Fresh 68k PBMCs, Donor A; Zheng et al. 2017)",
+  "canonical_source_path": "data/raw/zheng68k_real/zheng68k_real.h5ad",
+  "produced_by": "scripts/get_zheng68k_real.py",
+  "sha256": "aeaff03890ab81e2dbc4e6aec3817086876db5419ec1c226e86c5084a1f270a1",
+  "source_files": {
+    "counts": {
+      "url": "https://cf.10xgenomics.com/samples/cell-exp/1.1.0/fresh_68k_pbmc_donor_a/fresh_68k_pbmc_donor_a_filtered_gene_bc_matrices.tar.gz",
+      "sha256": "3f35f37ff344bc9b32f97cd003ac986ebb9b5d7f31006c53dff4cb38da267931"
+    },
+    "labels": {
+      "url": "https://raw.githubusercontent.com/10XGenomics/single-cell-3prime-paper/master/pbmc68k_analysis/68k_pbmc_barcodes_annotation.tsv",
+      "sha256": "98dc85c047b56cb209ece200b7bebeb2ad53634ff3d5f42143987f59510624b3"
+    }
+  },
+  "expected_shape": [68579, 32738],
+  "label_column": "celltype",
+  "ground_truth_columns": ["celltype"],
+  "expected_labels": [
+    "CD14+ Monocyte",
+    "CD19+ B",
+    "CD34+",
+    "CD4+ T Helper2",
+    "CD4+/CD25 T Reg",
+    "CD4+/CD45RA+/CD25- Naive T",
+    "CD4+/CD45RO+ Memory",
+    "CD56+ NK",
+    "CD8+ Cytotoxic T",
+    "CD8+/CD45RA+ Naive Cytotoxic",
+    "Dendritic"
+  ],
+  "expected_label_counts": {
+    "CD8+ Cytotoxic T": 20773,
+    "CD8+/CD45RA+ Naive Cytotoxic": 16666,
+    "CD56+ NK": 8776,
+    "CD4+/CD25 T Reg": 6187,
+    "CD19+ B": 5908,
+    "CD4+/CD45RO+ Memory": 3061,
+    "CD14+ Monocyte": 2862,
+    "Dendritic": 2099,
+    "CD4+/CD45RA+/CD25- Naive T": 1873,
+    "CD34+": 277,
+    "CD4+ T Helper2": 97
+  },
+  "label_provenance_note": "Labels were assigned by correlating each cell to FACS-purified reference populations (Zheng et al. 2017). Cells were not individually sorted; describe them as reference-correlation labels, not per-cell FACS ground truth.",
+  "gene_id_namespace": "HGNC symbols (hg19, CellRanger 1.1.0), made unique",
+  "raw_counts": true,
+  "counts_per_cell": {"mean": 1370, "median": 1292},
+  "expected_mitochondrial_gene_count": 13,
+  "mitochondrial_qc": {
+    "available": true,
+    "reason": "13 MT- genes are present in the raw matrix."
+  }
+}
