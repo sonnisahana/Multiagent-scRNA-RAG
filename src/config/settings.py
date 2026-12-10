@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     resolution_extractor: str = "gemma3:27b"
     extractor_fallback: str = "regex"         # used, and logged, only if the LLM call fails
     extraction_cache: str = "data/kb/extraction_cache.jsonl"
+    # Router (arm A3): decides before clustering whether literature evidence applies
+    router_model: str = "gemma3:27b"
+    router_cache: str = "data/kb/router_cache.jsonl"
 
     log_level: str = "INFO"
     max_retries: int = 3

@@ -9,13 +9,14 @@ from src.agents.parameter_agent import ParameterAgent
 from src.agents.verifier_agent import VerifierAgent
 from src.agents.analysis_agent import AnalysisAgent
 from src.agents.annotation_agent import AnnotationAgent
+from src.agents.router_agent import RouterAgent
 
 _AGENTS = {
-    "data": DataAgent(), "parameter": ParameterAgent(), "verifier": VerifierAgent(),
+    "data": DataAgent(), "router": RouterAgent(), "parameter": ParameterAgent(), "verifier": VerifierAgent(),
     "analysis": AnalysisAgent(), "annotation": AnnotationAgent(),
 }
 # the happy-path order
-_NEXT = {"data": "parameter", "parameter": "verifier", "verifier": "analysis",
+_NEXT = {"data": "router", "router": "parameter", "parameter": "verifier", "verifier": "analysis",
          "analysis": "annotation", "annotation": END}
 
 
@@ -33,6 +34,9 @@ def _route(name: str):
     agent = _AGENTS[name]
     def decide(state: PipelineState) -> str:
         if agent.validate(state):
+            if name == "router" and state.use_rag is False:
+                state.log_event("router", "rag_skipped", {"config": "trusted default"})
+                return "analysis"                       # keep default parameters
             return _NEXT[name]                          # passed -> move on
         tries = state.retry_count.get(name, 0)
         if tries < state.max_retries:
@@ -56,5 +60,7 @@ def build_graph():
         targets = {_NEXT[name]: _NEXT[name], name: name}
         if name == "data":
             targets[END] = END          # allow data node to route to END on failure
+        if name == "router":
+            targets["analysis"] = "analysis"   # router may skip parameter + verifier
         g.add_conditional_edges(name, _route(name), targets)
     return g.compile()

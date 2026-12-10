@@ -74,6 +74,9 @@ class PipelineState:
     adata: Any = None                        # the AnnData (filled by DataAgent)
     tissue: str = "general"
     disease: str = ""
+    # pre-clustering facts for the router (species, sample, platform...); never labels
+    dataset_context: dict = field(default_factory=dict)
+    use_rag: bool | None = None              # set by RouterAgent; None = router not run
     claims: list[Claim] = field(default_factory=list)
     annotations: list[Annotation] = field(default_factory=list)
     log: list[dict] = field(default_factory=list)
