@@ -21,6 +21,13 @@ DATASETS = {
              "dataset_version_id": "fddf43a3-b7c8-49e9-ac0a-5e24b390849f"},
     "bone_marrow": {"title": "Tabula Sapiens - Bone_Marrow",
                     "dataset_version_id": "4aedb645-7487-4ab0-ad95-ee4db1b8eccd"},
+    # Fresh held-out set for the closed-loop agent (PROTOCOL.md section 10). Rule, fixed before
+    # download: the four smallest single-tissue TS datasets with >= 10,000 cells, excluding tissues
+    # already used and the non-standard collections (Germline, Testis, Neural, Ear).
+    "kidney": {"title": "Tabula Sapiens - Kidney", "dataset_version_id": "76b6cf23-56db-4eac-8ee8-d84ce64c0395", "heldout": True},
+    "pancreas": {"title": "Tabula Sapiens - Pancreas", "dataset_version_id": "ba587dee-e050-4a31-bcb8-05e5418f9086", "heldout": True},
+    "skin": {"title": "Tabula Sapiens - Skin", "dataset_version_id": "c240d5bc-a521-4330-a76b-7d566e939d87", "heldout": True},
+    "prostate": {"title": "Tabula Sapiens - Prostate", "dataset_version_id": "4a289bf1-97c2-4616-8e1c-585088d28c3e", "heldout": True},
 }
 ASSAY = "10x 3' v3"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
@@ -82,10 +89,12 @@ def prepare(tissue: str) -> None:
         "mito_genes": int(sub.var_names.str.startswith("MT-").sum()),
     }
     (OUT / f"ts_{tissue}_10x.provenance.json").write_text(json.dumps(prov, indent=2), encoding="utf-8")
-    print(json.dumps({k: v for k, v in prov.items() if k != "label_counts"}, indent=2))
-    print(counts.head(25).to_string())
+    print(json.dumps({k: v for k, v in prov.items() if k not in ("label_counts", "n_labels")}, indent=2))
+    if not meta.get("heldout"):        # held-out label counts stay unseen until the agent is frozen
+        print(counts.head(25).to_string())
 
 
 if __name__ == "__main__":
-    for t in DATASETS:
+    import sys
+    for t in (sys.argv[1:] or list(DATASETS)):
         prepare(t)
