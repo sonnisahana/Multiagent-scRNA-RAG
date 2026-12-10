@@ -1,208 +1,358 @@
-# src/ui/app.py — polished Streamlit dashboard (Member 4, Task 3 + Task 5)  FR-24/FR-17
+# src/ui/app.py — Streamlit front end for the multi-agent scRNA-seq RAG pipeline
 from __future__ import annotations
-import sys, time
+
+import sys
+import time
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # make 'src' importable
 
+import pandas as pd
 import requests
 import streamlit as st
-from src.ui import api_client as api
+
 from src.config.settings import settings
+from src.ui import api_client as api
 
 st.set_page_config(page_title=settings.app_name, page_icon="🧬", layout="wide")
+ROOT = Path(__file__).resolve().parents[2]
+TISSUES = ["PBMC", "pancreas", "lung", "bone_marrow", "general"]
+SPECIES = ["human", "mouse"]
 
-# ---- styling (HCI: clear hierarchy, consistent confidence colour) ----
 st.markdown("""
 <style>
-.main-header{background:linear-gradient(90deg,#2E6E6A,#1F3A5F);padding:18px 24px;
-  border-radius:12px;color:white;margin-bottom:18px}
-.main-header h1{margin:0;font-size:24px}
-.main-header p{margin:4px 0 0;opacity:.85;font-size:14px}
-.conf-HIGH{color:#2E6E6A;font-weight:600}
-.conf-MED{color:#E8A33D;font-weight:600}
-.conf-LOW{color:#C0504D;font-weight:600}
-.ev-card{background:#f7faf9;border-left:3px solid #2E6E6A;padding:8px 12px;margin:6px 0;
-  border-radius:4px;font-size:13px}
-.ev-genes{color:#2E6E6A;font-family:monospace}
-.ev-src{color:#888;font-size:12px}
-.stTabs [data-baseweb="tab-list"]{gap:6px}
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown(f"""<div class="main-header">
-<h1>🧬 {settings.app_name}</h1>
-<p>Evidence-based, verified, confidence-scored single-cell RNA-seq annotation</p></div>""",
-            unsafe_allow_html=True)
+:root{--ink:#191919;--ink2:#5c5c5c;--line:#e6e6e6;--brand:#1F3A5F;--accent:#2E6E6A;
+      --ok:#0a7a2f;--okbg:#e8f5ec;--warn:#8a5a00;--warnbg:#fff4dc;--bad:#b42318;--badbg:#fdecea}
+.block-container{padding-top:1.4rem;max-width:1200px}
+.hero{background:linear-gradient(90deg,#2E6E6A,#1F3A5F);padding:18px 24px;border-radius:12px;color:#fff;margin-bottom:16px}
+.hero h1{margin:0;font-size:24px}.hero p{margin:6px 0 0;opacity:.9;font-size:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:6px 0;background:#fff}
+.card h4{margin:0 0 6px;font-size:15px}.muted{color:var(--ink2);font-size:13px}
+.verdict{border-radius:10px;padding:12px 16px;margin:8px 0;font-size:15px}
+.v-ok{background:var(--okbg);color:var(--ok);border:1px solid #b7dfc4}
+.v-warn{background:var(--warnbg);color:var(--warn);border:1px solid #f0d58f}
+.v-bad{background:var(--badbg);color:var(--bad);border:1px solid #f3b8b2}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.p-HIGH{background:var(--okbg);color:var(--ok)}.p-MED{background:var(--warnbg);color:var(--warn)}.p-LOW{background:var(--badbg);color:var(--bad)}
+.step{display:inline-block;padding:4px 10px;margin:2px;border-radius:6px;background:#f2f4f5;color:var(--ink2);font-size:13px}
+.step.done{background:#e4efee;color:#2E6E6A;font-weight:600}
+.quote{border-left:3px solid #2E6E6A;padding:6px 10px;background:#f7faf9;font-size:13px;margin:4px 0}
+</style>""", unsafe_allow_html=True)
 
 ss = st.session_state
-ss.setdefault("job_id", None)
-ss.setdefault("file_id", None)
+for k, v in {"job_id": None, "file_id": None, "context": {}, "paper_result": None}.items():
+    ss.setdefault(k, v)
 
-# ---- sidebar: navigation + live job status ----
-st.sidebar.title("Navigation")
-page = st.sidebar.radio("Go to", ["① Upload", "② Monitor", "③ Results", "④ Review", "⑤ Report"])
-
+# ------------------------------------------------------------------ sidebar
+st.sidebar.markdown(f"### 🧬 {settings.app_name}")
+PAGES = ["Home", "Analyse data", "Progress", "Results", "Evidence & decisions", "Check a paper", "Review", "Report"]
+# shareable links: ?job=<id>&page=Results opens a finished job directly
+qp = st.query_params
+if qp.get("job") and not ss.job_id:
+    ss.job_id = qp.get("job")
+start = PAGES.index(qp.get("page")) if qp.get("page") in PAGES else 0
+page = st.sidebar.radio("Navigate", PAGES, index=start, label_visibility="collapsed")
 if ss.job_id:
-    s = api.status(ss.job_id)
-    badge = {"done": "✅ done", "running": "⏳ running", "queued": "🕒 queued",
-             "failed": "❌ failed"}.get(s.get("status", ""), s.get("status", ""))
-    st.sidebar.markdown(f"**Job:** `{ss.job_id}`")
-    st.sidebar.markdown(f"**Status:** {badge}")
-    st.sidebar.progress(s.get("progress", 0) / 100.0)
-else:
-    st.sidebar.info("No active job. Start on the Upload page.")
-
-_CONF = lambda c: f'<span class="conf-{c}">{c}</span>'
-
-
-def _guard_done() -> dict | None:
-    """Ensure a job exists and finished; return status or None (with a UI message)."""
-    if not ss.job_id:
-        st.info("👈 Upload and run a file first."); return None
-    s = api.status(ss.job_id)
-    if s["status"] == "failed":
-        st.error(f"Pipeline failed: {s.get('error') or s.get('message')}"); return None
-    if s["status"] != "done":
-        st.warning(f"Not ready — status **{s['status']}** ({s['progress']}%). See Monitor."); return None
-    return s
-
-
-def _fetch_report_json() -> dict:
     try:
-        return requests.get(api.report_url(ss.job_id, "json"), timeout=30).json()
+        s = api.status(ss.job_id)
+        st.sidebar.markdown(f"**Current job** `{ss.job_id}`")
+        st.sidebar.progress(s.get("progress", 0) / 100.0, text=s.get("status", ""))
     except Exception:
-        return {}
+        st.sidebar.warning("API not reachable")
+else:
+    st.sidebar.caption("No job yet. Start on **Analyse data**.")
+st.sidebar.divider()
+st.sidebar.caption("LLMs run locally (Ollama). Traces: Phoenix at http://localhost:6006 when TRACING=1.")
 
 
-# ---------- ① Upload ----------
-if page == "① Upload":
-    st.subheader("Upload scRNA-seq data")
-    col1, col2 = st.columns([2, 1])
-    with col1:
-        up = st.file_uploader("Data file", type=["h5", "h5ad", "loom"],
-                              help="10x .h5, Scanpy .h5ad, or Seurat .loom")
-    with col2:
-        tissue = st.selectbox("Tissue context", ["PBMC", "lung", "tumor", "general"],
-                              help="Drives RAG parameter retrieval")
-        disease = st.text_input("Disease (optional)", "")
-    if up:
-        st.caption(f"Selected: **{up.name}** ({up.size/1e6:.1f} MB)")
-    if st.button("🚀 Upload & Run pipeline", type="primary", disabled=up is None,
-                 use_container_width=True):
-        with st.spinner("Uploading…"):
-            r = api.upload(up.getvalue(), up.name); ss.file_id = r["file_id"]
-        with st.spinner("Starting multi-agent pipeline…"):
-            j = api.run(ss.file_id, tissue, disease); ss.job_id = j["job_id"]
-        st.success(f"Started job `{ss.job_id}` — switch to **Monitor** to watch progress.")
+def pill(conf: str) -> str:
+    return f'<span class="pill p-{conf}">{conf}</span>'
 
-# ---------- ② Monitor ----------
-elif page == "② Monitor":
-    st.subheader("Pipeline progress")
+
+def guard_done() -> bool:
     if not ss.job_id:
-        st.info("👈 No job running. Start on Upload."); st.stop()
+        st.info("Run a dataset first on **Analyse data**.")
+        return False
     s = api.status(ss.job_id)
-    st.progress(s["progress"] / 100.0, text=f"**{s['status']}** — {s['message']}")
-    stages = ["Load", "RAG params", "Verify", "Analysis", "Annotate", "Report"]
-    done_n = int(s["progress"] / 100 * len(stages))
-    st.write(" → ".join(f"**{x}**" if i < done_n else x for i, x in enumerate(stages)))
     if s["status"] == "failed":
-        st.error(s.get("error") or "failed")
-        with st.expander("Error detail"): st.code(s.get("error", ""))
+        st.error(f"The run failed: {s.get('error') or s.get('message')}")
+        return False
+    if s["status"] != "done":
+        st.warning(f"Still running ({s['progress']}%). See **Progress**.")
+        return False
+    return True
+
+
+def results() -> dict:
+    if "results_cache" not in ss or ss.get("results_for") != ss.job_id:
+        ss.results_cache, ss.results_for = api.results(ss.job_id), ss.job_id
+    return ss.results_cache
+
+
+# ------------------------------------------------------------------ Home
+if page == "Home":
+    st.markdown(f"""<div class="hero"><h1>🧬 {settings.app_name}</h1>
+<p>Clusters and annotates single-cell RNA-seq data. A literature-retrieval agent proposes parameters,
+a verifier checks every cited value against the source paper, and a router decides whether the
+literature applies to <i>your</i> dataset at all.</p></div>""", unsafe_allow_html=True)
+    c1, c2, c3 = st.columns(3)
+    c1.markdown('<div class="card"><h4>1 · Analyse data</h4><div class="muted">Pick an example or upload a .h5ad. '
+                'Describe the sample so the router can judge whether published settings apply.</div></div>',
+                unsafe_allow_html=True)
+    c2.markdown('<div class="card"><h4>2 · See the decisions</h4><div class="muted">Which papers were retrieved, '
+                'which values were verified or rejected and why, and the final parameters.</div></div>',
+                unsafe_allow_html=True)
+    c3.markdown('<div class="card"><h4>3 · Check a paper</h4><div class="muted">Upload a methods PDF: the system '
+                'reads its clustering setting and says whether it would trust it for your data.</div></div>',
+                unsafe_allow_html=True)
+    st.markdown("#### How a run works")
+    st.markdown("".join(f'<span class="step done">{x}</span> →' for x in
+                        ["Load data", "Router", "Retrieve papers", "Extract values (gemma3:27b)", "Verify evidence",
+                         "Cluster (Leiden)", "Annotate (SingleR + markers)"])[:-1], unsafe_allow_html=True)
+    dag = ROOT / "docs/agent_dag.png"
+    if dag.exists():
+        with st.expander("Agent graph"):
+            st.image(str(dag))
+    st.markdown("#### What the evaluation showed")
+    st.markdown("- Copying a resolution straight from a paper **lowered** clustering ARI by up to 0.20 on 3 of 10 datasets.\n"
+                "- With verification and the router, the literature never did more than ±0.02 of harm.\n"
+                "- The verifier rejected **38/38** defective claims and accepted **15/15** correct ones.")
+
+# ------------------------------------------------------------------ Analyse
+elif page == "Analyse data":
+    st.subheader("Analyse a dataset")
+    ex = api.examples()
+    tab_ex, tab_up = st.tabs(["Use an example", "Upload your own"])
+    chosen, upload = None, None
+    with tab_ex:
+        if not ex["datasets"]:
+            st.info("No examples found. Build them with `python scripts/build_examples.py`.")
+        else:
+            st.dataframe(pd.DataFrame(ex["datasets"])[["file", "cells", "tissue", "species", "note"]],
+                         hide_index=True, use_container_width=True)
+            names = [d["file"] for d in ex["datasets"]]
+            pick = st.selectbox("Example dataset", names)
+            chosen = next(d for d in ex["datasets"] if d["file"] == pick)
+    with tab_up:
+        upload = st.file_uploader("Data file", type=["h5", "h5ad", "loom"], help="10x .h5, Scanpy .h5ad or .loom (raw counts)")
+    use_upload = upload is not None
+    default = chosen if (chosen and not use_upload) else {"tissue": "PBMC", "species": "human", "sample": ""}
+    st.markdown("##### About the sample")
+    st.caption("Used by the router to decide whether published clustering settings apply. Never includes cell labels.")
+    c1, c2 = st.columns(2)
+    tissue = c1.selectbox("Tissue", TISSUES, index=TISSUES.index(default["tissue"]) if default["tissue"] in TISSUES else 0)
+    species = c2.selectbox("Species", SPECIES, index=SPECIES.index(default["species"]) if default["species"] in SPECIES else 0)
+    sample = st.text_input("Sample description", default.get("sample", ""),
+                           placeholder="e.g. PBMC from healthy donors; islets from type 2 diabetic donors")
+    disease = st.text_input("Disease (optional)", "")
+    label = f"Run on {'uploaded file' if use_upload else (chosen['file'] if chosen else '…')}"
+    if st.button("🚀 " + label, type="primary", use_container_width=True, disabled=not (use_upload or chosen)):
+        with st.spinner("Preparing data…"):
+            r = api.upload(upload.getvalue(), upload.name) if use_upload else api.use_example(chosen["file"])
+            ss.file_id = r["file_id"]
+        ctx = {"species": species, "sample": sample}
+        j = api.run_with_context(ss.file_id, tissue, disease, ctx)
+        ss.job_id, ss.context = j["job_id"], {"tissue": tissue, **ctx}
+        ss.pop("results_cache", None)
+        st.success(f"Started job `{ss.job_id}`. Open **Progress** to follow it.")
+
+# ------------------------------------------------------------------ Progress
+elif page == "Progress":
+    st.subheader("Progress")
+    if not ss.job_id:
+        st.info("No job running. Start on **Analyse data**.")
+        st.stop()
+    s = api.status(ss.job_id)
+    st.progress(s["progress"] / 100.0, text=f"{s['status']} · {s['message']}")
+    stages = ["Load", "Router", "Parameters", "Verify", "Cluster", "Annotate", "Report"]
+    done_n = int(s["progress"] / 100 * len(stages))
+    st.markdown("".join(f'<span class="step {"done" if i < done_n else ""}">{x}</span>' for i, x in enumerate(stages)),
+                unsafe_allow_html=True)
+    if s["status"] == "failed":
+        st.error("The run failed.")
+        with st.expander("Error detail"):
+            st.code(s.get("error", ""))
     elif s["status"] == "done":
-        st.success("✅ Complete — view Results."); st.balloons()
+        st.success("Done. Open **Results** and **Evidence & decisions**.")
     else:
-        time.sleep(3); st.rerun()
+        time.sleep(3)
+        st.rerun()
 
-# ---------- ③ Results ----------
-elif page == "③ Results":
-    st.subheader("Annotated results")
-    if _guard_done() is None: st.stop()
-    d = api.results(ss.job_id)
-    if "n_clusters" not in d:
-        st.error(f"Could not load results: {d}"); st.stop()
-
-    high = sum(a["confidence"] == "HIGH" for a in d["annotations"])
-    med = sum(a["confidence"] == "MED" for a in d["annotations"])
+# ------------------------------------------------------------------ Results
+elif page == "Results":
+    st.subheader("Results")
+    if not guard_done():
+        st.stop()
+    d = results()
+    anns = d["annotations"]
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Clusters", d["n_clusters"])
-    c2.metric("HIGH confidence", high)
-    c3.metric("MED confidence", med)
-    c4.metric("Review queue", len(d["review_queue"]))
-
-    rep = _fetch_report_json()
-
-    # --- reliability scorecard (novelty headline) ---
-    scard = rep.get("scorecard", {})
-    if scard:
-        st.markdown("#### Run reliability")
-        s1, s2, s3 = st.columns(3)
-        s1.metric("Reliability score", f"{scard['reliability_score']}/100", scard.get("grade"))
-        s2.metric("Params verified", f"{scard['pct_claims_verified']}%")
-        s3.metric("HIGH clusters", f"{scard['pct_high_confidence']}%")
-        st.caption(rep.get("scorecard_summary", ""))
-
-    # --- annotations with confidence colour ---
+    c2.metric("HIGH confidence", sum(a["confidence"] == "HIGH" for a in anns))
+    c3.metric("Needs review", len(d["review_queue"]))
+    c4.metric("Resolution used", d.get("config", {}).get("resolution", "–"))
+    um = d.get("umap")
+    if um:
+        import plotly.express as px
+        names = {a["cluster_id"]: a["cell_type"] for a in anns}
+        df = pd.DataFrame({"UMAP 1": um["x"], "UMAP 2": um["y"], "cluster": um["cluster"]})
+        df["cell type"] = df["cluster"].map(names).fillna("?")
+        df["label"] = df["cluster"] + " · " + df["cell type"]
+        order = sorted(df["label"].unique(), key=lambda s: int(s.split(" ·")[0]))
+        fig = px.scatter(df, x="UMAP 1", y="UMAP 2", color="label", hover_data={"cluster": True, "cell type": True,
+                         "label": False, "UMAP 1": False, "UMAP 2": False}, category_orders={"label": order},
+                         render_mode="webgl", height=560)
+        fig.update_traces(marker={"size": 3})
+        fig.update_layout(legend_title_text="Cluster · cell type", margin={"l": 10, "r": 10, "t": 10, "b": 10},
+                          plot_bgcolor="white", xaxis={"showgrid": False, "zeroline": False},
+                          yaxis={"showgrid": False, "zeroline": False})
+        st.plotly_chart(fig, use_container_width=True)
+        if um["n_cells"] > len(um["x"]):
+            st.caption(f"Showing a random {len(um['x']):,} of {um['n_cells']:,} cells.")
     st.markdown("#### Cluster annotations")
-    for a in d["annotations"]:
-        cols = st.columns([1, 3, 2, 3])
-        cols[0].markdown(f"**{a['cluster_id']}**")
-        cols[1].markdown(a["cell_type"] + (f" · *{a['cell_state']}*" if a.get("cell_state") else ""))
-        cols[2].markdown(_CONF(a["confidence"]), unsafe_allow_html=True)
-        cols[3].caption(", ".join(a["marker_genes"][:5]))
+    if anns and all(not v for a in anns for k, v in a.get("method_votes", {}).items() if k != "singler"):
+        st.info("Only SingleR could vote on this tissue (the marker panels and KB-2 cover blood cell types only). "
+                "Confidence needs at least two agreeing methods, so every cluster is LOW and listed for review.")
+    rows = [{"Cluster": a["cluster_id"], "Cell type": a["cell_type"], "Confidence": a["confidence"],
+             "Votes": ", ".join(f"{k}: {v}" for k, v in a.get("method_votes", {}).items() if v),
+             "Top markers": ", ".join(a["marker_genes"][:6])} for a in anns]
+    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
 
-    # --- marker-gene evidence panel (HIGH clusters, FR-19 deepened) ---
-    high_anns = [a for a in d["annotations"] if a["confidence"] == "HIGH"]
-    if high_anns:
-        with st.expander(f"🔬 Marker-gene evidence — {len(high_anns)} HIGH-confidence clusters"):
-            for a in high_anns:
-                src = "; ".join(f"{k}: {v}" for k, v in a.get("sources", {}).items())
-                st.markdown(
-                    f"<div class='ev-card'><b>Cluster {a['cluster_id']} — {a['cell_type']}</b><br>"
-                    f"<span class='ev-genes'>{', '.join(a['marker_genes'][:8])}</span><br>"
-                    f"<span class='ev-src'>Evidence: {src}</span></div>",
-                    unsafe_allow_html=True)
+# ------------------------------------------------------------------ Evidence
+elif page == "Evidence & decisions":
+    st.subheader("Evidence & decisions")
+    if not guard_done():
+        st.stop()
+    d = results()
+    r = d.get("router")
+    if r:
+        use = r["use_rag"]
+        cls, head = ("v-ok", "Router: literature used") if use else ("v-warn", "Router: literature skipped, defaults kept")
+        facts = r.get("facts", {})
+        vals = ", ".join(f"{v:g}" for v in facts.get("values", []))
+        st.markdown(f'<div class="verdict {cls}"><b>{head}</b><br>{r["reason"]}<br>'
+                    f'<span class="muted">Decided by {r["decided_by"]} · {facts.get("n_papers", 0)} verified papers for this '
+                    f'tissue{f" (reported values {vals})" if vals else ""}</span></div>', unsafe_allow_html=True)
+    cfg = d.get("config", {})
+    from src.schemas.config import PipelineConfig
+    base = PipelineConfig().model_dump()
+    st.markdown("#### Final parameters")
+    st.dataframe(pd.DataFrame([{"Parameter": k, "Used": cfg.get(k), "Default": base.get(k),
+                                "Changed": "yes" if cfg.get(k) != base.get(k) else ""}
+                               for k in ("resolution", "n_pcs", "mito_pct", "n_hvg")]),
+                 hide_index=True, use_container_width=True)
+    decisions = d.get("parameter_decisions", [])
+    if decisions:
+        st.markdown("#### How each parameter was decided")
+        for e in decisions:
+            ok = e.get("verified")
+            src = {"verified_reported_use_consensus": "median of ≥3 verified papers",
+                   "verified_reported_use_no_promotion": "verified, but fewer than 3 papers: default kept",
+                   "safe_default": "no verified evidence: default kept"}.get(e.get("source"), e.get("source"))
+            ev = e.get("evidence") or {}
+            extra = f" · papers {', '.join(ev.get('papers', []))} · values {ev.get('values')}" if ev.get("papers") else ""
+            st.markdown(f'<div class="card"><h4>{e["parameter"]} → {e.get("final")}</h4>'
+                        f'<div class="muted">{src}{extra} · outcome {e.get("evidence_outcome") or "–"}'
+                        f'{" ✅" if ok else ""}</div></div>', unsafe_allow_html=True)
+    claims = d.get("claims", [])
+    if claims:
+        st.markdown("#### Claims from the literature")
+        st.dataframe(pd.DataFrame([{"Parameter": c["parameter"], "Value": c["value"], "Verified": "✅" if c["verified"] else "❌",
+                                    "Outcome": c.get("evidence_outcome"), "Source": c.get("retrieval_source"),
+                                    "Paper": c.get("pmcid") or c.get("pmid"), "Title": (c.get("title") or "")[:80],
+                                    "Extractor": c.get("extractor")} for c in claims]),
+                     hide_index=True, use_container_width=True)
+        with st.expander("Quoted passages"):
+            for c in claims:
+                if c.get("snippet"):
+                    st.markdown(f'<div class="quote"><b>{c.get("pmcid") or c.get("pmid")}</b> · {c["parameter"]} = {c["value"]}'
+                                f'<br>{c["snippet"]}</div>', unsafe_allow_html=True)
+    elif r and not r["use_rag"]:
+        st.info("No literature claims: the router skipped retrieval for this dataset.")
 
-    # --- composition profiling (novelty, non-diagnostic) ---
-    comp = rep.get("composition", [])
-    if comp:
-        st.markdown("#### Cell-type composition vs healthy reference")
-        st.caption("Deviation flagging only — no disease is diagnosed (NFR-05).")
-        st.dataframe([{"Cell type": c["cell_type"], "Fraction": f"{c['fraction']:.1%}",
-                       "Status": c["status"]} for c in comp], use_container_width=True)
-        if rep.get("composition_summary"):
-            st.info(rep["composition_summary"])
+# ------------------------------------------------------------------ Check a paper
+elif page == "Check a paper":
+    st.subheader("Check a paper")
+    st.caption("Would the pipeline trust this paper's clustering resolution for your dataset?")
+    ex = api.examples()
+    t1, t2 = st.tabs(["Example papers", "Upload a PDF"])
+    pick, pdf = None, None
+    with t1:
+        if ex["papers"]:
+            st.dataframe(pd.DataFrame(ex["papers"])[["file", "expected"]], hide_index=True, use_container_width=True)
+            pick = st.selectbox("Example paper", [p["file"] for p in ex["papers"]])
+        else:
+            st.info("No example papers. Build them with `python scripts/build_examples.py`.")
+    with t2:
+        pdf = st.file_uploader("Methods paper (PDF)", type=["pdf"])
+    st.markdown("##### Your dataset")
+    c1, c2 = st.columns(2)
+    tissue = c1.selectbox("Tissue", TISSUES, key="pc_t")
+    species = c2.selectbox("Species", SPECIES, key="pc_s")
+    sample = st.text_input("Sample description", "healthy donors", key="pc_d")
+    ctx = {"tissue": tissue, "species": species, "sample": sample}
+    if st.button("🔎 Check", type="primary", use_container_width=True, disabled=not (pdf or pick)):
+        with st.spinner("Reading the paper with gemma3:27b…"):
+            ss.paper_result = api.check_paper(pdf.getvalue(), pdf.name, ctx) if pdf else api.check_example_paper(pick, ctx)
+    res = ss.paper_result
+    if res:
+        if res.get("error") or res.get("detail"):
+            st.error(res.get("error") or res.get("detail"))
+            st.stop()
+        v, issues = res["verification"], res["applicability_issues"]
+        if res["pipeline_would_use"]:
+            cls, head = "v-ok", "The pipeline would use this value"
+        elif v.get("in_verified_evidence") and v.get("outcome", "").startswith("verified"):
+            cls, head = "v-warn", "Verified evidence, but it does not fit your dataset"
+        else:
+            cls, head = "v-bad", "The pipeline would not use this value"
+        st.markdown(f'<div class="verdict {cls}"><b>{head}</b><br>{res["summary"]}</div>', unsafe_allow_html=True)
+        a, b, c = st.columns(3)
+        idm = res["identity"].get("corpus_match") or {}
+        a.markdown(f'<div class="card"><h4>Paper</h4><div class="muted">{(idm.get("title") or res["file"])[:120]}<br>'
+                   f'{idm.get("pmcid") or res["identity"].get("pmcid_in_pdf") or "–"} · '
+                   f'DOI {res["identity"].get("doi_in_pdf") or "–"}</div></div>', unsafe_allow_html=True)
+        b.markdown(f'<div class="card"><h4>Evidence check</h4><div class="muted">{v.get("outcome")}<br>'
+                   f'{v.get("explanation", "")}</div></div>', unsafe_allow_html=True)
+        sd = res["study"]
+        c.markdown(f'<div class="card"><h4>Study samples</h4><div class="muted">{sd.get("species")} · '
+                   f'{sd.get("tissue_state")} · {sd.get("tissue") or ""}<br>{sd.get("reason", "")}</div></div>',
+                   unsafe_allow_html=True)
+        for i in issues:
+            st.warning(f"Applicability: {i}")
+        if res["statements"]:
+            st.markdown("#### Resolution statements found")
+            st.dataframe(pd.DataFrame([{"Value": s["value"], "Note": s.get("flag") or ("range or not a single value" if s["value"] is None else ""),
+                                        "Sentence": s["sentence"]} for s in res["statements"]]),
+                         hide_index=True, use_container_width=True)
 
-# ---------- ④ Review ----------
-elif page == "④ Review":
-    st.subheader("Human review queue (LOW-confidence)")
-    st.caption("AI-flagged uncertain clusters for inspection. Expert biological "
-               "validation is documented as future work.")
-    if _guard_done() is None: st.stop()
+# ------------------------------------------------------------------ Review
+elif page == "Review":
+    st.subheader("Review low-confidence clusters")
+    if not guard_done():
+        st.stop()
     queue = api.review_queue(ss.job_id)
-    if not isinstance(queue, list):
-        st.error(f"Could not load queue: {queue}"); st.stop()
     if not queue:
-        st.success("🎉 No LOW-confidence clusters — nothing needs review."); st.stop()
-
+        st.success("No low-confidence clusters.")
+        st.stop()
     for a in queue:
-        with st.expander(f"⚠️ Cluster {a['cluster_id']} — {a['cell_type']} (LOW confidence)"):
+        with st.expander(f"Cluster {a['cluster_id']} · {a['cell_type']}"):
             st.write("**Method votes:**", a.get("method_votes", {}))
             st.write("**Top markers:**", ", ".join(a.get("marker_genes", [])[:8]))
             override = st.text_input("Corrected label (optional)", key=f"ov_{a['cluster_id']}")
             c1, c2 = st.columns(2)
-            if c1.button("✅ Approve", key=f"ap_{a['cluster_id']}", use_container_width=True):
+            if c1.button("Approve", key=f"ap_{a['cluster_id']}", use_container_width=True):
                 api.submit_review(ss.job_id, a["cluster_id"], True, override or None)
                 st.success("Recorded.")
-            if c2.button("❌ Reject", key=f"rj_{a['cluster_id']}", use_container_width=True):
+            if c2.button("Reject", key=f"rj_{a['cluster_id']}", use_container_width=True):
                 api.submit_review(ss.job_id, a["cluster_id"], False, override or None)
                 st.warning("Recorded.")
 
-# ---------- ⑤ Report ----------
-elif page == "⑤ Report":
-    st.subheader("Download report")
-    if _guard_done() is None: st.stop()
-    st.write("Full report package — reliability scorecard, annotated UMAP, Methods "
-             "(with citations), marker-gene evidence, and composition analysis.")
+# ------------------------------------------------------------------ Report
+elif page == "Report":
+    st.subheader("Report")
+    if not guard_done():
+        st.stop()
+    st.write("Reliability scorecard, annotated UMAP, Methods with citations, marker evidence and composition.")
     c1, c2, c3 = st.columns(3)
     c1.link_button("📄 PDF", api.report_url(ss.job_id, "pdf"), use_container_width=True)
     c2.link_button("🌐 HTML", api.report_url(ss.job_id, "html"), use_container_width=True)

@@ -14,11 +14,18 @@ class AnnotationAgent(BaseAgent):
 
     def run(self, state: PipelineState) -> PipelineState:
         adata = state.adata
+        from src.rag.evidence import normalize_tissue
+        # The marker panels (overlap) and KB-2 only contain PBMC cell types; on other
+        # tissues they would force blood labels onto e.g. lung cells, so they abstain.
+        blood = normalize_tissue(state.tissue) in ("pbmc", "general")
         methods = {
-            "overlap": annotate_overlap(adata),
-            "kb2":     annotate_kb2(adata),
-            "singler": annotate_singler(adata),   # stub -> {} for now
+            "overlap": annotate_overlap(adata) if blood else {},
+            "kb2":     annotate_kb2(adata) if blood else {},
+            "singler": annotate_singler(adata),
         }
+        if not blood:
+            state.log_event(self.agent_id, "methods_abstained",
+                            {"methods": ["overlap", "kb2"], "reason": f"PBMC-only marker panels; tissue {state.tissue}"})
         table = top_markers_table(adata, n=5)
         clusters = sorted(adata.obs["leiden"].cat.categories, key=int)
 

@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json, uuid
 from pathlib import Path
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.responses import FileResponse
 from src.config.settings import settings
 from src.config.logging_config import setup_logging
@@ -11,6 +11,9 @@ from src.api.models import (UploadResponse, RunRequest, RunResponse, StatusRespo
 from src.api.jobs import job_manager
 
 setup_logging()
+from src.observability.tracing import init_tracing  # noqa: E402
+init_tracing()                                       # no-op unless TRACING=1
+EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 app = FastAPI(title=settings.app_name, version="1.0",
               description="Multi-agent RAG scRNA-seq pipeline API")
 
@@ -39,7 +42,7 @@ async def run(req: RunRequest) -> RunResponse:
     fpath = Path(settings.upload_dir) / req.file_id
     if not fpath.exists():
         raise HTTPException(404, "file_id not found; upload first")
-    job_id = job_manager.submit(str(fpath), req.tissue, req.disease)
+    job_id = job_manager.submit(str(fpath), req.tissue, req.disease, req.dataset_context)
     return RunResponse(job_id=job_id)
 
 
@@ -64,7 +67,9 @@ async def results(job_id: str) -> ResultsResponse:
     return ResultsResponse(job_id=job_id, n_clusters=d["n_clusters"],
                            annotations=[AnnotationOut(**a) for a in d["annotations"]],
                            claims=[ClaimOut(**c) for c in d["claims"]],
-                           review_queue=d["review_queue"])
+                           review_queue=d["review_queue"], config=d.get("config", {}),
+                           router=d.get("router"), parameter_decisions=d.get("parameter_decisions", []),
+                           umap=d.get("umap"))
 
 
 @app.get("/api/review/{job_id}", response_model=list[AnnotationOut])
@@ -92,6 +97,45 @@ async def report(job_id: str, fmt: str = "pdf") -> FileResponse:
     if not path.exists():
         raise HTTPException(404, "report not generated")
     return FileResponse(str(path), filename=ext)
+
+
+@app.get("/api/examples")
+async def examples() -> dict:
+    """Demo datasets and paper excerpts (build with scripts/build_examples.py)."""
+    def _load(name: str) -> list:
+        f = EXAMPLES / name
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    return {"datasets": _load("datasets/datasets.json"), "papers": _load("papers/papers.json")}
+
+
+@app.post("/api/use-example/{name}", response_model=UploadResponse)
+async def use_example(name: str) -> UploadResponse:
+    src = EXAMPLES / "datasets" / Path(name).name
+    if not src.exists() or src.suffix != ".h5ad":
+        raise HTTPException(404, "example dataset not found")
+    file_id = uuid.uuid4().hex[:12] + ".h5ad"
+    Path(settings.upload_dir).mkdir(parents=True, exist_ok=True)
+    (Path(settings.upload_dir) / file_id).write_bytes(src.read_bytes())
+    return UploadResponse(file_id=file_id, filename=src.name)
+
+
+@app.post("/api/check-paper")
+async def check_paper_upload(file: UploadFile = File(...), tissue: str = Form("PBMC"),
+                             species: str = Form("human"), sample: str = Form("")) -> dict:
+    if Path(file.filename).suffix.lower() != ".pdf":
+        raise HTTPException(400, "upload a PDF")
+    from src.rag.paper_check import check_paper
+    return {"file": file.filename, **check_paper(await file.read(), {"tissue": tissue, "species": species, "sample": sample})}
+
+
+@app.post("/api/check-example-paper/{name}")
+async def check_example_paper(name: str, tissue: str = Form("PBMC"), species: str = Form("human"),
+                              sample: str = Form("")) -> dict:
+    src = EXAMPLES / "papers" / Path(name).name
+    if not src.exists():
+        raise HTTPException(404, "example paper not found")
+    from src.rag.paper_check import check_paper
+    return {"file": src.name, **check_paper(src.read_bytes(), {"tissue": tissue, "species": species, "sample": sample})}
 
 
 if __name__ == "__main__":                     # required for Windows multiprocessing

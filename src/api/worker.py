@@ -10,15 +10,18 @@ def _write_status(run_dir: str, status: str, progress: int, message: str, error:
         {"status": status, "progress": progress, "message": message, "error": error}))
 
 
-def execute_job(job_id: str, file_path: str, tissue: str, disease: str, run_dir: str) -> None:
+def execute_job(job_id: str, file_path: str, tissue: str, disease: str, run_dir: str,
+                dataset_context: dict | None = None) -> None:
     """Top-level, picklable target for multiprocessing. Runs the full pipeline
     (clean process => rpy2/SingleR works) and writes all outputs to run_dir."""
     from src.config.logging_config import setup_logging
     setup_logging(f"{run_dir}/run.log")
+    from src.observability.tracing import init_tracing
+    init_tracing()                                       # no-op unless TRACING=1
     try:
         _write_status(run_dir, "running", 15, "Running multi-agent pipeline")
         from src.orchestrator.run_pipeline import run_pipeline
-        final = run_pipeline(file_path, tissue=tissue, disease=disease)   # Member 3
+        final = run_pipeline(file_path, tissue=tissue, disease=disease, dataset_context=dataset_context or {})
         if final.get("error"):
             _write_status(run_dir, "failed", 100, "Pipeline error", error=final["error"])
             return

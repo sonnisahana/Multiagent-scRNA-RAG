@@ -26,7 +26,11 @@ DATASETS = [
      "pancreas", "human", "pancreatic islet cells from healthy and type 2 diabetic organ donors", "Router skips RAG: evidence is from tumour papers."),
     ("04_bone_marrow_Paul15_MOUSE.h5ad", "data/raw/extra/paul15.h5ad", "paul15_clusters",
      "bone_marrow", "mouse", "sorted myeloid progenitor cells from mouse bone marrow", "Router skips RAG: human evidence, mouse data."),
+    ("05_lung_TabulaSapiens_3k_subsample.h5ad", "data/raw/tabula_sapiens/ts_lung_10x.h5ad", "cell_type",
+     "lung", "human", "whole lung tissue from deceased organ donors (Tabula Sapiens)",
+     "Router uses RAG: verified lung evidence agrees on 0.5 (random 3,000-cell subsample)."),
 ]
+SUBSAMPLE = {"05_lung_TabulaSapiens_3k_subsample.h5ad": 3000}
 
 PAPERS = [
     ("VERIFIED_PBMC_gout_PMC13325085.pdf", "PMC13325085",
@@ -50,6 +54,11 @@ def build_datasets() -> list[dict]:
     rows = []
     for name, src, label, tissue, species, sample, note in DATASETS:
         a = ad.read_h5ad(ROOT / src)
+        if name in SUBSAMPLE:
+            import numpy as np
+            keep = np.sort(np.random.default_rng(0).choice(a.n_obs, SUBSAMPLE[name], replace=False))
+            a = a[keep].copy()
+        a.obs = a.obs[[c for c in a.obs.columns if c == label]] if label in a.obs else a.obs.iloc[:, :0]
         if label and label in a.obs:
             a.obs = a.obs.drop(columns=[label])
         a.write(out / name)

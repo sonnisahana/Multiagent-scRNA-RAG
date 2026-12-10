@@ -13,6 +13,8 @@ class RunRequest(BaseModel):
     file_id: str
     tissue: str = "general"
     disease: str = ""
+    # pre-clustering facts for the router (species, sample, platform); never labels
+    dataset_context: dict[str, Any] = {}
 
 
 class RunResponse(BaseModel):
@@ -43,6 +45,12 @@ class ClaimOut(BaseModel):
     pmid: str
     verified: bool
     confidence: str
+    pmcid: str | None = None
+    title: str | None = None
+    evidence_outcome: str | None = None
+    retrieval_source: str | None = None
+    extractor: str | None = None
+    snippet: str | None = None
 
 
 class ResultsResponse(BaseModel):
@@ -51,6 +59,10 @@ class ResultsResponse(BaseModel):
     annotations: list[AnnotationOut]
     claims: list[ClaimOut]
     review_queue: list[str]
+    config: dict[str, Any] = {}
+    router: dict[str, Any] | None = None
+    parameter_decisions: list[dict[str, Any]] = []
+    umap: dict[str, Any] | None = None
 
 
 class ReviewDecision(BaseModel):
