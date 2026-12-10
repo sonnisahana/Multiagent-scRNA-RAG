@@ -50,8 +50,22 @@ PAGES = ["Home", "Analyse data", "Progress", "Results", "Evidence & decisions", 
 qp = st.query_params
 if qp.get("job") and not ss.job_id:
     ss.job_id = qp.get("job")
-start = PAGES.index(qp.get("page")) if qp.get("page") in PAGES else 0
-page = st.sidebar.radio("Navigate", PAGES, index=start, label_visibility="collapsed")
+ss.setdefault("nav", qp.get("page") if qp.get("page") in PAGES else "Home")
+if "_goto" in ss:                       # pending automatic move, applied before the widget is drawn
+    ss.nav = ss.pop("_goto")
+page = st.sidebar.radio("Navigate", PAGES, key="nav", label_visibility="collapsed")
+
+
+def goto(target: str) -> None:
+    """Move the user to the next page of the flow."""
+    ss._goto = target
+    st.rerun()
+
+
+def next_button(target: str, label: str | None = None) -> None:
+    st.divider()
+    if st.button(label or f"Next: {target} →", type="primary", use_container_width=True, key=f"next_{target}"):
+        goto(target)
 if ss.job_id:
     try:
         s = api.status(ss.job_id)
@@ -78,8 +92,7 @@ def guard_done() -> bool:
         st.error(f"The run failed: {s.get('error') or s.get('message')}")
         return False
     if s["status"] != "done":
-        st.warning(f"Still running ({s['progress']}%). See **Progress**.")
-        return False
+        goto("Progress")                  # results not ready: show the live progress instead
     return True
 
 
@@ -117,6 +130,12 @@ literature applies to <i>your</i> dataset at all.</p></div>""", unsafe_allow_htm
     st.markdown("- Copying a resolution straight from a paper **lowered** clustering ARI by up to 0.20 on 3 of 10 datasets.\n"
                 "- With verification and the router, the literature never did more than ±0.02 of harm.\n"
                 "- The verifier rejected **38/38** defective claims and accepted **15/15** correct ones.")
+    st.divider()
+    b1, b2 = st.columns(2)
+    if b1.button("🚀 Analyse a dataset →", type="primary", use_container_width=True):
+        goto("Analyse data")
+    if b2.button("🔎 Check a paper →", use_container_width=True):
+        goto("Check a paper")
 
 # ------------------------------------------------------------------ Analyse
 elif page == "Analyse data":
@@ -154,13 +173,14 @@ elif page == "Analyse data":
         j = api.run_with_context(ss.file_id, tissue, disease, ctx)
         ss.job_id, ss.context = j["job_id"], {"tissue": tissue, **ctx}
         ss.pop("results_cache", None)
-        st.success(f"Started job `{ss.job_id}`. Open **Progress** to follow it.")
+        goto("Progress")
 
 # ------------------------------------------------------------------ Progress
 elif page == "Progress":
     st.subheader("Progress")
     if not ss.job_id:
-        st.info("No job running. Start on **Analyse data**.")
+        st.info("No job running yet.")
+        next_button("Analyse data", "Start an analysis →")
         st.stop()
     s = api.status(ss.job_id)
     st.progress(s["progress"] / 100.0, text=f"{s['status']} · {s['message']}")
@@ -173,7 +193,13 @@ elif page == "Progress":
         with st.expander("Error detail"):
             st.code(s.get("error", ""))
     elif s["status"] == "done":
-        st.success("Done. Open **Results** and **Evidence & decisions**.")
+        if ss.get("auto_opened_for") != ss.job_id:      # jump to the results once per job
+            ss.auto_opened_for = ss.job_id
+            st.success("Done. Opening the results…")
+            time.sleep(1)
+            goto("Results")
+        st.success("Done.")
+        next_button("Results")
     else:
         time.sleep(3)
         st.rerun()
@@ -216,6 +242,7 @@ elif page == "Results":
              "Votes": ", ".join(f"{k}: {v}" for k, v in a.get("method_votes", {}).items() if v),
              "Top markers": ", ".join(a["marker_genes"][:6])} for a in anns]
     st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    next_button("Evidence & decisions", "Next: how the parameters were chosen →")
 
 # ------------------------------------------------------------------ Evidence
 elif page == "Evidence & decisions":
@@ -268,6 +295,10 @@ elif page == "Evidence & decisions":
                                 f'<br>{c["snippet"]}</div>', unsafe_allow_html=True)
     elif r and not r["use_rag"]:
         st.info("No literature claims: the router skipped retrieval for this dataset.")
+    if d.get("review_queue"):
+        next_button("Review", f"Next: review {len(d['review_queue'])} low-confidence clusters →")
+    else:
+        next_button("Report", "Next: download the report →")
 
 # ------------------------------------------------------------------ Check a paper
 elif page == "Check a paper":
@@ -333,6 +364,7 @@ elif page == "Review":
     queue = api.review_queue(ss.job_id)
     if not queue:
         st.success("No low-confidence clusters.")
+        next_button("Report", "Next: download the report →")
         st.stop()
     for a in queue:
         with st.expander(f"Cluster {a['cluster_id']} · {a['cell_type']}"):
@@ -346,6 +378,7 @@ elif page == "Review":
             if c2.button("Reject", key=f"rj_{a['cluster_id']}", use_container_width=True):
                 api.submit_review(ss.job_id, a["cluster_id"], False, override or None)
                 st.warning("Recorded.")
+    next_button("Report", "Next: download the report →")
 
 # ------------------------------------------------------------------ Report
 elif page == "Report":

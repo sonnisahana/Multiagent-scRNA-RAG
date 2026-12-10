@@ -13,6 +13,8 @@ First time only: `venv\Scripts\python scripts\build_examples.py` (creates `examp
 
 ## Suggested 10-minute demo
 
+The app moves you along by itself: pressing **Run** opens **Progress**, and the finished run opens **Results**. From there each page ends with a **Next →** button (Evidence & decisions → Review → Report).
+
 1. **Home**: what the system does and the headline results.
 2. **Analyse data → example 01 (PBMC)**: run it; on **Results** show the UMAP and the HIGH-confidence
    annotations where all three methods agree.
