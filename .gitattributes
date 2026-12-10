@@ -2,3 +2,10 @@
 data/kb/evidence_sources/** -text
 data/kb/evidence_snapshots/** -text
 research/literature_review/** -text
+# Gate 2 locked inputs: keep bytes identical on every OS so lock hashes match on Linux CI
+data/kb/corpus_clean.v2.jsonl -text
+data/kb/parameter_evidence.v2.json -text
+data/kb/kb1_index_v2/** -text
+benchmarks/manifests/label_maps/** -text
+benchmarks/router/** -text
+reproducibility/gate2_lock.json -text

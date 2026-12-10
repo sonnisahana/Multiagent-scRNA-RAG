@@ -7,7 +7,8 @@ from src.benchmarks.gate2 import LOCK, Gate2Mismatch, verify_lock
 
 
 def test_committed_lock_verifies():
-    verify_lock(include_datasets=False)
+    # datasets and Ollama model digests are machine-specific; scripts/gate2_lock.py --check covers them
+    verify_lock(include_datasets=False, include_models=False)
 
 
 def test_changed_input_is_reported(tmp_path):
@@ -18,7 +19,7 @@ def test_changed_input_is_reported(tmp_path):
     path = tmp_path / "lock.json"
     path.write_text(json.dumps(lock), encoding="utf-8")
     with pytest.raises(Gate2Mismatch) as err:
-        verify_lock(path, include_datasets=False)
+        verify_lock(path, include_datasets=False, include_models=False)
     assert name in str(err.value) and "prompt_sha256" in str(err.value)
 
 

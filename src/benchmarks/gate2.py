@@ -143,13 +143,19 @@ def write_lock(path: Path = LOCK) -> dict[str, Any]:
     return lock
 
 
-def verify_lock(path: Path = LOCK, include_datasets: bool = True) -> None:
+def verify_lock(path: Path = LOCK, include_datasets: bool = True, include_models: bool = True) -> None:
+    """include_models=False skips the Ollama model digests (only for environments without Ollama,
+    e.g. CI). Benchmark runs always call it with the defaults."""
     if not path.exists():
         raise Gate2Mismatch(f"No Gate 2 lock at {path}; run scripts/gate2_lock.py first")
     locked = json.loads(path.read_text(encoding="utf-8"))
     locked.pop("meta", None)
     if not include_datasets:
         locked.pop("datasets", None)
-    problems = _diff(locked, build_lock(include_datasets))
+    current = build_lock(include_datasets)
+    if not include_models:
+        locked.pop("model_digests", None)
+        current.pop("model_digests", None)
+    problems = _diff(locked, current)
     if problems:
         raise Gate2Mismatch("Gate 2 inputs changed since the freeze:\n  " + "\n  ".join(problems))
