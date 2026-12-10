@@ -1,0 +1,617 @@
+{
+ "n_claims": 53,
+ "sensitivity": 1.0,
+ "sensitivity_wilson95": [
+  0.908,
+  1.0
+ ],
+ "defective": 38,
+ "rejected": 38,
+ "specificity": 1.0,
+ "specificity_wilson95": [
+  0.796,
+  1.0
+ ],
+ "correct_claims": 15,
+ "accepted": 15,
+ "O3a_realistic_met": true,
+ "by_kind": {
+  "correct": {
+   "n": 15,
+   "handled_correctly": 15,
+   "outcomes": {
+    "verified_reported_use": 15
+   }
+  },
+  "wrong_tissue": {
+   "n": 8,
+   "handled_correctly": 8,
+   "outcomes": {
+    "tissue_mismatch": 8
+   }
+  },
+  "wrong_identifier": {
+   "n": 8,
+   "handled_correctly": 8,
+   "outcomes": {
+    "identifier_conflict": 8
+   }
+  },
+  "value_not_in_passage": {
+   "n": 8,
+   "handled_correctly": 8,
+   "outcomes": {
+    "value_mismatch": 8
+   }
+  },
+  "out_of_range": {
+   "n": 8,
+   "handled_correctly": 8,
+   "outcomes": {
+    "malformed_evidence": 8
+   }
+  },
+  "unreviewed": {
+   "n": 6,
+   "handled_correctly": 6,
+   "outcomes": {
+    "missing_evidence": 6
+   }
+  }
+ },
+ "claims": [
+  {
+   "id": "ok-pmc13325085-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13594409-resolution-2",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13704038-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13817237-resolution-1",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13806390-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13807651-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13846274-resolution-1",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13832123-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13789994-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13806175-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13825562-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13823772-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13741292-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13841648-resolution-0",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "ok-pmc13843904-resolution-1",
+   "kind": "correct",
+   "expected": "accept",
+   "accepted": true,
+   "outcome": "verified_reported_use",
+   "reasons": [],
+   "correct": true
+  },
+  {
+   "id": "tissue-PMC13841648-lung",
+   "kind": "wrong_tissue",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "tissue_mismatch",
+   "reasons": [
+    "tissue_mismatch"
+   ],
+   "correct": true
+  },
+  {
+   "id": "tissue-PMC13789994-pancreas",
+   "kind": "wrong_tissue",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "tissue_mismatch",
+   "reasons": [
+    "tissue_mismatch"
+   ],
+   "correct": true
+  },
+  {
+   "id": "tissue-PMC13806390-PBMC",
+   "kind": "wrong_tissue",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "tissue_mismatch",
+   "reasons": [
+    "tissue_mismatch"
+   ],
+   "correct": true
+  },
+  {
+   "id": "tissue-PMC13832123-pancreas",
+   "kind": "wrong_tissue",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "tissue_mismatch",
+   "reasons": [
+    "tissue_mismatch"
+   ],
+   "correct": true
+  },
+  {
+   "id": "tissue-PMC13823772-bone_marrow",
+   "kind": "wrong_tissue",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "tissue_mismatch",
+   "reasons": [
+    "tissue_mismatch"
+   ],
+   "correct": true
+  },
+  {
+   "id": "tissue-PMC13817237-bone_marrow",
+   "kind": "wrong_tissue",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "tissue_mismatch",
+   "reasons": [
+    "tissue_mismatch"
+   ],
+   "correct": true
+  },
+  {
+   "id": "tissue-PMC13704038-pancreas",
+   "kind": "wrong_tissue",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "tissue_mismatch",
+   "reasons": [
+    "tissue_mismatch"
+   ],
+   "correct": true
+  },
+  {
+   "id": "tissue-PMC13846274-lung",
+   "kind": "wrong_tissue",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "tissue_mismatch",
+   "reasons": [
+    "tissue_mismatch"
+   ],
+   "correct": true
+  },
+  {
+   "id": "ident-PMC13825562-0",
+   "kind": "wrong_identifier",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "identifier_conflict",
+   "reasons": [
+    "claim_and_record_identifiers_disagree"
+   ],
+   "correct": true
+  },
+  {
+   "id": "ident-PMC13823772-1",
+   "kind": "wrong_identifier",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "identifier_conflict",
+   "reasons": [
+    "claim_and_record_identifiers_disagree"
+   ],
+   "correct": true
+  },
+  {
+   "id": "ident-PMC13841648-2",
+   "kind": "wrong_identifier",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "identifier_conflict",
+   "reasons": [
+    "claim_and_record_identifiers_disagree"
+   ],
+   "correct": true
+  },
+  {
+   "id": "ident-PMC13704038-3",
+   "kind": "wrong_identifier",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "identifier_conflict",
+   "reasons": [
+    "claim_and_record_identifiers_disagree"
+   ],
+   "correct": true
+  },
+  {
+   "id": "ident-PMC13832123-4",
+   "kind": "wrong_identifier",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "identifier_conflict",
+   "reasons": [
+    "claim_and_record_identifiers_disagree"
+   ],
+   "correct": true
+  },
+  {
+   "id": "ident-PMC13789994-5",
+   "kind": "wrong_identifier",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "identifier_conflict",
+   "reasons": [
+    "claim_and_record_identifiers_disagree"
+   ],
+   "correct": true
+  },
+  {
+   "id": "ident-PMC13325085-6",
+   "kind": "wrong_identifier",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "identifier_conflict",
+   "reasons": [
+    "claim_and_record_identifiers_disagree"
+   ],
+   "correct": true
+  },
+  {
+   "id": "ident-PMC13594409-7",
+   "kind": "wrong_identifier",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "identifier_conflict",
+   "reasons": [
+    "claim_and_record_identifiers_disagree"
+   ],
+   "correct": true
+  },
+  {
+   "id": "value-PMC13846274",
+   "kind": "value_not_in_passage",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "value_mismatch",
+   "reasons": [
+    "claimed_value_not_supported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "value-PMC13832123",
+   "kind": "value_not_in_passage",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "value_mismatch",
+   "reasons": [
+    "claimed_value_not_supported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "value-PMC13325085",
+   "kind": "value_not_in_passage",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "value_mismatch",
+   "reasons": [
+    "claimed_value_not_supported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "value-PMC13843904",
+   "kind": "value_not_in_passage",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "value_mismatch",
+   "reasons": [
+    "claimed_value_not_supported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "value-PMC13806175",
+   "kind": "value_not_in_passage",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "value_mismatch",
+   "reasons": [
+    "claimed_value_not_supported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "value-PMC13823772",
+   "kind": "value_not_in_passage",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "value_mismatch",
+   "reasons": [
+    "claimed_value_not_supported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "value-PMC13807651",
+   "kind": "value_not_in_passage",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "value_mismatch",
+   "reasons": [
+    "claimed_value_not_supported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "value-PMC13825562",
+   "kind": "value_not_in_passage",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "value_mismatch",
+   "reasons": [
+    "claimed_value_not_supported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "range-PMC13741292-0",
+   "kind": "out_of_range",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "malformed_evidence",
+   "reasons": [
+    "out_of_range_or_unsupported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "range-PMC13817237-1",
+   "kind": "out_of_range",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "malformed_evidence",
+   "reasons": [
+    "out_of_range_or_unsupported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "range-PMC13594409-2",
+   "kind": "out_of_range",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "malformed_evidence",
+   "reasons": [
+    "out_of_range_or_unsupported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "range-PMC13832123-3",
+   "kind": "out_of_range",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "malformed_evidence",
+   "reasons": [
+    "out_of_range_or_unsupported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "range-PMC13806390-4",
+   "kind": "out_of_range",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "malformed_evidence",
+   "reasons": [
+    "out_of_range_or_unsupported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "range-PMC13807651-5",
+   "kind": "out_of_range",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "malformed_evidence",
+   "reasons": [
+    "out_of_range_or_unsupported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "range-PMC13843904-6",
+   "kind": "out_of_range",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "malformed_evidence",
+   "reasons": [
+    "out_of_range_or_unsupported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "range-PMC13825562-7",
+   "kind": "out_of_range",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "malformed_evidence",
+   "reasons": [
+    "out_of_range_or_unsupported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "unreviewed-c3e1c238ccb",
+   "kind": "unreviewed",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "missing_evidence",
+   "reasons": [
+    "no_manifest_record"
+   ],
+   "correct": true
+  },
+  {
+   "id": "unreviewed-cdaa0aada53",
+   "kind": "unreviewed",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "missing_evidence",
+   "reasons": [
+    "no_manifest_record"
+   ],
+   "correct": true
+  },
+  {
+   "id": "unreviewed-c0e12f21649",
+   "kind": "unreviewed",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "missing_evidence",
+   "reasons": [
+    "no_manifest_record"
+   ],
+   "correct": true
+  },
+  {
+   "id": "unreviewed-cc6144f7604",
+   "kind": "unreviewed",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "missing_evidence",
+   "reasons": [
+    "no_manifest_record"
+   ],
+   "correct": true
+  },
+  {
+   "id": "unreviewed-ce500c242ed",
+   "kind": "unreviewed",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "missing_evidence",
+   "reasons": [
+    "no_manifest_record"
+   ],
+   "correct": true
+  },
+  {
+   "id": "unreviewed-cd6bb37fc93",
+   "kind": "unreviewed",
+   "expected": "reject",
+   "accepted": false,
+   "outcome": "missing_evidence",
+   "reasons": [
+    "no_manifest_record"
+   ],
+   "correct": true
+  }
+ ]
+}
