@@ -1,0 +1,24 @@
+{
+  "dataset_id": "paul15_scanpy",
+  "display_name": "Paul15 (mouse bone-marrow myeloid progenitors; Paul et al. 2015)",
+  "canonical_source_path": "data/raw/extra/paul15.h5ad",
+  "produced_by": "scanpy.datasets.paul15() (MARS-seq; Paul et al., Cell 2015)",
+  "sha256": "b4932397b307118075ed6114da924d7a459803b65022aab8524fba3274e95ddb",
+  "species": "mouse",
+  "expected_shape": [2730, 3451],
+  "label_column": "paul15_clusters",
+  "ground_truth_columns": ["paul15_clusters"],
+  "expected_label_counts": {
+    "14Mo": 373, "2Ery": 329, "13Baso": 300, "3Ery": 246, "15Mo": 186, "5Ery": 180,
+    "6Ery": 173, "7MEP": 167, "16Neu": 164, "10GMP": 153, "4Ery": 124, "12Baso": 69,
+    "8Mk": 68, "9GMP": 63, "1Ery": 43, "19Lymph": 31, "11DC": 30, "17Neu": 22, "18Eos": 9
+  },
+  "label_provenance_note": "Labels are the authors' 19 transcriptional clusters, not independently validated cell types; several (e.g. 1Ery-6Ery) are stages of one continuous trajectory.",
+  "raw_counts": true,
+  "expected_mitochondrial_gene_count": 0,
+  "mitochondrial_qc": {
+    "available": false,
+    "reason": "The 3451-gene matrix shipped by scanpy contains no mt- genes."
+  },
+  "protocol_use": "O2 clustering only (PROTOCOL.md section 2.1); no annotation target (mouse)."
+}

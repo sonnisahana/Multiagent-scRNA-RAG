@@ -1,0 +1,48 @@
+{
+  "dataset_id": "muraro",
+  "display_name": "Muraro et al. 2016 human pancreas (CEL-seq2)",
+  "canonical_source_path": "data/raw/muraro/muraro.h5ad",
+  "produced_by": "scripts/get_muraro.R then scripts/get_muraro.py",
+  "sha256": "fb12c37d2a7230bcf6dba6d9ce8070fa48fb312552710b7b6b9a06cef1e2a4c4",
+  "provenance_file": "data/raw/muraro/muraro.provenance.json",
+  "source": {
+    "doi": "10.1016/j.cels.2016.09.002",
+    "source": "Bioconductor scRNAseq::MuraroPancreasData(ensembl=FALSE)"
+  },
+  "filter": "author label present and label != 'unclear'",
+  "expected_shape": [
+    2122,
+    19059
+  ],
+  "tissue_query": "pancreas",
+  "label_column": "label",
+  "ground_truth_columns": [
+    "label"
+  ],
+  "expected_label_counts": {
+    "alpha": 812,
+    "beta": 448,
+    "duct": 245,
+    "acinar": 219,
+    "delta": 193,
+    "pp": 101,
+    "mesenchymal": 80,
+    "endothelial": 21,
+    "epsilon": 3
+  },
+  "label_provenance_note": "Author cell-type labels as distributed by Bioconductor scRNAseq; cells without an author label (removed by the authors' own QC) and 4 'unclear' cells are excluded.",
+  "donors": [
+    "D28",
+    "D29",
+    "D30",
+    "D31"
+  ],
+  "raw_counts": false,
+  "counts_note": "Counts are non-integer UMI-corrected transcript estimates (CEL-seq2); treated as counts for normalisation.",
+  "expected_mitochondrial_gene_count": 0,
+  "mitochondrial_qc": {
+    "available": false,
+    "reason": "0 MT- genes in the matrix."
+  },
+  "protocol_use": "O2 clustering (PROTOCOL.md section 2.2)."
+}

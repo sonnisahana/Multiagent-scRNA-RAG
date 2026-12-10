@@ -164,7 +164,10 @@ This follows the existing run folders.
 
 | Date | Change | Reason | Results seen before? |
 |---|---|---|---|
-| | | | |
+| 2026-12-10 | §2.2 datasets chosen: Muraro pancreas (`benchmarks/manifests/muraro.json`), Tabula Sapiens **Bone Marrow** as the TS tissue (`ts_bone_marrow.json`), and Tabula Sapiens **Lung** as the labelled lung dataset (`ts_lung.json`). Total: 7 datasets. | Choices deferred to G2 by §2.2. TS Bone Marrow adds a human bone-marrow set (Paul15 is mouse). TS Lung is a curated, healthy, labelled lung dataset. | No: no clustering or annotation run on any of the three. |
+| 2026-12-10 | Tabula Sapiens: only 10x 3' v3 cells kept. | Source files mix 10x 3' v3, 10x 5' v2 and Smart-seq2; Harmony is off (§3), so mixing platforms would confound clustering. | No |
+| 2026-12-10 | Muraro: only author-labelled cells kept (2,122 of 3,072); 4 'unclear' cells removed. Counts are non-integer UMI-corrected estimates and are normalised as counts. No MT- genes, so mito QC is unavailable (as for PBMC-12k). | Unlabelled cells cannot be scored; non-integer counts are a property of the published CEL-seq2 data. | No |
+| 2026-12-10 | KB-1 corpus source papers of all seven benchmark datasets excluded from the corpus (`scripts/expand_pmc_corpus.py`, `EXCLUDED_DOIS`). | Prevents retrieval from returning a dataset's own publication. | No |
 
 ## 11. To confirm before tagging (G1)
 
