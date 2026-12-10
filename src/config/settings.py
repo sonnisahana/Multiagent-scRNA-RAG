@@ -19,6 +19,14 @@ class Settings(BaseSettings):
     ollama_model: str = "llama3.1"
     llm_methods_section: bool = True          # FR-21: LLM-written Methods
 
+    # RAG inputs frozen at Gate 2 (PROTOCOL.md sections 6.4 and 10)
+    kb1_index: str = "data/kb/kb1_index_v2"
+    evidence_manifest: str = "data/kb/parameter_evidence.v2.json"
+    # Resolution extractor chosen on the extraction test: "gemma3:27b" or "regex".
+    resolution_extractor: str = "gemma3:27b"
+    extractor_fallback: str = "regex"         # used, and logged, only if the LLM call fails
+    extraction_cache: str = "data/kb/extraction_cache.jsonl"
+
     log_level: str = "INFO"
     max_retries: int = 3
 

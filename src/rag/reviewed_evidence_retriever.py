@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from src.rag.evidence import EvidenceValidator
+from src.rag.evidence import EvidenceValidator, normalize_tissue
 
 
 class ReviewedEvidenceRetriever:
@@ -20,7 +20,7 @@ class ReviewedEvidenceRetriever:
 
     def retrieve(self, *, parameter: str | None = None,
                  tissue: str = "general") -> list[dict[str, Any]]:
-        requested_tissue = str(tissue).lower()
+        requested_tissue = normalize_tissue(tissue)
         candidates: list[dict[str, Any]] = []
         for record in self.validator.records:
             if parameter is not None and record["parameter"] != parameter:
@@ -31,7 +31,7 @@ class ReviewedEvidenceRetriever:
                 continue
             if record["bibliography"].get("status") != "verified":
                 continue
-            if str(record["tissue"]).lower() not in {requested_tissue, "general"}:
+            if normalize_tissue(record["tissue"]) not in {requested_tissue, "general"}:
                 continue
             candidates.append(self._as_hit(record))
         return sorted(candidates, key=lambda hit: hit["evidence_id"])

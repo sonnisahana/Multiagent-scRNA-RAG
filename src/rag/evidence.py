@@ -18,7 +18,12 @@ from typing import Any
 
 MANIFEST_VERSION = "1.0"
 BIBLIOGRAPHIC_SNAPSHOT_VERSION = "1.0"
-DEFAULT_EVIDENCE_MANIFEST = Path("data/kb/parameter_evidence.v1.json")
+def _default_manifest() -> Path:
+    from src.config.settings import settings  # local import keeps this module light
+    return Path(settings.evidence_manifest)
+
+
+DEFAULT_EVIDENCE_MANIFEST = _default_manifest()
 # Production intentionally has no trust anchor until an independently obtained
 # authoritative snapshot is reviewed and its digest is pinned in code. Manifest
 # fields and environment variables cannot add trust anchors.

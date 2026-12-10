@@ -1,6 +1,8 @@
 """Offline checks for the real PMID 36697445 reported-use evidence record."""
 from __future__ import annotations
 
+import pytest
+
 from contextlib import contextmanager
 import copy
 import hashlib
@@ -180,3 +182,9 @@ def test_conflicted_resolution_record_remains_rejected():
     assert state.claims[0].verified is False
     assert state.claims[0].evidence_outcome == "identifier_conflict"
     assert "numeric_pmc_identifier_supplied_as_pmid" in state.claims[0].evidence_detail["reasons"]
+
+
+@pytest.fixture(autouse=True)
+def _pin_v1_manifest(monkeypatch):
+    """These tests exercise the v1 records (PMC9876931 n_pcs); the pipeline default is now v2."""
+    monkeypatch.setenv("SCRNA_EVIDENCE_MANIFEST", str(MANIFEST))

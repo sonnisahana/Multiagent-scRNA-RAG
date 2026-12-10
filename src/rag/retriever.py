@@ -7,8 +7,9 @@ from src.knowledge_base.vector_store import VectorStore
 class Retriever:
     """Searches KB-1 and re-ranks so tissue-matched chunks come first."""
 
-    def __init__(self, index_dir: str = "data/kb/kb1_index") -> None:
-        self.store = VectorStore().load(index_dir)
+    def __init__(self, index_dir: str | None = None) -> None:
+        from src.config.settings import settings
+        self.store = VectorStore().load(index_dir or settings.kb1_index)
 
     def retrieve(self, query: str, tissue: str = "general",
                  k: int = 5, overfetch: int = 4) -> list[dict]:

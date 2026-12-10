@@ -159,3 +159,9 @@ def test_conflicted_resolution_record_is_not_reviewed_retrieval_candidate():
 def test_production_pin_still_matches_preserved_snapshot():
     digest = hashlib.sha256(SNAPSHOT.read_bytes()).hexdigest()
     assert PRODUCTION_TRUSTED_SNAPSHOT_PINS["ncbi-pubmed-stage9b-20261028"] == digest
+
+
+@pytest.fixture(autouse=True)
+def _pin_v1_manifest(monkeypatch):
+    """These tests exercise the v1 records (PMC9876931 n_pcs); the pipeline default is now v2."""
+    monkeypatch.setenv("SCRNA_EVIDENCE_MANIFEST", str(MANIFEST))

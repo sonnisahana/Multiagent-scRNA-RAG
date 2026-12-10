@@ -147,7 +147,10 @@ def build_three_arm_configs(
     original_claims = copy.deepcopy(state.claims)
     proposed_config = copy.deepcopy(state.proposed_config)
     resolution_claims = [c for c in original_claims if c.parameter == "resolution"]
-    proposed_resolution_claim = resolution_claims[0] if resolution_claims else None
+    # A1 (direct RAG) = first resolution claim retrieved from KB-1. Reviewed manifest
+    # records are A2's input and must not leak into A1.
+    kb1_claims = [c for c in resolution_claims if c.retrieval_source != "reviewed_evidence_manifest"]
+    proposed_resolution_claim = kb1_claims[0] if kb1_claims else None
     direct_resolution, direct_status, direct_reasons = _direct_resolution(
         proposed_resolution_claim, trusted
     )

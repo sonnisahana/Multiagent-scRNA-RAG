@@ -35,6 +35,8 @@ class Claim:
     supports_recommendation: bool = False
     supports_optimality: bool = False
     retrieval_source: str | None = None
+    extractor: str | None = None
+    extractor_fallback_used: bool = False
     evidence_outcome: str | None = None
     evidence_detail: dict[str, Any] = field(default_factory=dict)
 

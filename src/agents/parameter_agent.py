@@ -24,6 +24,8 @@ class ParameterAgent(BaseAgent):
                 supports_recommendation=bool(c.get("supports_recommendation", False)),
                 supports_optimality=bool(c.get("supports_optimality", False)),
                 retrieval_source=c.get("retrieval_source"),
+                extractor=c.get("extractor"),
+                extractor_fallback_used=bool(c.get("extractor_fallback_used", False)),
             ))
         state.log_event(self.agent_id, "recommended",
                         {"n_claims": len(claims), "resolution": cfg.resolution})

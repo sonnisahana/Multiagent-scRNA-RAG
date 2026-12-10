@@ -118,7 +118,8 @@ def test_fabricated_pmid_fails_closed(tmp_path):
 
 
 def test_production_pbmc_numeric_pmc_is_not_treated_as_pmid(monkeypatch):
-    monkeypatch.delenv("SCRNA_EVIDENCE_MANIFEST", raising=False)
+    # exercises the v1 conflicted record (PMC13328136); the pipeline default is now v2
+    monkeypatch.setenv("SCRNA_EVIDENCE_MANIFEST", "data/kb/parameter_evidence.v1.json")
     state = PipelineState(input_path="x", tissue="PBMC")
     state.claims = [Claim("resolution", 0.8, pmid="13328136", tissue="PBMC")]
     with patch("src.rag.parameter_recommender.retrieve_alternative", return_value=None):
