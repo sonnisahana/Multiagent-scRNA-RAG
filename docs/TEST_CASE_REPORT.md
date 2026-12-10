@@ -376,6 +376,19 @@ before any run. A FAIL here means a target was not reached, not that the code is
 | Actual Result | Precision@5 0.912; all 52 queries have a relevant passage; agreement with known-source labels only 0.496 (the judge accepts any clustering passage for the tissue) |
 | Status | **PASS** (evaluation ran; shows LLM-judge relevance is lenient) |
 
+### TC-EV-10: Closed-loop agent on a fresh held-out set (post hoc)
+
+| Field | Description |
+|---|---|
+| Test Case ID | TC-EV-10 |
+| Test Case Objective | Test whether a closed-loop agent (LLM lists expected cell types and markers; label-free diagnostics; LLM or rule decides raise/lower/accept) beats the stability selector C2 on data never used in design |
+| Pre-requisite | Agent v2 frozen and committed (`58417a1`); held-out tissues chosen by a rule fixed before download; labels not inspected |
+| Steps | `python -m scripts.eval_closed_loop heldout` |
+| Input Data | Tabula Sapiens Kidney, Pancreas, Skin, Prostate (10x 3′ v3) |
+| Expected Result | CL-LLM or CL-rule mean ARI above C2 |
+| Actual Result | A0 0.375, C2 0.664, CL-rule 0.664 (same choice as C2 on all four), CL-LLM 0.473, oracle 0.665. Over 14 datasets: CL-LLM worse than C2 on 8 (p = 0.0078); C2 better than A0 on 12 of 14 (+0.212, p = 0.0023) |
+| Status | **FAIL** (no gain over C2; the LLM's decisions reduce accuracy). Flaw D-16 found after the run |
+
 ---
 
 ## 4. Execution summary
@@ -385,9 +398,9 @@ before any run. A FAIL here means a target was not reached, not that the code is
 | Level | Test files | Tests | Passed | Failed | Skipped |
 |---|---|---|---|---|---|
 | Unit + integration (agents, RAG, pipeline, API, reporting) | 25 | 150 | 150 | 0 | 0 |
-| Benchmark harness tests | 10 | 73 | 73 | 0 | 0 |
+| Benchmark harness tests | 11 | 77 | 77 | 0 | 0 |
 | System (end-to-end graph, retries, audit) and reproducibility | 4 | 8 | 8 | 0 | 0 |
-| **Total** | **39** | **231** | **231** | **0** | **0** |
+| **Total** | **40** | **235** | **235** | **0** | **0** |
 
 Command: `venv\Scripts\python -m pytest -q` (≈125 s, run of 2026-12-10 evening).
 
@@ -404,6 +417,7 @@ Command: `venv\Scripts\python -m pytest -q` (≈125 s, run of 2026-12-10 evening
 | TC-EV-07 O1b | FAIL |
 | TC-EV-08 Exploratory hybrid (held-out) | FAIL (no gain over C2) |
 | TC-EV-09 LLM-judge retrieval eval | PASS |
+| TC-EV-10 Closed-loop agent (fresh held-out) | FAIL (no gain over C2) |
 
 ### 4.3 Defect log (defects found by testing)
 
@@ -424,13 +438,14 @@ Command: `venv\Scripts\python -m pytest -q` (≈125 s, run of 2026-12-10 evening
 | D-13 | PBMC-only marker panels labelled lung cells as blood types | TC-13 | Marker and KB-2 methods abstain on non-PBMC tissue; regression test added | Closed |
 | D-14 | Evidence-review candidate finder required the word "cluster" and missed "annotated at resolution 0.8" (PMC13793541, rejected as range-only) | Paper check | Logged as a limitation; frozen evidence unchanged | Open (limitation) |
 | D-15 | Paper check listed an out-of-range value (resolution = 10) as usable | TC-13 | Values outside (0, 3] are flagged, as for arm A1 | Closed |
+| D-16 | Closed-loop agent v2 keeps its last resolution when it hits the step limit instead of the best visited (v1 had this safeguard) | TC-EV-10 | Not fixed: agent was frozen; reported with the result | Open (limitation) |
 
 ### 4.4 Traceability: objectives to test cases
 
 | Objective / requirement | Test cases |
 |---|---|
 | O1: annotation (O1a cluster accuracy, O1b Zheng68k ARI/accuracy) | TC-07, TC-EV-06, TC-EV-07 |
-| O2: RAG improves clustering over defaults | TC-03, TC-05, TC-06, TC-10, TC-EV-01, TC-EV-02, TC-EV-04, TC-EV-05, TC-EV-08, TC-EV-09 |
+| O2: RAG improves clustering over defaults | TC-03, TC-05, TC-06, TC-10, TC-EV-01, TC-EV-02, TC-EV-04, TC-EV-05, TC-EV-08, TC-EV-09, TC-EV-10 |
 | O3a: verifier rejects unsafe claims | TC-04, TC-EV-03 |
 | Reliability and reproducibility | TC-08, TC-09, TC-11, TC-14 |
 | Demonstration and usability | TC-13 |
