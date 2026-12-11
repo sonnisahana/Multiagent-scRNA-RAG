@@ -29,3 +29,9 @@ venv-phoenix/
 .phoenix/
 data/kb/embedder_eval/
 data/raw/pmc_expansion/
+# Phase 3 (v3) large files: kept local, checksums in kb1_index_v3/manifest.json and corpus_clean.v3.report.json
+data/kb/kb1_index_v3/kb1.faiss
+data/kb/kb1_index_v3/kb1_meta.json
+data/kb/corpus_clean.v3.jsonl
+data/kb/review_llm_cache.jsonl
+data/kb/live_search_cache.jsonl
