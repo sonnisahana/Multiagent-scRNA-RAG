@@ -253,27 +253,32 @@ elif page == "Progress":
         st.info("No job running yet.")
         next_button("Analyse data", "Start an analysis →")
         st.stop()
-    s = api.status(ss.job_id)
-    st.progress(s["progress"] / 100.0, text=f"{s['status']} · {s['message']}")
-    stages = ["Load", "Router", "QC & PCA", "Choose resolution", "Cluster", "Literature check", "Annotate", "Report"]
-    done_n = int(s["progress"] / 100 * len(stages))
-    st.markdown("".join(f'<span class="step {"done" if i < done_n else ""}">{x}</span>' for i, x in enumerate(stages)),
-                unsafe_allow_html=True)
-    if s["status"] == "failed":
-        st.error("The run failed.")
-        with st.expander("Error detail"):
-            st.code(s.get("error", ""))
-    elif s["status"] == "done":
-        if ss.get("auto_opened_for") != ss.job_id:      # jump to the results once per job
-            ss.auto_opened_for = ss.job_id
-            st.success("Done. Opening the results…")
-            time.sleep(1)
-            goto("Results")
-        st.success("Done.")
+    if ss.get("run_args"):
+        st.caption(f"Dataset: **{ss.run_args['name']}** · tissue {ss.run_args['tissue']}")
+
+    # Polls inside a fragment so the page itself finishes drawing at once (no faded widgets from the
+    # previous page left on screen while waiting); only this block refreshes every 3 s.
+    @st.fragment(run_every=3)
+    def _progress() -> None:
+        s = api.status(ss.job_id)
+        st.progress(s["progress"] / 100.0, text=f"{s['status']} · {s['message']}")
+        stages = ["Load", "Router", "QC & PCA", "Choose resolution", "Cluster", "Literature check", "Annotate", "Report"]
+        done_n = int(s["progress"] / 100 * len(stages))
+        st.markdown("".join(f'<span class="step {"done" if i < done_n else ""}">{x}</span>'
+                            for i, x in enumerate(stages)), unsafe_allow_html=True)
+        if s["status"] == "failed":
+            st.error("The run failed.")
+            with st.expander("Error detail"):
+                st.code(s.get("error", ""))
+        elif s["status"] == "done":
+            if ss.get("auto_opened_for") != ss.job_id:      # jump to the results once per job
+                ss.auto_opened_for = ss.job_id
+                ss._goto = "Results"
+                st.rerun(scope="app")
+            st.success("Done.")
+    _progress()
+    if api.status(ss.job_id)["status"] == "done":
         next_button("Results")
-    else:
-        time.sleep(3)
-        st.rerun()
 
 # ------------------------------------------------------------------ Results
 elif page == "Results":
