@@ -1,0 +1,59 @@
+{
+  "query_base": "(\"single-cell RNA sequencing\"[Abstract] OR \"single-cell RNA-seq\"[Abstract] OR \"scRNA-seq\"[Abstract] OR \"single-cell transcriptomic\"[Abstract]) AND (Seurat OR Scanpy) AND (Leiden OR Louvain OR FindClusters) AND resolution AND \"open access\"[filter]",
+  "tissue_terms": {
+    "PBMC": "(PBMC[Abstract] OR PBMCs[Abstract] OR \"peripheral blood mononuclear\"[Abstract])",
+    "pancreas": "(pancreas[Abstract] OR pancreatic[Abstract] OR islet[Abstract] OR islets[Abstract])",
+    "bone_marrow": "(\"bone marrow\"[Abstract] OR hematopoietic[Abstract] OR haematopoietic[Abstract] OR hematopoiesis[Abstract])",
+    "lung": "(lung[Abstract] OR pulmonary[Abstract] OR bronchoalveolar[Abstract])"
+  },
+  "retmax_per_tissue": 1000,
+  "sort": "relevance",
+  "matches_available": {
+    "PBMC": 3613,
+    "pancreas": 5193,
+    "bone_marrow": 6261,
+    "lung": 9818
+  },
+  "excluded_dois": {
+    "10.1038/ncomms14049": "Zheng et al. 2017 (Zheng68k)",
+    "10.1016/j.cels.2016.08.011": "Baron et al. 2016 (Baron pancreas)",
+    "10.1016/j.cels.2016.09.002": "Muraro et al. 2016 (Muraro pancreas)",
+    "10.1016/j.cell.2015.11.013": "Paul et al. 2015 (Paul15)",
+    "10.1016/j.cmet.2016.08.020": "Segerstolpe et al. 2016 (pancreas reference)",
+    "10.1126/science.abl4896": "Tabula Sapiens Consortium 2022",
+    "10.1038/s41592-018-0229-2": "Lopez et al. 2018 (PBMC-12k via scvi-tools)",
+    "10.1038/s41591-020-0901-9": "Liao et al. 2020 (COVID-19 BALF)"
+  },
+  "v2_input_sha256": "f506acccf2e96720c4c515dd689138019b2a982b3627e2aa48877df109b3a615",
+  "output": "data/kb/corpus_clean.v3.jsonl",
+  "output_sha256": "620f1f0239cf45b77590b8c28e2ab180f1858c16b49a837eccf4bdafd6eca489",
+  "papers_total": 3687,
+  "new_papers_by_query": {
+    "PBMC": 952,
+    "pancreas": 750,
+    "bone_marrow": 733,
+    "lung": 488
+  },
+  "skipped": {
+    "already_in_corpus": 1077
+  },
+  "scrnaseq_papers": 3462,
+  "scrnaseq_by_tissue": {
+    "PBMC": 389,
+    "other": 1092,
+    "tumor": 589,
+    "bone_marrow": 535,
+    "lung": 495,
+    "pancreas": 354,
+    "general": 8
+  },
+  "scrnaseq_stating_resolution_by_tissue": {
+    "PBMC": 249,
+    "other": 606,
+    "tumor": 365,
+    "lung": 298,
+    "pancreas": 237,
+    "general": 1,
+    "bone_marrow": 325
+  }
+}
