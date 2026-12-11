@@ -51,9 +51,11 @@ def _species(text: str) -> str:
     return "both" if mouse and human else "mouse" if mouse else "human" if human else "unknown"
 
 
-def main() -> None:
-    papers = [json.loads(line) for line in CORPUS.read_text(encoding="utf-8").splitlines() if line.strip()]
-    papers = [p for p in papers if p["is_scrnaseq"] and p["tissue"] in TISSUES and p["methods"]]
+def main(corpus: Path = CORPUS, out: Path = OUT, exclude: set[str] = frozenset()) -> None:
+    """exclude: PMC ids already reviewed in an earlier sheet (phase 3 writes only new papers)."""
+    papers = [json.loads(line) for line in corpus.read_text(encoding="utf-8").splitlines() if line.strip()]
+    papers = [p for p in papers if p["is_scrnaseq"] and p["tissue"] in TISSUES and p["methods"]
+              and p["pmcid"] not in exclude]
     rows = []
     for p in papers:
         methods_text = " ".join(s["text"] for s in p["methods"])
@@ -96,7 +98,7 @@ def main() -> None:
                 })
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows.sort(key=lambda r: (r["tissue"], r["auto_check"] != "looks usable", r["pmcid"]))
-    with OUT.open("w", encoding="utf-8-sig", newline="") as f:
+    with out.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
@@ -104,11 +106,17 @@ def main() -> None:
     papers_ok = Counter()
     for t in TISSUES:
         papers_ok[t] = len({r["pmcid"] for r in rows if r["tissue"] == t and r["auto_check"] == "looks usable"})
-    print(f"{len(rows)} candidate rows from {len({r['pmcid'] for r in rows})} papers -> {OUT}")
+    print(f"{len(rows)} candidate rows from {len({r['pmcid'] for r in rows})} papers -> {out}")
     for t in sorted(TISSUES):
         print(f"  {t:12} rows={summary[(t, True)] + summary[(t, False)]:3}  "
               f"'looks usable' rows={summary[(t, True)]:3}  papers with a usable row={papers_ok[t]}")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["v2"]:   # phase 3: v3 corpus, papers not in the v1 sheet
+        with OUT.open(encoding="utf-8-sig") as fh:
+            reviewed = {r["pmcid"] for r in csv.DictReader(fh)}
+        main(Path("data/kb/corpus_clean.v3.jsonl"), OUT_DIR / "resolution_candidates.v2.csv", reviewed)
+    else:
+        main()
