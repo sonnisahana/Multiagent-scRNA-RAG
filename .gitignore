@@ -27,3 +27,5 @@ examples/datasets/
 examples/papers/
 venv-phoenix/
 .phoenix/
+data/kb/embedder_eval/
+data/raw/pmc_expansion/

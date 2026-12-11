@@ -1,0 +1,203 @@
+{
+ "sheet": "benchmarks/evidence_review/resolution_candidates.v1.csv",
+ "sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7",
+ "near_oracle": 0.02,
+ "datasets": {
+  "baron": {
+   "run": "benchmarks/journal_runs/baron/baron_20261210T144121Z_36f06534",
+   "tissue": "pancreas",
+   "oracle": {
+    "resolution": 0.1,
+    "ari": 0.8796
+   },
+   "all_statements": {
+    "n": 26,
+    "min_value": 0.05,
+    "max_value": 3.0,
+    "mean_ari": 0.6099,
+    "best_ari": 0.8796,
+    "share_near_oracle": 0.154,
+    "median_value": 0.5,
+    "median_value_ari": 0.5969
+   },
+   "accepted": {
+    "n": 4,
+    "min_value": 0.05,
+    "max_value": 1.2,
+    "mean_ari": 0.6096,
+    "best_ari": 0.8796,
+    "share_near_oracle": 0.25,
+    "median_value": 0.7,
+    "median_value_ari": 0.5788
+   }
+  },
+  "muraro": {
+   "run": "benchmarks/journal_runs/muraro/muraro_20261210T142344Z_9e53b221",
+   "tissue": "pancreas",
+   "oracle": {
+    "resolution": 0.1,
+    "ari": 0.913
+   },
+   "all_statements": {
+    "n": 26,
+    "min_value": 0.05,
+    "max_value": 3.0,
+    "mean_ari": 0.657,
+    "best_ari": 0.913,
+    "share_near_oracle": 0.154,
+    "median_value": 0.5,
+    "median_value_ari": 0.6931
+   },
+   "accepted": {
+    "n": 4,
+    "min_value": 0.05,
+    "max_value": 1.2,
+    "mean_ari": 0.6597,
+    "best_ari": 0.913,
+    "share_near_oracle": 0.25,
+    "median_value": 0.7,
+    "median_value_ari": 0.6616
+   }
+  },
+  "pbmc12k": {
+   "run": "benchmarks/journal_runs/pbmc12k/pbmc12k_20261210T143333Z_ebf350e6",
+   "tissue": "PBMC",
+   "oracle": {
+    "resolution": 0.2,
+    "ari": 0.8478
+   },
+   "all_statements": {
+    "n": 51,
+    "min_value": 0.01,
+    "max_value": 3.0,
+    "mean_ari": 0.7195,
+    "best_ari": 0.8478,
+    "share_near_oracle": 0.137,
+    "median_value": 0.4,
+    "median_value_ari": 0.7091
+   },
+   "accepted": {
+    "n": 4,
+    "min_value": 0.1,
+    "max_value": 2.0,
+    "mean_ari": 0.6413,
+    "best_ari": 0.7329,
+    "share_near_oracle": 0.0,
+    "median_value": 0.9,
+    "median_value_ari": 0.7196
+   }
+  },
+  "zheng68k": {
+   "run": "benchmarks/journal_runs/zheng68k/zheng68k_20261210T162638Z_df29b48e",
+   "tissue": "PBMC",
+   "oracle": {
+    "resolution": 0.1,
+    "ari": 0.2432
+   },
+   "all_statements": {
+    "n": 51,
+    "min_value": 0.01,
+    "max_value": 3.0,
+    "mean_ari": 0.2134,
+    "best_ari": 0.2432,
+    "share_near_oracle": 0.49,
+    "median_value": 0.4,
+    "median_value_ari": 0.1927
+   },
+   "accepted": {
+    "n": 4,
+    "min_value": 0.1,
+    "max_value": 2.0,
+    "mean_ari": 0.199,
+    "best_ari": 0.2432,
+    "share_near_oracle": 0.25,
+    "median_value": 0.9,
+    "median_value_ari": 0.1976
+   }
+  },
+  "ts_bone_marrow": {
+   "run": "benchmarks/journal_runs/ts_bone_marrow/ts_bone_marrow_20261210T145654Z_3436547f",
+   "tissue": "bone_marrow",
+   "oracle": {
+    "resolution": 0.1,
+    "ari": 0.7094
+   },
+   "all_statements": {
+    "n": 27,
+    "min_value": 0.1,
+    "max_value": 1.8,
+    "mean_ari": 0.2874,
+    "best_ari": 0.7094,
+    "share_near_oracle": 0.074,
+    "median_value": 0.6,
+    "median_value_ari": 0.2619
+   },
+   "accepted": {
+    "n": 3,
+    "min_value": 0.3,
+    "max_value": 1.0,
+    "mean_ari": 0.2634,
+    "best_ari": 0.3263,
+    "share_near_oracle": 0.0,
+    "median_value": 0.5,
+    "median_value_ari": 0.2674
+   }
+  },
+  "paul15": {
+   "run": "benchmarks/journal_runs/paul15/paul15_20261210T144339Z_ab40b737",
+   "tissue": "bone_marrow",
+   "oracle": {
+    "resolution": 1.0,
+    "ari": 0.3317
+   },
+   "all_statements": {
+    "n": 27,
+    "min_value": 0.1,
+    "max_value": 1.8,
+    "mean_ari": 0.2898,
+    "best_ari": 0.3317,
+    "share_near_oracle": 0.519,
+    "median_value": 0.6,
+    "median_value_ari": 0.3197
+   },
+   "accepted": {
+    "n": 3,
+    "min_value": 0.3,
+    "max_value": 1.0,
+    "mean_ari": 0.2874,
+    "best_ari": 0.3317,
+    "share_near_oracle": 0.333,
+    "median_value": 0.5,
+    "median_value_ari": 0.2975
+   }
+  },
+  "ts_lung": {
+   "run": "benchmarks/journal_runs/ts_lung/ts_lung_20261210T172441Z_402f8149",
+   "tissue": "lung",
+   "oracle": {
+    "resolution": 0.1,
+    "ari": 0.6226
+   },
+   "all_statements": {
+    "n": 55,
+    "min_value": 0.01,
+    "max_value": 1.5,
+    "mean_ari": 0.5069,
+    "best_ari": 0.6226,
+    "share_near_oracle": 0.164,
+    "median_value": 0.5,
+    "median_value_ari": 0.4964
+   },
+   "accepted": {
+    "n": 4,
+    "min_value": 0.2,
+    "max_value": 0.5,
+    "mean_ari": 0.5117,
+    "best_ari": 0.5577,
+    "share_near_oracle": 0.0,
+    "median_value": 0.5,
+    "median_value_ari": 0.4964
+   }
+  }
+ }
+}
