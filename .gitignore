@@ -5,3 +5,27 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/kb/kb2/
+data/uploads/*
+runs/*
+!data/uploads/.gitkeep
+!runs/.gitkeep
+data/*
+!data/kb/
+!data/.gitkeep
+scratch.py
+.venv/
+.env
+.env.*
+.pytest_stage*/
+benchmarks/controlled_runs/
+benchmarks/analysis_outputs/
+*.h5ad
+.pytest_tmp*/
+
+# demo files (regenerate: python scripts/build_examples.py)
+examples/datasets/
+examples/papers/
+venv-phoenix/
+.phoenix/
+data/kb/embedder_eval/
+data/raw/pmc_expansion/

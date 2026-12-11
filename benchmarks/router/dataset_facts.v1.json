@@ -1,0 +1,52 @@
+{
+ "_note": "Pre-clustering facts shown to the router (PROTOCOL.md section 10, arm A3). Written 2026-12-10 before any A3 run. Contains no labels or label counts.",
+ "zheng68k": {
+  "tissue": "PBMC",
+  "species": "human",
+  "sample": "fresh peripheral blood mononuclear cells from one healthy donor",
+  "platform": "10x GemCode 3'",
+  "n_cells": 68579
+ },
+ "pbmc12k": {
+  "tissue": "PBMC",
+  "species": "human",
+  "sample": "peripheral blood mononuclear cells from healthy donors (10x public PBMC samples)",
+  "platform": "10x Chromium 3'",
+  "n_cells": 11990
+ },
+ "baron": {
+  "tissue": "pancreas",
+  "species": "human",
+  "sample": "pancreatic islets from human organ donors",
+  "platform": "inDrop",
+  "n_cells": 10895
+ },
+ "muraro": {
+  "tissue": "pancreas",
+  "species": "human",
+  "sample": "pancreatic islets from deceased organ donors",
+  "platform": "CEL-seq2",
+  "n_cells": 2122
+ },
+ "paul15": {
+  "tissue": "bone_marrow",
+  "species": "mouse",
+  "sample": "sorted myeloid progenitor cells from mouse bone marrow",
+  "platform": "MARS-seq",
+  "n_cells": 2730
+ },
+ "ts_lung": {
+  "tissue": "lung",
+  "species": "human",
+  "sample": "whole lung tissue from deceased organ donors (Tabula Sapiens)",
+  "platform": "10x Chromium 3' v3",
+  "n_cells": 62954
+ },
+ "ts_bone_marrow": {
+  "tissue": "bone_marrow",
+  "species": "human",
+  "sample": "bone marrow from deceased organ donors (Tabula Sapiens)",
+  "platform": "10x Chromium 3' v3",
+  "n_cells": 17941
+ }
+}

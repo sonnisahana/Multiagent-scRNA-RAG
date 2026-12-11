@@ -1,0 +1,75 @@
+{
+  "dataset_id": "ts_lung",
+  "display_name": "Tabula Sapiens - Lung (10x 3' v3 cells)",
+  "canonical_source_path": "data/raw/tabula_sapiens/ts_lung_10x.h5ad",
+  "produced_by": "scripts/get_tabula_sapiens.py",
+  "sha256": "8948f4a4e813c35ee9b6b705773a02c2eed2d5e0e7403823eea20c552cf8a4fe",
+  "provenance_file": "data/raw/tabula_sapiens/ts_lung_10x.provenance.json",
+  "source": {
+    "source_url": "https://datasets.cellxgene.cziscience.com/fddf43a3-b7c8-49e9-ac0a-5e24b390849f.h5ad",
+    "source_sha256": "fc804117a0beadbe1c8aae5e778b8d984f655c9e22280038b32813ee0d916a8f",
+    "dataset_version_id": "fddf43a3-b7c8-49e9-ac0a-5e24b390849f",
+    "collection_doi": "10.1126/science.abl4896"
+  },
+  "filter": "assay == \"10x 3' v3\"",
+  "expected_shape": [
+    62954,
+    60606
+  ],
+  "tissue_query": "lung",
+  "label_column": "cell_type",
+  "ground_truth_columns": [
+    "cell_type"
+  ],
+  "expected_label_counts": {
+    "macrophage": 16341,
+    "pulmonary alveolar type 2 cell": 10845,
+    "capillary endothelial cell": 6904,
+    "basal cell": 3834,
+    "pulmonary alveolar type 1 cell": 3046,
+    "intermediate monocyte": 2781,
+    "CD4-positive, alpha-beta T cell": 2043,
+    "CD8-positive, alpha-beta T cell": 1871,
+    "club cell": 1722,
+    "endothelial cell of artery": 1635,
+    "classical monocyte": 1371,
+    "basophil": 1308,
+    "vein endothelial cell": 1286,
+    "lung multiciliated epithelial cell": 1085,
+    "natural killer cell": 1016,
+    "alveolar adventitial fibroblast": 1013,
+    "respiratory tract goblet cell": 978,
+    "pericyte": 679,
+    "B cell": 657,
+    "monocyte": 506,
+    "non-classical monocyte": 454,
+    "endothelial cell of lymphatic vessel": 307,
+    "neutrophil": 306,
+    "adventitial cell": 274,
+    "bronchial smooth muscle cell": 187,
+    "mature NK T cell": 163,
+    "plasma cell": 134,
+    "vascular associated smooth muscle cell": 130,
+    "pulmonary ionocyte": 23,
+    "plasmacytoid dendritic cell": 19,
+    "mesothelial cell": 16,
+    "serous cell of epithelium of bronchus": 12,
+    "myeloid dendritic cell": 5,
+    "mast cell": 3
+  },
+  "label_provenance_note": "Curated CELLxGENE cell_type labels (Cell Ontology) from the Tabula Sapiens Consortium; only 10x 3' v3 cells kept (one platform, Harmony off per PROTOCOL.md); counts from .raw.",
+  "donors": [
+    "TSP1",
+    "TSP14",
+    "TSP2",
+    "TSP25"
+  ],
+  "raw_counts": true,
+  "counts_note": null,
+  "expected_mitochondrial_gene_count": 37,
+  "mitochondrial_qc": {
+    "available": true,
+    "reason": "37 MT- genes in the matrix."
+  },
+  "protocol_use": "O2 clustering (PROTOCOL.md section 2.2)."
+}

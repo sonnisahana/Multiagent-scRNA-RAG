@@ -1,0 +1,67 @@
+[
+  {
+    "t": 1793202408.023,
+    "agent": "parameter",
+    "action": "recommended",
+    "detail": {
+      "n_claims": 1,
+      "resolution": 0.25
+    }
+  },
+  {
+    "t": 1793202408.024,
+    "agent": "verifier",
+    "action": "claim_failed_retrying",
+    "detail": {
+      "param": "resolution",
+      "pmid": "13339379",
+      "pmcid": null,
+      "evidence_id": null,
+      "evidence_outcome": "tissue_mismatch",
+      "reasons": [
+        "tissue_mismatch"
+      ]
+    }
+  },
+  {
+    "t": 1793202408.558,
+    "agent": "verifier",
+    "action": "parameter_finalized",
+    "detail": {
+      "parameter": "resolution",
+      "proposed": 0.25,
+      "rejected": [
+        {
+          "value": 0.25,
+          "pmid": "13339379",
+          "pmcid": null,
+          "evidence_id": null,
+          "outcome": "tissue_mismatch",
+          "reasons": [
+            "tissue_mismatch"
+          ]
+        }
+      ],
+      "final": 0.7,
+      "source": "safe_default",
+      "verified": false,
+      "evidence_outcome": "tissue_mismatch",
+      "evidence": {
+        "outcome": "tissue_mismatch",
+        "reasons": [
+          "tissue_mismatch"
+        ]
+      }
+    }
+  },
+  {
+    "t": 1793202408.558,
+    "agent": "verifier",
+    "action": "verified",
+    "detail": {
+      "passed": 0,
+      "total": 1,
+      "verification_standard": "deterministic_offline_evidence_v1"
+    }
+  }
+]

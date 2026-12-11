@@ -1,0 +1,15 @@
+cluster_id,majority_truth,purity,prediction,n_cells
+0,acinar,0.9886128364389234,acinar,1932
+1,beta,0.8558601134215501,beta,2116
+2,alpha,0.9383289124668435,alpha,1508
+5,endothelial,0.9858657243816255,endothelial,283
+6,immune__macrophage,0.6179775280898876,Unassigned,89
+4,delta,0.9539473684210527,delta,760
+7,alpha,0.9898550724637681,alpha,1380
+8,gamma,0.9698996655518395,gamma,299
+9,stellate,0.99609375,stellate,512
+10,other__schwann,0.8235294117647058,Unassigned,17
+11,ductal,0.9989200863930886,ductal,926
+3,immune__mast,0.9142857142857143,immune__mast,35
+12,beta,0.9833147942157954,Unassigned,899
+13,immune__t_cell,0.9712230215827338,Unassigned,139

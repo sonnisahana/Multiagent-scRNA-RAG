@@ -61,15 +61,31 @@ def _ensure_gene_symbols(adata: AnnData) -> None:
     )
 
 
+
 def _validate_counts(adata: AnnData) -> None:
-    sample = adata.X[:100]
-    values = sample.data if issparse(sample) else np.asarray(sample).ravel()
+    """Validate that X contains finite, non-negative integer-like raw counts."""
+    if adata.n_obs == 0 or adata.n_vars == 0:
+        raise ValueError(
+            f"Empty expression matrix: {adata.n_obs} cells x {adata.n_vars} genes."
+        )
+
+    X = adata.X
+
+    # Check sparse matrices without densifying the entire expression matrix.
+    values = X.data if issparse(X) else np.asarray(X).ravel()
+
     if values.size == 0:
         return
+
+    if not np.isfinite(values).all():
+        raise ValueError("Matrix contains NaN or infinite values.")
+
     if (values < 0).any():
         raise ValueError("Matrix has negative values — not raw counts.")
+
     if not np.allclose(values, np.round(values)):
         raise ValueError(
             "Matrix has non-integer values — looks normalised, not raw counts. "
-            "The pipeline must start from raw counts (check for a 'counts' layer)."
+            "The pipeline must start from raw counts; check whether raw counts "
+            "are available in a separate layer."
         )

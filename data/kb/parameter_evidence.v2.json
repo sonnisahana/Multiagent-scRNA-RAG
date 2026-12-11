@@ -1,0 +1,831 @@
+{
+  "manifest_version": "1.0",
+  "description": "Human-reviewed reported-use resolution evidence for the verified arm (A2). Built by scripts/build_evidence_manifest.py from benchmarks/evidence_review/resolution_candidates.v1.csv.",
+  "records": [
+    {
+      "evidence_id": "pmc13325085-resolution-0.8-c267cf51784",
+      "document_id": "PMC13325085",
+      "pmid": "42396032",
+      "pmcid": "PMC13325085",
+      "doi": "10.1021/acsomega.5c11807",
+      "title": "Repurposing T‑614 for Gout: An In Silico Framework Integrating Network Pharmacology, Mendelian Randomization, and Single-Cell and Molecular Dynamics Analyses.",
+      "year": 2026,
+      "journal": "ACS omega",
+      "publication_date": "2026-06-16",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13325085.methods.txt",
+        "sha256": "eb7eb9325a9385142f8928b5976ab3922a0f45347b1d6206546dea59a71cabd6"
+      },
+      "passage": "Cell clustering was performed on the harmonized space by using the FindNeighbors and FindClusters functions (resolution = 0.8).",
+      "passage_sha256": "2f43eef25d4a9eb924939553de68739cc1a523928e01528754fb25da3633e899",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 21028,
+        "end_byte": 21155,
+        "description": "Sentence in the Methods (Single-Cell RNA Sequencing (scRNA-seq) Data Analysis) of PMC13325085 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.8,
+      "value_range": null,
+      "tissue": "PBMC",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 20
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c267cf51784",
+        "reviewer": "Claude (AI first pass)",
+        "note": "PBMC GSE217561 (gout); top 20 PCs, Harmony",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13594409-resolution-2-c8fffca992d",
+      "document_id": "PMC13594409",
+      "pmid": "42774554",
+      "pmcid": "PMC13594409",
+      "doi": "10.1002/imt2.70172",
+      "title": "Monocyte inflammation and adaptive immune dysfunction in severe Klebsiella pneumoniae pneumonia.",
+      "year": 2026,
+      "journal": "iMeta",
+      "publication_date": "2026-09-21",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13594409.methods.txt",
+        "sha256": "691c87f8b7a2823eb0c619e377510cd064c3d923126d76d22b2bb2071f40cfcb"
+      },
+      "passage": "A shared nearest‐neighbor graph was constructed from the Harmony‐corrected principal components, and cells were clustered using the Louvain algorithm implemented in Scanpy (sc.tl.louvain) at a resolution of 2.0.",
+      "passage_sha256": "73a7cec6fc9e52ad13dbc63de05a5b92fa2ea0f017ae91a38d028c738a98f9e9",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 4835,
+        "end_byte": 5050,
+        "description": "Sentence in the Methods (Cell clustering and annotations) of PMC13594409 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 2.0,
+      "value_range": null,
+      "tissue": "PBMC",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 20
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c8fffca992d",
+        "reviewer": "Claude (AI first pass); verified by team member 2026-12-10",
+        "note": "PBMC (K. pneumoniae pneumonia); first 20 Harmony PCs; Louvain stated",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13704038-resolution-0.1-c7eafc9884c",
+      "document_id": "PMC13704038",
+      "pmid": "42938388",
+      "pmcid": "PMC13704038",
+      "doi": "10.3390/genes17101272",
+      "title": "NET-Associated Transcriptional Signatures and T-Cell Functional States During Allogeneic CAR-γδT-Cell Therapy: A Longitudinal Single-Cell Analysis.",
+      "year": 2026,
+      "journal": "Genes",
+      "publication_date": "2026-10-13",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13704038.methods.txt",
+        "sha256": "f0ec5a6cc2abe6386f498b1d0eabd5701ad58eee02e5b78b22cb94ce72eb33c2"
+      },
+      "passage": "Using the top 20 principal components and a clustering resolution parameter of 0.1, cells were clustered into 15 populations with the “FindClusters” function.",
+      "passage_sha256": "7a75086a6c0f91e745fbec3b858de78c9a066f27b2d6e22548a2b2a946012c8b",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 5999,
+        "end_byte": 6161,
+        "description": "Sentence in the Methods (2.6. Quality Control, Dimensionality Reduction, Clustering, and Cell Type Annotation) of PMC13704038 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.1,
+      "value_range": null,
+      "tissue": "PBMC",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 20
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c7eafc9884c",
+        "reviewer": "Claude (AI first pass)",
+        "note": "132,810 PBMCs; top 20 PCs, Harmony; Seurat default Louvain",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13817237-resolution-1-c9b7d074957",
+      "document_id": "PMC13817237",
+      "pmid": "43115544",
+      "pmcid": "PMC13817237",
+      "doi": "10.3389/fimmu.2026.1945738",
+      "title": "HIV reservoir and chronic inflammation in men with subclinical cardiovascular disease.",
+      "year": 2026,
+      "journal": "Frontiers in immunology",
+      "publication_date": "2026-11-16",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13817237.methods.txt",
+        "sha256": "eed497663ab5eaded3d3b659521b474a515b5b23abf90f9bff5dfb710c8701bb"
+      },
+      "passage": "The integrated and normalized Seurat object was subsequently subjected to clustering using the “FindNeighbors” function (dims = 1:30) followed by the “FindClusters” function (resolution = 1, algorithm = 2).",
+      "passage_sha256": "a0522965aff1b2fc30beef3a396d16fbacbe8f17bb558c5f0ce9290a6432aa4c",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 5253,
+        "end_byte": 5467,
+        "description": "Sentence in the Methods (Single-cell clustering and cell identity assignment) of PMC13817237 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 1.0,
+      "value_range": null,
+      "tissue": "PBMC",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": false,
+        "n_pcs": 30
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c9b7d074957",
+        "reviewer": "Claude (AI first pass); verified by team member 2026-12-10",
+        "note": "PBMC (HIV, MACS cohort); dims 1:30; algorithm = 2 (Louvain, multilevel refinement); team confirmed PBMC, no Harmony",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13806390-resolution-0.3-c10b578f711",
+      "document_id": "PMC13806390",
+      "pmid": "43093514",
+      "pmcid": "PMC13806390",
+      "doi": "10.3390/molecules31224114",
+      "title": "Integrative Multi-Omics and Single-Cell Transcriptomics Reveal Associations Between Angiogenesis- and Programmed Cell Death-Related Transcriptional Programs and Identify EGFL7 and PROC as Candidate Biomarkers in Postmenopausal Osteoporosis.",
+      "year": 2026,
+      "journal": "Molecules (Basel, Switzerland)",
+      "publication_date": "2026-11-14",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13806390.methods.txt",
+        "sha256": "dd8ed28024e44d0c7e797392173b724d22ba45d63390f04bbc62dbe64e44fdcf"
+      },
+      "passage": "Unsupervised Louvain clustering (optimal resolution 0.3, evaluated via clustree) and canonical marker profiling delineated cell lineages.",
+      "passage_sha256": "423842ece0963667a43185bf0946452c83fc275c7ac2d8533c9e64f00e1c8063",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 3032,
+        "end_byte": 3169,
+        "description": "Sentence in the Methods (4.2. Single-Cell Transcriptomic Quality Control, Clustering, and Reactome Pathway Analysis) of PMC13806390 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.3,
+      "value_range": null,
+      "tissue": "bone_marrow",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 30
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c10b578f711",
+        "reviewer": "Claude (AI first pass); verified by team member 2026-12-10",
+        "note": "Bone marrow GSE147287 (postmenopausal osteoporosis); 30 PCs Harmony",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13807651-resolution-0.5-c1a6e15a82c",
+      "document_id": "PMC13807651",
+      "pmid": "43093398",
+      "pmcid": "PMC13807651",
+      "doi": "10.3390/ph19111814",
+      "title": "Integrative Bulk and Single-Cell Transcriptomics for Primitive Cell State-Informed Drug Repurposing in Acute Myeloid Leukemia.",
+      "year": 2026,
+      "journal": "Pharmaceuticals (Basel, Switzerland)",
+      "publication_date": "2026-11-15",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13807651.methods.txt",
+        "sha256": "a3bc64d01ed19cdd5d75ccde539993d0b8492750cfcc13ef9f116609dd5ef013"
+      },
+      "passage": "Final neighborhood construction used PCA dimensions 1–30, followed by Louvain clustering at resolution 0.5.",
+      "passage_sha256": "85f3d28d9600a105c6680a2491fc0dad432bca9879d009104d72d2b475f7f7b6",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 4076,
+        "end_byte": 4185,
+        "description": "Sentence in the Methods (4.3. Single-Cell RNA Sequencing Analysis) of PMC13807651 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.5,
+      "value_range": null,
+      "tissue": "bone_marrow",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 30
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c1a6e15a82c",
+        "reviewer": "Claude (AI first pass)",
+        "note": "AML bone marrow; PCA dims 1-30; Louvain stated",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13846274-resolution-1-cee75f4f562",
+      "document_id": "PMC13846274",
+      "pmid": "43155737",
+      "pmcid": "PMC13846274",
+      "doi": "10.1186/s40364-026-01059-y",
+      "title": "Targeting IL-17 restores NK-cell reconstitution and enhances anti-leukemia activity after allogeneic transplantation.",
+      "year": 2026,
+      "journal": "Biomarker research",
+      "publication_date": "2026-12-08",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13846274.methods.txt",
+        "sha256": "ff27ecab7947c6cff74c196ac4d8f75a406b5879006f3acdc2dede406362e11d"
+      },
+      "passage": "The clustering resolution was set to 1, and the top 30 PCs were used.",
+      "passage_sha256": "23bbf0d977da4dc72db5923751dd8272d29efaa96c043f54f68d7b4af8d165c4",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 8630,
+        "end_byte": 8699,
+        "description": "Sentence in the Methods (Identification and clustering of donor-derived HSPCs) of PMC13846274 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 1.0,
+      "value_range": null,
+      "tissue": "bone_marrow",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 30
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "cee75f4f562",
+        "reviewer": "Claude (AI first pass)",
+        "note": "Donor-derived bone marrow cells after allo-HSCT; 30 PCs; Louvain stated",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13832123-resolution-0.2-cbe55a2ebeb",
+      "document_id": "PMC13832123",
+      "pmid": "43127375",
+      "pmcid": "PMC13832123",
+      "doi": "10.1186/s12885-026-16973-5",
+      "title": "Triaptosis-related prognostic model for lung adenocarcinoma based on transcriptomic analysis and experimental validation.",
+      "year": 2026,
+      "journal": "BMC cancer",
+      "publication_date": "2026-09-12",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13832123.methods.txt",
+        "sha256": "db536a300da332010344ea26780dc59349503e5d27188ef87ad9cb67517b4a9b"
+      },
+      "passage": "Cell clustering was performed using FindNeighbors and FindClusters functions (resolution = 0.2), and results were visualized by t-distributed stochastic neighbor embedding (t-SNE).",
+      "passage_sha256": "d4c0d18a17cd99741cc25efddfc8c970603ed8ab773dea40a7a9be78ff86a8ec",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 6579,
+        "end_byte": 6759,
+        "description": "Sentence in the Methods (Single-cell analysis) of PMC13832123 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.2,
+      "value_range": null,
+      "tissue": "lung",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 30
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "cbe55a2ebeb",
+        "reviewer": "Claude (AI first pass)",
+        "note": "LUAD; top 30 PCs, Harmony; Seurat default Louvain",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13789994-resolution-0.5-cc604d19722",
+      "document_id": "PMC13789994",
+      "pmid": "43075063",
+      "pmcid": "PMC13789994",
+      "doi": "10.3389/fimmu.2026.2001435",
+      "title": "Integration of bulk and single-cell transcriptomics via the Scissor algorithm reveals APOE-dependent cholesterol metabolic reprogramming in macrophages associated with osimertinib resistance in non-small cell lung cancer.",
+      "year": 2026,
+      "journal": "Frontiers in immunology",
+      "publication_date": "2026-11-09",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13789994.methods.txt",
+        "sha256": "465204e37dc66a87dafa83761172b6d83402142b3e4b5a10b6e7d15562147283"
+      },
+      "passage": "Unsupervised clustering was performed with FindNeighbors and FindClusters (resolution = 0.5).",
+      "passage_sha256": "4b29345c4415786050e2a427dbd56ef452d04ef9265e981b60831ec18231d2cc",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 1640,
+        "end_byte": 1733,
+        "description": "Sentence in the Methods (Single-cell RNA-Seq data processing) of PMC13789994 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.5,
+      "value_range": null,
+      "tissue": "lung",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": false,
+        "n_pcs": 30
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "cc604d19722",
+        "reviewer": "Claude (AI first pass)",
+        "note": "NSCLC GSE148071; top 30 PCs; Seurat default Louvain",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13806175-resolution-0.5-c280b0035dd",
+      "document_id": "PMC13806175",
+      "pmid": "43090370",
+      "pmcid": "PMC13806175",
+      "doi": "10.3390/metabo16110833",
+      "title": "Identification of Toxicological Targets of Benzo[a]pyrene and Its Metabolite BPDE in Lung Adenocarcinoma Revealed by Integrated Network Toxicology, Machine Learning and Multi-Omics.",
+      "year": 2026,
+      "journal": "Metabolites",
+      "publication_date": "2026-10-30",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13806175.methods.txt",
+        "sha256": "fd037bd65bb95acb76797044f22302992045a345f204a330e0f11389db4803c7"
+      },
+      "passage": "Cell clustering was performed with the FindClusters function at a resolution of 0.5, and clustering results were visualized using Uniform Manifold Approximation and Projection (UMAP) via the RunUMAP function.",
+      "passage_sha256": "8400ff7594d875260679f1394e322b861665f21c4c566042c83924429bac344d",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 9951,
+        "end_byte": 10159,
+        "description": "Sentence in the Methods (2.11. Single-Cell RNA-Seq Data Analysis) of PMC13806175 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.5,
+      "value_range": null,
+      "tissue": "lung",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 20
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c280b0035dd",
+        "reviewer": "Claude (AI first pass)",
+        "note": "LUAD; first 20 Harmony dims; Seurat default Louvain",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13825562-resolution-0.5-c9710ef6dc8",
+      "document_id": "PMC13825562",
+      "pmid": "43127590",
+      "pmcid": "PMC13825562",
+      "doi": "10.1186/s12943-026-02785-5",
+      "title": "Extracellular vesicle-enriched SPP1 programs MMP11⁺ fibroblast states to drive immune exclusion in lung adenocarcinoma.",
+      "year": 2026,
+      "journal": "Molecular cancer",
+      "publication_date": "2026-09-10",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13825562.methods.txt",
+        "sha256": "6610098b3e237a97657d6bb8679d44292090869717ad6a300c97fe8353a94c7e"
+      },
+      "passage": "A shared nearest-neighbor (SNN) graph was constructed using the FindNeighbors function, followed by graph-based clustering using FindClusters with a clustering resolution of 0.5.",
+      "passage_sha256": "46a34aa476b0f86a576fd23069835aea9cbf9be01b0a4a7db9589fb4785d30b2",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 5475,
+        "end_byte": 5653,
+        "description": "Sentence in the Methods (ScRNA-seq normalization, clustering and cell type annotation) of PMC13825562 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.5,
+      "value_range": null,
+      "tissue": "lung",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 30
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c9710ef6dc8",
+        "reviewer": "Claude (AI first pass)",
+        "note": "LUAD tumour + adjacent; first 30 Harmony dims",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13823772-resolution-0.8-c8c5bb0aed5",
+      "document_id": "PMC13823772",
+      "pmid": "43120048",
+      "pmcid": "PMC13823772",
+      "doi": "10.1038/s41698-026-01665-x",
+      "title": "AI-assisted multi-omics and virtual screening identify the IGF2BP2-SGMS2 axis for PDAC precision immunotherapy.",
+      "year": 2026,
+      "journal": "NPJ precision oncology",
+      "publication_date": "2026-08-20",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13823772.methods.txt",
+        "sha256": "4cbb175c4c0a577694609f2c5b591ba9ae37b4c41e33718ea76e36b9c4b4729d"
+      },
+      "passage": "Clustering was performed at a resolution of 0.8, yielding 15 clusters.",
+      "passage_sha256": "38378fbc4086b7f9e25103aaf81ade6e44f841864a27da7cdcde5ec8813f17b2",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 1327,
+        "end_byte": 1397,
+        "description": "Sentence in the Methods (ScRNA-seq quality control and clustering) of PMC13823772 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.8,
+      "value_range": null,
+      "tissue": "pancreas",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 20
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c8c5bb0aed5",
+        "reviewer": "Claude (AI first pass)",
+        "note": "PDAC; top 20 PCs, Harmony; Seurat FindClusters default Louvain",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13741292-resolution-0.05-c13d8b66830",
+      "document_id": "PMC13741292",
+      "pmid": "42997265",
+      "pmcid": "PMC13741292",
+      "doi": "10.1155/humu/7172433",
+      "title": "Single-Cell RNA Sequencing-Integrated Fibroblast Markers and Candidate Drug-Target Associations in Pancreatic Ductal Adenocarcinoma.",
+      "year": 2026,
+      "journal": "Human mutation",
+      "publication_date": "2026-11-06",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13741292.methods.txt",
+        "sha256": "be75724bdaa3f033c25d47c63a11c6b61385eabd6901e94a2005cfefa2262acf"
+      },
+      "passage": "A k‐nearest neighbor (KNN) graph was then constructed from Euclidean distances in the top 50 principal components using FindNeighbors, and unsupervised clustering was performed with FindClusters (Louvain community detection; resolution = 0.05).",
+      "passage_sha256": "859dcb44a1a8072a093cbab68b987a749ce6be9a19b98a68c13292e222d50117",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 1440,
+        "end_byte": 1686,
+        "description": "Sentence in the Methods (2.2. Preprocessing, Dimensionality Reduction, and Clustering of Single‐Cell RNA‐seq Data) of PMC13741292 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.05,
+      "value_range": null,
+      "tissue": "pancreas",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 50
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c13d8b66830",
+        "reviewer": "Claude (AI first pass)",
+        "note": "PDAC; 50 PCs, Harmony, Louvain stated",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13841648-resolution-0.6-ce2162e2705",
+      "document_id": "PMC13841648",
+      "pmid": "43144995",
+      "pmcid": "PMC13841648",
+      "doi": "10.1002/advs.79169",
+      "title": "Filamin C Drives Cancer Stemness and Gemcitabine Resistance via the YAP-TEAD3-MFGE8 Axis in Pancreatic Cancer.",
+      "year": 2026,
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "publication_date": "2026-12-06",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13841648.methods.txt",
+        "sha256": "2cd24048efd5395eaac40ef49656acf970df95b198d82305ec8cf87032296a1c"
+      },
+      "passage": "After scaling and principal component analysis (50 PCs), the cells were clustered using FindNeighbors (dims 1:20) and FindClusters (resolution 0.6) and visualized by UMAP (dims 1:20).",
+      "passage_sha256": "1e570b8353f9a56777d8fbe5ef5b488fc782d3e7a199c65e5653c415afcf5e4f",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 16759,
+        "end_byte": 16942,
+        "description": "Sentence in the Methods (Single‐Cell RNA‐Seq Analysis) of PMC13841648 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 0.6,
+      "value_range": null,
+      "tissue": "pancreas",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": false,
+        "n_pcs": 20
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "ce2162e2705",
+        "reviewer": "Claude (AI first pass)",
+        "note": "PDAC GSE155698/GSE205013; dims 1:20; Seurat default Louvain",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    },
+    {
+      "evidence_id": "pmc13843904-resolution-1.2-c22acefe843",
+      "document_id": "PMC13843904",
+      "pmid": "43112334",
+      "pmcid": "PMC13843904",
+      "doi": "10.1371/journal.pgen.1012315",
+      "title": "Comprehensive analysis of aryl hydrocarbon receptor and cell proliferation-related gene signatures for prognosis in pancreatic ductal adenocarcinoma: Insights from multi-omics and Mendelian randomization.",
+      "year": 2026,
+      "journal": "PLoS genetics",
+      "publication_date": "2026-11-30",
+      "bibliography": {
+        "status": "verified",
+        "authority_id": "ncbi-pubmed-evidence-v2",
+        "reference": "evidence_snapshots/ncbi-pubmed-evidence-v2.json",
+        "sha256": "d5dd61780edb7d1b79334b17b0702db3a09c49d2483584b6a05c5f46cb1fcd3f",
+        "note": "Identity from the NCBI PubMed esummary snapshot built by scripts/build_evidence_manifest.py."
+      },
+      "source_document": {
+        "reference": "evidence_sources/PMC13843904.methods.txt",
+        "sha256": "08e6b701c135b3222b8ac373ed050befe39916dbf3fca767168147de06510c50"
+      },
+      "passage": "Using the FindNeighbors and FindClusters functions, Uniform Manifold Approximation and Projection (UMAP) clustering results were obtained based on the harmoniously dimensionality-reduced data (resolution = 1.2, dimension = 30).",
+      "passage_sha256": "0e6815d9beba4f516ebd375a95a84fad11ea8fdc6f774629bcca9e4cd1f3d5b0",
+      "passage_location": {
+        "kind": "utf8_bytes",
+        "start_byte": 16725,
+        "end_byte": 16952,
+        "description": "Sentence in the Methods (2.13. Identification of key cells using scRNA-seq data in PDAC) of PMC13843904 as stored in data/kb/corpus_clean.v2.jsonl."
+      },
+      "parameter": "resolution",
+      "value": 1.2,
+      "value_range": null,
+      "tissue": "pancreas",
+      "method": "louvain",
+      "species": "human",
+      "preprocessing_context": {
+        "use_harmony": true,
+        "n_pcs": 30
+      },
+      "applicability": "exact",
+      "review_status": "reviewed",
+      "contradiction": false,
+      "claim_scope": "reported_use",
+      "promotion_eligible": false,
+      "supports_recommendation": false,
+      "supports_optimality": false,
+      "interpretation": "Supports only that this publication reported using this resolution for clustering this tissue. It does not establish optimality.",
+      "review": {
+        "candidate_id": "c22acefe843",
+        "reviewer": "Claude (AI first pass)",
+        "note": "PDAC; dimension = 30 Harmony; Seurat default Louvain",
+        "review_sheet_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7"
+      },
+      "manifest_version": "1.0"
+    }
+  ]
+}

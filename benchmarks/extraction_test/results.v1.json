@@ -1,0 +1,75 @@
+{
+ "results": {
+  "regex": {
+   "accuracy": 0.862,
+   "correct": 175,
+   "n": 203,
+   "wilson95": [
+    0.808,
+    0.903
+   ],
+   "accuracy_gold_value": 0.932,
+   "n_gold_value": 133,
+   "accuracy_gold_null": 0.729,
+   "n_gold_null": 70,
+   "false_values_on_gold_null": 19,
+   "missed_on_gold_value": 7,
+   "wrong_value_on_gold_value": 2,
+   "model_digest": null
+  },
+  "llama3.1": {
+   "accuracy": 0.901,
+   "correct": 183,
+   "n": 203,
+   "wilson95": [
+    0.853,
+    0.935
+   ],
+   "accuracy_gold_value": 1.0,
+   "n_gold_value": 133,
+   "accuracy_gold_null": 0.714,
+   "n_gold_null": 70,
+   "false_values_on_gold_null": 20,
+   "missed_on_gold_value": 0,
+   "wrong_value_on_gold_value": 0,
+   "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+  },
+  "mistral": {
+   "accuracy": 0.901,
+   "correct": 183,
+   "n": 203,
+   "wilson95": [
+    0.853,
+    0.935
+   ],
+   "accuracy_gold_value": 0.97,
+   "n_gold_value": 133,
+   "accuracy_gold_null": 0.771,
+   "n_gold_null": 70,
+   "false_values_on_gold_null": 16,
+   "missed_on_gold_value": 4,
+   "wrong_value_on_gold_value": 0,
+   "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+  },
+  "gemma3:27b": {
+   "accuracy": 0.956,
+   "correct": 194,
+   "n": 203,
+   "wilson95": [
+    0.918,
+    0.977
+   ],
+   "accuracy_gold_value": 0.992,
+   "n_gold_value": 133,
+   "accuracy_gold_null": 0.886,
+   "n_gold_null": 70,
+   "false_values_on_gold_null": 8,
+   "missed_on_gold_value": 1,
+   "wrong_value_on_gold_value": 0,
+   "model_digest": "a418f5838eaf7fe2cfe0a3046c8384b68ba43a4435542c942f9db00a5f342203"
+  }
+ },
+ "run_utc": "2026-12-10T11:49:53+00:00",
+ "passages_sha256": "aff2c7c86d4357468f49da7a6e48aefe8fb7bf30f71b3a089c2dead00ccad29d",
+ "gold_sha256": "78db1047c88083043db5b597bae93eae52749bde5276da296f6f7971a8739b2e"
+}

@@ -1,4 +1,5 @@
 from src.schemas.state import PipelineState, Claim, Annotation
+from src.schemas.config import PipelineConfig
 
 def test_claim_downgrade():
     c = Claim("resolution", 0.5, "1", confidence="HIGH")
@@ -13,4 +14,4 @@ def test_review_queue_flags_low():
 
 def test_default_config_present():
     s = PipelineState(input_path="x")
-    assert s.config.resolution == 0.5     # inherits Member 1's PipelineConfig
+    assert s.config.resolution == PipelineConfig().resolution

@@ -1,0 +1,12 @@
+,alpha,beta,acinar,ductal,delta,stellate,gamma,other,endothelial,immune,Unassigned
+alpha,2781,14,3,0,10,1,5,0,0,0,10
+beta,10,1811,5,0,4,0,2,0,0,0,885
+acinar,1,1,1910,1,0,0,1,0,1,0,1
+ductal,2,1,9,925,0,0,1,0,0,0,1
+delta,2,16,0,0,725,1,0,0,0,0,4
+stellate,0,1,0,0,0,510,0,0,2,0,4
+gamma,90,4,0,0,18,0,290,0,0,0,6
+other,0,267,5,0,3,0,0,0,0,0,14
+endothelial,0,1,0,0,0,0,0,0,279,0,0
+immune,2,0,0,0,0,0,0,0,1,0,254
+Unassigned,0,0,0,0,0,0,0,0,0,0,0

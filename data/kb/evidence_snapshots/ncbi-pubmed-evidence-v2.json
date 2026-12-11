@@ -1,0 +1,172 @@
+{
+  "snapshot_schema_version": "1.0",
+  "authority_id": "ncbi-pubmed-evidence-v2",
+  "authority": "NCBI PubMed (E-utilities esummary)",
+  "source_reference": "ncbi-pubmed-evidence-v2.esummary.raw.json",
+  "source_sha256": "7399c465347e8cb69c42b04302cef8fa5b05a3bf4f6bdcef338c7cbb6db4fcba",
+  "retrieved": "2026-12-10",
+  "records": [
+    {
+      "pmid": "42396032",
+      "pmcid": "PMC13325085",
+      "doi": "10.1021/acsomega.5c11807",
+      "title": "Repurposing T‑614 for Gout: An In Silico Framework Integrating Network Pharmacology, Mendelian Randomization, and Single-Cell and Molecular Dynamics Analyses.",
+      "year": 2026,
+      "journal": "ACS omega",
+      "publication_date": "2026-06-16"
+    },
+    {
+      "pmid": "42774554",
+      "pmcid": "PMC13594409",
+      "doi": "10.1002/imt2.70172",
+      "title": "Monocyte inflammation and adaptive immune dysfunction in severe Klebsiella pneumoniae pneumonia.",
+      "year": 2026,
+      "journal": "iMeta",
+      "publication_date": "2026-09-21"
+    },
+    {
+      "pmid": "42938388",
+      "pmcid": "PMC13704038",
+      "doi": "10.3390/genes17101272",
+      "title": "NET-Associated Transcriptional Signatures and T-Cell Functional States During Allogeneic CAR-γδT-Cell Therapy: A Longitudinal Single-Cell Analysis.",
+      "year": 2026,
+      "journal": "Genes",
+      "publication_date": "2026-10-13"
+    },
+    {
+      "pmid": "42996419",
+      "pmcid": "PMC13738982",
+      "doi": "10.64898/2026.10.21.26365630",
+      "title": "Genetic ancestry shapes context-dependent immune regulation across Indigenous South American populations.",
+      "year": 2026,
+      "journal": "medRxiv : the preprint server for health sciences",
+      "publication_date": "2026-10-21"
+    },
+    {
+      "pmid": "42997265",
+      "pmcid": "PMC13741292",
+      "doi": "10.1155/humu/7172433",
+      "title": "Single-Cell RNA Sequencing-Integrated Fibroblast Markers and Candidate Drug-Target Associations in Pancreatic Ductal Adenocarcinoma.",
+      "year": 2026,
+      "journal": "Human mutation",
+      "publication_date": "2026-11-06"
+    },
+    {
+      "pmid": "43075063",
+      "pmcid": "PMC13789994",
+      "doi": "10.3389/fimmu.2026.2001435",
+      "title": "Integration of bulk and single-cell transcriptomics via the Scissor algorithm reveals APOE-dependent cholesterol metabolic reprogramming in macrophages associated with osimertinib resistance in non-small cell lung cancer.",
+      "year": 2026,
+      "journal": "Frontiers in immunology",
+      "publication_date": "2026-11-09"
+    },
+    {
+      "pmid": "43090370",
+      "pmcid": "PMC13806175",
+      "doi": "10.3390/metabo16110833",
+      "title": "Identification of Toxicological Targets of Benzo[a]pyrene and Its Metabolite BPDE in Lung Adenocarcinoma Revealed by Integrated Network Toxicology, Machine Learning and Multi-Omics.",
+      "year": 2026,
+      "journal": "Metabolites",
+      "publication_date": "2026-10-30"
+    },
+    {
+      "pmid": "43093398",
+      "pmcid": "PMC13807651",
+      "doi": "10.3390/ph19111814",
+      "title": "Integrative Bulk and Single-Cell Transcriptomics for Primitive Cell State-Informed Drug Repurposing in Acute Myeloid Leukemia.",
+      "year": 2026,
+      "journal": "Pharmaceuticals (Basel, Switzerland)",
+      "publication_date": "2026-11-15"
+    },
+    {
+      "pmid": "43093514",
+      "pmcid": "PMC13806390",
+      "doi": "10.3390/molecules31224114",
+      "title": "Integrative Multi-Omics and Single-Cell Transcriptomics Reveal Associations Between Angiogenesis- and Programmed Cell Death-Related Transcriptional Programs and Identify EGFL7 and PROC as Candidate Biomarkers in Postmenopausal Osteoporosis.",
+      "year": 2026,
+      "journal": "Molecules (Basel, Switzerland)",
+      "publication_date": "2026-11-14"
+    },
+    {
+      "pmid": "43101298",
+      "pmcid": "PMC13809634",
+      "doi": "10.3389/fonc.2026.1948459",
+      "title": "TBRG4 promotes malignant progression in lung adenocarcinoma: an integrated multi-omics and experimental study.",
+      "year": 2026,
+      "journal": "Frontiers in oncology",
+      "publication_date": "2026-11-12"
+    },
+    {
+      "pmid": "43112334",
+      "pmcid": "PMC13843904",
+      "doi": "10.1371/journal.pgen.1012315",
+      "title": "Comprehensive analysis of aryl hydrocarbon receptor and cell proliferation-related gene signatures for prognosis in pancreatic ductal adenocarcinoma: Insights from multi-omics and Mendelian randomization.",
+      "year": 2026,
+      "journal": "PLoS genetics",
+      "publication_date": "2026-11-30"
+    },
+    {
+      "pmid": "43115544",
+      "pmcid": "PMC13817237",
+      "doi": "10.3389/fimmu.2026.1945738",
+      "title": "HIV reservoir and chronic inflammation in men with subclinical cardiovascular disease.",
+      "year": 2026,
+      "journal": "Frontiers in immunology",
+      "publication_date": "2026-11-16"
+    },
+    {
+      "pmid": "43120048",
+      "pmcid": "PMC13823772",
+      "doi": "10.1038/s41698-026-01665-x",
+      "title": "AI-assisted multi-omics and virtual screening identify the IGF2BP2-SGMS2 axis for PDAC precision immunotherapy.",
+      "year": 2026,
+      "journal": "NPJ precision oncology",
+      "publication_date": "2026-08-20"
+    },
+    {
+      "pmid": "43127375",
+      "pmcid": "PMC13832123",
+      "doi": "10.1186/s12885-026-16973-5",
+      "title": "Triaptosis-related prognostic model for lung adenocarcinoma based on transcriptomic analysis and experimental validation.",
+      "year": 2026,
+      "journal": "BMC cancer",
+      "publication_date": "2026-09-12"
+    },
+    {
+      "pmid": "43127590",
+      "pmcid": "PMC13825562",
+      "doi": "10.1186/s12943-026-02785-5",
+      "title": "Extracellular vesicle-enriched SPP1 programs MMP11⁺ fibroblast states to drive immune exclusion in lung adenocarcinoma.",
+      "year": 2026,
+      "journal": "Molecular cancer",
+      "publication_date": "2026-09-10"
+    },
+    {
+      "pmid": "43142518",
+      "pmcid": "PMC13840451",
+      "doi": "10.1007/s12032-026-03543-9",
+      "title": "Immunofluorescence staining and single-cell data reveal the role of CD83(+) dendritic cells in stage I-II lung adenocarcinoma.",
+      "year": 2026,
+      "journal": "Medical oncology (Northwood, London, England)",
+      "publication_date": "2026-12-05"
+    },
+    {
+      "pmid": "43144995",
+      "pmcid": "PMC13841648",
+      "doi": "10.1002/advs.79169",
+      "title": "Filamin C Drives Cancer Stemness and Gemcitabine Resistance via the YAP-TEAD3-MFGE8 Axis in Pancreatic Cancer.",
+      "year": 2026,
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "publication_date": "2026-12-06"
+    },
+    {
+      "pmid": "43155737",
+      "pmcid": "PMC13846274",
+      "doi": "10.1186/s40364-026-01059-y",
+      "title": "Targeting IL-17 restores NK-cell reconstitution and enhances anti-leukemia activity after allogeneic transplantation.",
+      "year": 2026,
+      "journal": "Biomarker research",
+      "publication_date": "2026-12-08"
+    }
+  ]
+}

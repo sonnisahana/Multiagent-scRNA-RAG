@@ -1,0 +1,36 @@
+﻿{
+    "snapshot_schema_version":  "1.0",
+    "benchmark_run":  "benchmarks/controlled_runs/pbmc12k_three_arm_v2_20261027T191910Z_1bee0c33",
+    "analysis_run":  "benchmarks/analysis_outputs/pbmc12k_three_arm_v2_30seed_stage6_20261027T192915Z",
+    "historical_source_identity":  "unproven; current best-available source preserved after execution",
+    "pre_preservation_head":  "ef51649f897b1dc88d446a9de1a14db1228c7347",
+    "preservation_commit":  "73a608ddbfd0923163cd570e1074704e692824ac",
+    "asset_interpretation":  {
+                                 "verified_by_checksum":  [
+                                                              "frozen benchmark files",
+                                                              "Stage 6 analysis files",
+                                                              "PBMC-12k source dataset",
+                                                              "corpus",
+                                                              "gene mapping",
+                                                              "evidence manifest",
+                                                              "FAISS index",
+                                                              "FAISS metadata",
+                                                              "current source and tests"
+                                                          ],
+                                 "environment_observed_after_execution":  [
+                                                                              "Python package freeze",
+                                                                              "Python and OS platform",
+                                                                              "NumPy BLAS/OpenMP configuration",
+                                                                              "cached embedding model contents",
+                                                                              "environment flag presence"
+                                                                          ],
+                                 "historical_relationships_not_proven":  [
+                                                                             "current source is byte-identical to executed source",
+                                                                             "observed package environment exactly matches execution environment",
+                                                                             "observed embedding cache revision built the historical FAISS index",
+                                                                             "recorded Git commit contained the untracked v2 implementation"
+                                                                         ]
+                             },
+    "copied_large_assets":  false,
+    "secrets_included":  false
+}

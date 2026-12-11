@@ -1,0 +1,6 @@
+metric,value
+ARI_vs_ground_truth,0.4347
+n_cells,700
+n_ground_truth_types,10
+target_ARI,0.75
+meets_target,False

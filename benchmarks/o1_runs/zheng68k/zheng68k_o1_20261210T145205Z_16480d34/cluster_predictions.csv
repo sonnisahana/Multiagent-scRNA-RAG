@@ -1,0 +1,40 @@
+cluster_id,n_cells,singler_lineage,marker_lineage,kb2_lineage,singler_fine,consensus_lineage,consensus_confidence
+0,7936,T cell,T cell,NK cell,Unassigned,T cell,MED
+1,4281,T cell,T cell,Monocyte,CD8+/CD45RA+ Naive Cytotoxic,T cell,MED
+2,11130,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+3,4050,Unassigned,Unassigned,Monocyte,CD4+/CD25 T Reg,Unassigned,LOW
+4,1134,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+5,1109,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+6,878,T cell,Unassigned,Monocyte,CD4+/CD45RO+ Memory,Unassigned,LOW
+7,1047,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+8,2200,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+9,3875,B cell,B cell,B cell,CD19+ B,B cell,HIGH
+10,752,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+11,560,T cell,Unassigned,T cell,CD4+/CD45RO+ Memory,T cell,MED
+12,6708,Unassigned,NK cell,NK cell,Unassigned,NK cell,MED
+13,591,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+14,742,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+15,1040,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+16,971,T cell,Unassigned,Monocyte,CD4+/CD45RO+ Memory,Unassigned,LOW
+17,496,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+18,374,B cell,Dendritic cell,B cell,Dendritic,B cell,MED
+19,1166,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+20,4450,NK cell,NK cell,NK cell,CD56+ NK,NK cell,HIGH
+21,467,T cell,Unassigned,Monocyte,CD4+/CD45RA+/CD25- Naive T,Unassigned,LOW
+22,518,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+23,237,Unassigned,Unassigned,Unassigned,Unassigned,Unassigned,LOW
+24,2867,Monocyte,Monocyte,Monocyte,Dendritic,Monocyte,HIGH
+25,484,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+26,429,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+27,472,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+28,410,T cell,Unassigned,Monocyte,CD4+/CD25 T Reg,Unassigned,LOW
+29,731,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+30,689,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+31,1425,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+32,1793,Monocyte,Dendritic cell,Dendritic cell,Unassigned,Dendritic cell,MED
+33,955,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+34,520,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+35,343,T cell,Unassigned,Unassigned,CD4+/CD45RO+ Memory,Unassigned,LOW
+36,564,T cell,T cell,B cell,CD4+/CD45RO+ Memory,T cell,MED
+37,93,B cell,B cell,Unassigned,Unassigned,B cell,MED
+38,61,Progenitor,Unassigned,NK cell,CD34+,Unassigned,LOW

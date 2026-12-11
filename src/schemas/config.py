@@ -15,7 +15,7 @@ class PipelineConfig(BaseModel):
     # dimensionality reduction
     n_pcs: int = 50
     # clustering
-    resolution: float = 0.5
+    resolution: float = 0.7
     # markers
     n_top_markers: int = 10
     # batch correction (set by the Data Router)

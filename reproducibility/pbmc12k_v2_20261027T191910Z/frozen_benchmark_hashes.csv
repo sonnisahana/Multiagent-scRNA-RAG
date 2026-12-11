@@ -1,0 +1,7 @@
+﻿"filename","size_bytes","sha256"
+"experiment_manifest.json","360717","bf8cf7f73b65a3ec58e699eab9e0b3a114a5a6d4a320e1ea20daf6f128fb3e09"
+"ground_truth_labels.csv","385709","53839e58e0b32433fe02943d6322ca9c6c232ffeb1b3edb9ed7d8a981a2f3ba9"
+"per_seed_metrics.csv","49514","8e8cb60c235a86bb3f1c521cac7245902dc56328807ae7af798fb1ff81f932d1"
+"rag_and_verifier_provenance.json","6735","c47c688ff912c955e3f18235cd3ba247775aff063002eb136d0b99b49bf72d30"
+"results.json","80097","04b60e09b5e7accd760e87107fa84433f1c26742bd64224bafd1b657ecfe1f4a"
+"verifier_audit.json","1783","cade5d031574513fa159379c55a77a650ea68f16935a29c7e0de04cac8219bbd"

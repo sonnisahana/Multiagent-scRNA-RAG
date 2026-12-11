@@ -1,0 +1,83 @@
+{
+ "run_utc": "2026-12-10T15:52:10+00:00",
+ "router_prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463",
+ "evidence_format": 2,
+ "facts_sha256": "666a7a331b61356afcff7716060349f726bc106e78e2295b1f108fdd115bc5a3",
+ "decisions": {
+  "he_blood": {
+   "use_rag": false,
+   "reason": "Although multiple papers report resolutions, they vary significantly and the samples are not consistently comparable to healthy donor PBMCs, so the default resolution should be used.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "PBMC",
+     "species": "human",
+     "sample": "peripheral blood cells from a healthy adult organ donor (He et al. adult human cell atlas)",
+     "platform": "10x Chromium 3'",
+     "n_cells": 1407
+    },
+    "n_papers": 4,
+    "evidence_format": 2,
+    "values": [
+     0.8,
+     2.0,
+     0.1,
+     1.0
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "lawlor": {
+   "use_rag": false,
+   "reason": "The provided papers all focus on pancreatic *ductal adenocarcinoma* (cancer) while this dataset uses pancreatic *islet* cells from donors with and without diabetes, making the published resolutions unsuitable for this dataset.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "pancreas",
+     "species": "human",
+     "sample": "pancreatic islet cells from non-diabetic and type 2 diabetic organ donors",
+     "platform": "Fluidigm C1 (full-length)",
+     "n_cells": 617
+    },
+    "n_papers": 4,
+    "evidence_format": 2,
+    "values": [
+     0.05,
+     0.8,
+     0.6,
+     1.2
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  },
+  "segerstolpe": {
+   "use_rag": false,
+   "reason": "The provided papers all focus on pancreatic ductal adenocarcinoma (PDAC), a cancerous tissue state, while this dataset comprises healthy and type 2 diabetic islet cells, making the published resolutions unsuitable for this analysis.",
+   "decided_by": "gemma3:27b",
+   "facts": {
+    "dataset": {
+     "tissue": "pancreas",
+     "species": "human",
+     "sample": "pancreatic islet cells from healthy and type 2 diabetic organ donors",
+     "platform": "Smart-seq2",
+     "n_cells": 2127
+    },
+    "n_papers": 4,
+    "evidence_format": 2,
+    "values": [
+     0.05,
+     0.8,
+     0.6,
+     1.2
+    ],
+    "prompt_sha256": "2449ee550410700c927bf39a7e22a3ae598b9f33f74d75ecab5e4ab5fe0c8463"
+   },
+   "failure": null,
+   "rule_would_use_rag": true
+  }
+ }
+}

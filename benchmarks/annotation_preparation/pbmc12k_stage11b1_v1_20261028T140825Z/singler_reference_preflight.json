@@ -1,0 +1,41 @@
+{
+  "status": "locally_available_not_prediction_validated",
+  "reference_function": "celldex::HumanPrimaryCellAtlasData()",
+  "resolved_reference": "celldex/hpca/2024-02-26",
+  "cache_root": "C:/Users/admin/AppData/Local/ArtifactDB/gypsum/Cache",
+  "cache_complete_marker_present": true,
+  "payload": {
+    "dimensions_genes_by_samples": [19363, 713],
+    "assays": ["logcounts"],
+    "species": "Homo sapiens",
+    "taxonomy_id": "9606",
+    "gene_namespace": "HGNC-style gene symbols",
+    "main_label_count": 36,
+    "fine_label_count": 157,
+    "main_labels": ["Astrocyte", "B_cell", "BM", "BM & Prog.", "Chondrocytes", "CMP", "DC", "Embryonic_stem_cells", "Endothelial_cells", "Epithelial_cells", "Erythroblast", "Fibroblasts", "Gametocytes", "GMP", "Hepatocytes", "HSC_-G-CSF", "HSC_CD34+", "iPS_cells", "Keratinocytes", "Macrophage", "MEP", "Monocyte", "MSC", "Myelocyte", "Neuroepithelial_cell", "Neurons", "Neutrophils", "NK_cell", "Osteoblasts", "Platelets", "Pre-B_cell_CD34-", "Pro-B_cell_CD34+", "Pro-Myelocyte", "Smooth_muscle_cells", "T_cells", "Tissue_stem_cells"]
+  },
+  "pbmc12k_gene_overlap": {
+    "pbmc12k_symbols": 3346,
+    "reference_symbols": 19363,
+    "overlap": 3256,
+    "percent_of_pbmc12k": 97.310221,
+    "pbmc12k_gene_list_sha256": "30ee928160891f7d16360d044350e064a8bb630180b5d4d9eaa9675b1c62548c"
+  },
+  "software": {
+    "R": "4.6.1",
+    "rpy2": "3.6.7",
+    "SingleR": "2.14.0",
+    "celldex": "1.22.0",
+    "ExperimentHub": "3.2.0",
+    "gypsum": "1.8.0"
+  },
+  "package_metadata": {
+    "source_version": "hpca.rda",
+    "source_url": "https://github.com/dviraran/SingleR/tree/master/data",
+    "celldex_metadata_sha256": "64f18062c0034ecf4e7ca22561db9e092e122f29e725b0ae89219ab089f12531",
+    "celldex_label_mapping_sha256": "0389916d42e4cedbadc81fe8b2577f4cc29fff8aa41cddbc2a03ed57e3fc6ce9"
+  },
+  "prediction_executed": false,
+  "network_download_performed": false,
+  "readiness": "Reference payload is locally available and integrity-ledgered. Stage 11B-2 still needs an offline load test under the benchmark runner, explicit label mapping validation, and a memory preflight before SingleR predictions."
+}

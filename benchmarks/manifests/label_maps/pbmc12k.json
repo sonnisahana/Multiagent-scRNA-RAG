@@ -1,0 +1,74 @@
+{
+ "dataset_id": "pbmc12k",
+ "label_key": "str_labels",
+ "written": "2026-12-10",
+ "status": "copied unchanged from the existing frozen annotation protocol",
+ "source": {
+  "path": "benchmarks/annotation_preparation/pbmc12k_stage11b1_v1_20261028T140825Z/protocol.json",
+  "sha256": "546cd507b09118549703f25315aec79f2a3e281fbb68e08c8a37573b53d8c0cc"
+ },
+ "lineage": {
+  "labels": [
+   "B cell",
+   "Dendritic cell",
+   "Monocyte",
+   "NK cell",
+   "Megakaryocyte/Platelet",
+   "T cell",
+   "Other"
+  ],
+  "truth_mapping": {
+   "B cells": "B cell",
+   "CD14+ Monocytes": "Monocyte",
+   "CD4 T cells": "T cell",
+   "CD8 T cells": "T cell",
+   "Dendritic Cells": "Dendritic cell",
+   "FCGR3A+ Monocytes": "Monocyte",
+   "Megakaryocytes": "Megakaryocyte/Platelet",
+   "NK cells": "NK cell",
+   "Other": "Other"
+  },
+  "singler_label_main_mapping": {
+   "B_cell": "B cell",
+   "B cells": "B cell",
+   "DC": "Dendritic cell",
+   "Dendritic cells": "Dendritic cell",
+   "Monocyte": "Monocyte",
+   "Monocytes": "Monocyte",
+   "NK_cell": "NK cell",
+   "NK cells": "NK cell",
+   "Platelets": "Megakaryocyte/Platelet",
+   "T_cells": "T cell",
+   "T cells": "T cell"
+  },
+  "unmapped_reference_label_policy": "Unassigned; mapping may not be expanded after viewing PBMC-12k evaluation performance"
+ },
+ "fine": {
+  "labels": [
+   "B cells",
+   "CD14+ Monocytes",
+   "CD4 T cells",
+   "CD8 T cells",
+   "Dendritic Cells",
+   "FCGR3A+ Monocytes",
+   "Megakaryocytes",
+   "NK cells",
+   "Other"
+  ],
+  "prediction_mapping": {
+   "B cell": "B cells",
+   "B cells": "B cells",
+   "CD14 Monocyte": "CD14+ Monocytes",
+   "CD4 T cell": "CD4 T cells",
+   "CD8 T cell": "CD8 T cells",
+   "Dendritic cell": "Dendritic Cells",
+   "FCGR3A Monocyte": "FCGR3A+ Monocytes",
+   "Megakaryocyte": "Megakaryocytes",
+   "Platelet": "Megakaryocytes",
+   "NK cell": "NK cells",
+   "Other": "Other"
+  },
+  "unmapped_prediction_policy": "Unassigned; never silently mapped to Other",
+  "singler_label_main_eligibility": "Only labels that distinguish a fine class may enter fine-taxonomy scoring; coarse T-cell or monocyte labels are Unassigned"
+ }
+}

@@ -1,0 +1,13 @@
+cluster_id,majority_truth,purity,prediction
+0,CD4 T cells,0.9267049075844487,Unassigned
+1,CD4 T cells,0.9919931369745496,Unassigned
+2,CD14+ Monocytes,0.9359626802374894,Unassigned
+3,CD8 T cells,0.9339957416607523,Unassigned
+4,B cells,0.9377182770663562,Unassigned
+6,Dendritic Cells,0.9867986798679867,Unassigned
+7,FCGR3A+ Monocytes,0.98125,Unassigned
+5,NK cells,0.9544468546637744,Unassigned
+8,Dendritic Cells,0.9285714285714286,Unassigned
+9,Other,0.9726027397260274,Unassigned
+10,Other,0.6538461538461539,Unassigned
+11,Megakaryocytes,1.0,Unassigned

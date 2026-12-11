@@ -1,0 +1,20 @@
+{
+  "snapshot_schema_version": "1.0",
+  "authority_id": "ncbi-pubmed-stage9b-20261028",
+  "authority": "NCBI PubMed",
+  "source_reference": "../stage9b/original_sources/pubmed_candidates.xml",
+  "source_sha256": "75d640a7afc1ee6bda85e4ce9e10a58ba9194f379bb89dbf83a8ae4e23f6ad10",
+  "source_record_locator": "PubmedArticle/MedlineCitation[PMID='36697445']",
+  "acquisition_manifest": "../stage9b/acquisition_manifest.json",
+  "records": [
+    {
+      "pmid": "36697445",
+      "pmcid": "PMC9876931",
+      "doi": "10.1038/s41467-023-36016-y",
+      "title": "Decision level integration of unimodal and multimodal single cell data with scTriangulate.",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "publication_date": "2023-01-25"
+    }
+  ]
+}

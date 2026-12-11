@@ -1,0 +1,55 @@
+{
+  "source": "data\\kb\\corpus.jsonl",
+  "source_sha256": "7423930360f211639acb4984b50e3159b1ce58f10523bfb98d62bd617bb51274",
+  "output": "data\\kb\\corpus_clean.v1.jsonl",
+  "output_sha256": "b503d813fa23a6484f76d06fffef6b22c8913e67b597f4b5d07db405bc638772",
+  "raw_records": 240,
+  "unique_papers": 226,
+  "with_pmid": 218,
+  "with_doi": 226,
+  "with_year": 226,
+  "with_methods": 174,
+  "abstract_only": 50,
+  "primary_tissue_counts": {
+    "other": 56,
+    "PBMC": 21,
+    "tumor": 46,
+    "general": 57,
+    "lung": 43,
+    "bone_marrow": 1,
+    "pancreas": 2
+  },
+  "tissue_reassigned_from_query": {
+    "PBMC->other": 22,
+    "PBMC->tumor": 15,
+    "PBMC->general": 1,
+    "PBMC->lung": 1,
+    "PBMC->bone_marrow": 1,
+    "lung->other": 10,
+    "lung->pancreas": 1,
+    "lung->tumor": 4,
+    "lung->PBMC": 1,
+    "tumor->other": 24,
+    "tumor->lung": 1,
+    "tumor->pancreas": 1
+  },
+  "methods_words_total": 387270,
+  "scrnaseq_papers": 80,
+  "scrnaseq_by_tissue": {
+    "PBMC": 13,
+    "other": 19,
+    "tumor": 25,
+    "bone_marrow": 1,
+    "lung": 12,
+    "pancreas": 2,
+    "general": 8
+  },
+  "scrnaseq_stating_resolution_by_tissue": {
+    "PBMC": 5,
+    "other": 9,
+    "tumor": 8,
+    "lung": 5,
+    "pancreas": 1,
+    "general": 1
+  }
+}

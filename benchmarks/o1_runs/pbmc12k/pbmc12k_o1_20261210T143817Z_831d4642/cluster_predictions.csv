@@ -1,0 +1,13 @@
+cluster_id,n_cells,singler_lineage,singler_fine,marker_lineage,marker_fine,kb2_lineage,consensus_lineage,consensus_confidence
+0,1569,T cell,Unassigned,T cell,CD4 T cells,T cell,T cell,HIGH
+1,3497,T cell,Unassigned,Unassigned,Unassigned,Megakaryocyte/Platelet,Unassigned,LOW
+2,2358,Monocyte,Unassigned,Monocyte,CD14+ Monocytes,Monocyte,Monocyte,HIGH
+3,1409,T cell,Unassigned,T cell,CD4 T cells,NK cell,T cell,MED
+4,1718,B cell,B cells,B cell,B cells,B cell,B cell,HIGH
+5,461,NK cell,NK cells,NK cell,NK cells,NK cell,NK cell,HIGH
+6,303,Monocyte,Unassigned,Dendritic cell,Dendritic Cells,B cell,Unassigned,LOW
+7,320,Monocyte,Unassigned,Unassigned,Unassigned,Dendritic cell,Unassigned,LOW
+8,28,Unassigned,Unassigned,Dendritic cell,Dendritic Cells,B cell,Unassigned,LOW
+9,146,Unassigned,Unassigned,Monocyte,CD14+ Monocytes,Dendritic cell,Unassigned,LOW
+10,156,Unassigned,Unassigned,Unassigned,Unassigned,NK cell,Unassigned,LOW
+11,25,Unassigned,Unassigned,Unassigned,Unassigned,NK cell,Unassigned,LOW

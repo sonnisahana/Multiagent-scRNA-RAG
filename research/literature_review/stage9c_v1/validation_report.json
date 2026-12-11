@@ -1,0 +1,59 @@
+{
+  "stage": "9C",
+  "version": "1.0",
+  "status": "pass",
+  "claim": {
+    "parameter": "n_pcs",
+    "value": 50,
+    "scope": "reported_use",
+    "tissue": "PBMC",
+    "method": "scanpy_leiden",
+    "evidence_id": "pmc9876931-pbmc-n-pcs-50-reported-use",
+    "supports_optimality": false,
+    "supports_resolution_0_8": false
+  },
+  "publication": {
+    "pmid": "36697445",
+    "pmcid": "PMC9876931",
+    "doi": "10.1038/s41467-023-36016-y",
+    "title": "Decision level integration of unimodal and multimodal single cell data with scTriangulate.",
+    "journal": "Nature Communications",
+    "publication_date": "2023-01-25"
+  },
+  "integrity": {
+    "pubmed_source_sha256": "75d640a7afc1ee6bda85e4ce9e10a58ba9194f379bb89dbf83a8ae4e23f6ad10",
+    "pmc_source_sha256": "bfe305c9ac6e2284370b05d7209d9a117b427d3794e0d1c0165350a4bdf383f8",
+    "bibliography_snapshot_sha256": "acd6640c748a3d3e17261970f0389d71b22b2a8af30c49207b042fbad0859887",
+    "passage_sha256": "ebc508599575fc3c0c6abd7bb608dcff8975e5460b4be41e0241e0108a8c59d8",
+    "passage_start_byte": 137076,
+    "passage_end_byte": 138206,
+    "existing_conflicted_record_semantically_unchanged": true
+  },
+  "verification": {
+    "positive_outcome": "verified_support",
+    "negative_controls": [
+      "missing independent trust pin",
+      "identifier mismatch",
+      "bibliographic snapshot tampering",
+      "source document tampering",
+      "passage tampering",
+      "passage location tampering",
+      "wrong tissue",
+      "wrong numeric value",
+      "conflicted resolution-0.8 record"
+    ]
+  },
+  "tests": [
+    {
+      "command": ".\\venv\\Scripts\\python.exe -m pytest tests/rag/test_real_publication_evidence.py -q --basetemp .pytest_stage9c_real",
+      "result": "11 passed, 1 warning",
+      "duration_seconds": 51.37
+    },
+    {
+      "command": ".\\venv\\Scripts\\python.exe -m pytest tests/rag/test_real_publication_evidence.py tests/agents -q --basetemp .pytest_stage9c_full",
+      "result": "70 passed, 5 warnings",
+      "duration_seconds": 81.30
+    }
+  ],
+  "scientific_interpretation": "The verifier authenticated publication identity and exact passage integrity and accepted that the paper reported using 50 PCs in the stated PBMC workflow. This is not evidence that 50 PCs is optimal, does not support resolution 0.8, and does not demonstrate improved clustering or verified-RAG benefit."
+}

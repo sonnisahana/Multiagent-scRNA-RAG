@@ -1,0 +1,67 @@
+{
+  "dataset_id": "ts_bone_marrow",
+  "display_name": "Tabula Sapiens - Bone Marrow (10x 3' v3 cells)",
+  "canonical_source_path": "data/raw/tabula_sapiens/ts_bone_marrow_10x.h5ad",
+  "produced_by": "scripts/get_tabula_sapiens.py",
+  "sha256": "32b74d93a1e8851138f2296764939a2d7aabc9eae06612cc05fd1c219abaf30e",
+  "provenance_file": "data/raw/tabula_sapiens/ts_bone_marrow_10x.provenance.json",
+  "source": {
+    "source_url": "https://datasets.cellxgene.cziscience.com/4aedb645-7487-4ab0-ad95-ee4db1b8eccd.h5ad",
+    "source_sha256": "04a3e91e404bf2f2bd6310cb6176e1ce80140f8de716e116274c2228b0c18619",
+    "dataset_version_id": "4aedb645-7487-4ab0-ad95-ee4db1b8eccd",
+    "collection_doi": "10.1126/science.abl4896"
+  },
+  "filter": "assay == \"10x 3' v3\"",
+  "expected_shape": [
+    17941,
+    60606
+  ],
+  "tissue_query": "bone_marrow",
+  "label_column": "cell_type",
+  "ground_truth_columns": [
+    "cell_type"
+  ],
+  "expected_label_counts": {
+    "neutrophil": 8035,
+    "CD4-positive, alpha-beta T cell": 1504,
+    "CD8-positive, alpha-beta T cell": 1310,
+    "hematopoietic precursor cell": 1310,
+    "B cell": 1100,
+    "monocyte": 1022,
+    "natural killer cell": 627,
+    "plasma cell": 538,
+    "granulocyte": 471,
+    "erythroid progenitor cell": 373,
+    "common myeloid progenitor": 368,
+    "hematopoietic stem cell": 278,
+    "erythrocyte": 226,
+    "classical monocyte": 208,
+    "intermediate monocyte": 171,
+    "macrophage": 130,
+    "T cell": 94,
+    "myeloid dendritic cell": 71,
+    "mature NK T cell": 35,
+    "non-classical monocyte": 29,
+    "basophil": 23,
+    "regulatory T cell": 7,
+    "fibroblast": 6,
+    "plasmacytoid dendritic cell": 3,
+    "endothelial cell": 2
+  },
+  "label_provenance_note": "Curated CELLxGENE cell_type labels (Cell Ontology) from the Tabula Sapiens Consortium; only 10x 3' v3 cells kept (one platform, Harmony off per PROTOCOL.md); counts from .raw.",
+  "donors": [
+    "TSP14",
+    "TSP2",
+    "TSP21",
+    "TSP25",
+    "TSP27"
+  ],
+  "raw_counts": true,
+  "counts_note": null,
+  "expected_mitochondrial_gene_count": 37,
+  "mitochondrial_qc": {
+    "available": true,
+    "reason": "37 MT- genes in the matrix."
+  },
+  "protocol_use": "O2 clustering (PROTOCOL.md section 2.2)."
+}

@@ -1,0 +1,442 @@
+{
+ "dataset_id": "pbmc12k",
+ "partition": "A0 baseline: Leiden 0.7, seed 0, Gate 3 graph",
+ "n_clusters": 12,
+ "load": {
+  "source": "data/raw/zheng68k/zheng68k_full.h5ad",
+  "label_key": "str_labels",
+  "qc": {
+   "apply": false,
+   "mt": false,
+   "reason": "not raw counts (or prepared): QC skipped as in the frozen harness"
+  }
+ },
+ "preprocessing": {
+  "cells_in": 11990,
+  "cells_after_qc": 11990,
+  "genes_used": 2000
+ },
+ "metrics": {
+  "singler_lineage": {
+   "n_cells": 11990,
+   "all_cell_accuracy": 0.9203502919099249,
+   "annotation_ari": 0.9417789094244824,
+   "macro_f1": 0.5485011923209057,
+   "weighted_f1": 0.899511251657584,
+   "balanced_accuracy": 0.5638587791053158,
+   "prediction_coverage": 0.9703919933277732,
+   "unassigned_rate": 0.029608006672226857,
+   "accuracy_among_assigned": 0.9484314568113451,
+   "taxonomy_eligibility": 1.0,
+   "supported_true_classes": {
+    "n_cells": 11990,
+    "fraction": 1.0,
+    "accuracy": 0.9203502919099249,
+    "coverage": 0.9703919933277732,
+    "accuracy_among_assigned": 0.9484314568113451
+   },
+   "unsupported_true_classes": {
+    "n_cells": 0,
+    "fraction": 0.0,
+    "false_assignment_rate": null,
+    "unassigned_rate": null,
+    "predicted_label_distribution": {}
+   },
+   "cluster_level_accuracy": 0.5833333333333334,
+   "clusters": 12,
+   "clusters_correct": 7,
+   "wilson95": [
+    0.32,
+    0.807
+   ],
+   "accuracy_ci95": [
+    0.792,
+    0.97
+   ],
+   "ari_ci95": [
+    0.788,
+    0.974
+   ],
+   "per_class_f1": {
+    "B cell": 0.965,
+    "Dendritic cell": 0.0,
+    "Monocyte": 0.922,
+    "NK cell": 0.959,
+    "Megakaryocyte/Platelet": 0.0,
+    "T cell": 0.994,
+    "Other": 0.0
+   }
+  },
+  "marker_lineage": {
+   "n_cells": 11990,
+   "all_cell_accuracy": 0.6303586321934945,
+   "annotation_ari": 0.5426975564598091,
+   "macro_f1": 0.6286138396429807,
+   "weighted_f1": 0.7195138740129117,
+   "balanced_accuracy": 0.6059244846459629,
+   "prediction_coverage": 0.6665554628857381,
+   "unassigned_rate": 0.33344453711426186,
+   "accuracy_among_assigned": 0.9456956956956957,
+   "taxonomy_eligibility": 1.0,
+   "supported_true_classes": {
+    "n_cells": 11990,
+    "fraction": 1.0,
+    "accuracy": 0.6303586321934945,
+    "coverage": 0.6665554628857381,
+    "accuracy_among_assigned": 0.9456956956956957
+   },
+   "unsupported_true_classes": {
+    "n_cells": 0,
+    "fraction": 0.0,
+    "false_assignment_rate": null,
+    "unassigned_rate": null,
+    "predicted_label_distribution": {}
+   },
+   "cluster_level_accuracy": 0.5833333333333334,
+   "clusters": 12,
+   "clusters_correct": 7,
+   "wilson95": [
+    0.32,
+    0.807
+   ],
+   "accuracy_ci95": [
+    0.244,
+    0.942
+   ],
+   "ari_ci95": [
+    0.245,
+    0.954
+   ],
+   "per_class_f1": {
+    "B cell": 0.965,
+    "Dendritic cell": 0.97,
+    "Monocyte": 0.883,
+    "NK cell": 0.959,
+    "Megakaryocyte/Platelet": 0.0,
+    "T cell": 0.624,
+    "Other": 0.0
+   }
+  },
+  "kb2_lineage": {
+   "n_cells": 11990,
+   "all_cell_accuracy": 0.4892410341951626,
+   "annotation_ari": 0.47967536963717683,
+   "macro_f1": 0.36298566666595267,
+   "weighted_f1": 0.5365514151207633,
+   "balanced_accuracy": 0.44658631011398287,
+   "prediction_coverage": 1.0,
+   "unassigned_rate": 0.0,
+   "accuracy_among_assigned": 0.4892410341951626,
+   "taxonomy_eligibility": 1.0,
+   "supported_true_classes": {
+    "n_cells": 11990,
+    "fraction": 1.0,
+    "accuracy": 0.4892410341951626,
+    "coverage": 1.0,
+    "accuracy_among_assigned": 0.4892410341951626
+   },
+   "unsupported_true_classes": {
+    "n_cells": 0,
+    "fraction": 0.0,
+    "false_assignment_rate": null,
+    "unassigned_rate": null,
+    "predicted_label_distribution": {}
+   },
+   "cluster_level_accuracy": 0.3333333333333333,
+   "clusters": 12,
+   "clusters_correct": 4,
+   "wilson95": [
+    0.138,
+    0.609
+   ],
+   "accuracy_ci95": [
+    0.122,
+    0.877
+   ],
+   "ari_ci95": [
+    0.234,
+    0.942
+   ],
+   "per_class_f1": {
+    "B cell": 0.878,
+    "Dendritic cell": 0.002,
+    "Monocyte": 0.908,
+    "NK cell": 0.363,
+    "Megakaryocyte/Platelet": 0.001,
+    "T cell": 0.388,
+    "Other": 0.0
+   }
+  },
+  "consensus_lineage": {
+   "n_cells": 11990,
+   "all_cell_accuracy": 0.6030025020850709,
+   "annotation_ari": 0.4973651584430798,
+   "macro_f1": 0.4935773986503705,
+   "weighted_f1": 0.6974368569113133,
+   "balanced_accuracy": 0.46880080497712573,
+   "prediction_coverage": 0.6267723102585487,
+   "unassigned_rate": 0.3732276897414512,
+   "accuracy_among_assigned": 0.9620758483033932,
+   "taxonomy_eligibility": 1.0,
+   "supported_true_classes": {
+    "n_cells": 11990,
+    "fraction": 1.0,
+    "accuracy": 0.6030025020850709,
+    "coverage": 0.6267723102585487,
+    "accuracy_among_assigned": 0.9620758483033932
+   },
+   "unsupported_true_classes": {
+    "n_cells": 0,
+    "fraction": 0.0,
+    "false_assignment_rate": null,
+    "unassigned_rate": null,
+    "predicted_label_distribution": {}
+   },
+   "cluster_level_accuracy": 0.4166666666666667,
+   "clusters": 12,
+   "clusters_correct": 5,
+   "wilson95": [
+    0.193,
+    0.68
+   ],
+   "accuracy_ci95": [
+    0.208,
+    0.922
+   ],
+   "ari_ci95": [
+    0.087,
+    0.944
+   ],
+   "per_class_f1": {
+    "B cell": 0.965,
+    "Dendritic cell": 0.0,
+    "Monocyte": 0.908,
+    "NK cell": 0.959,
+    "Megakaryocyte/Platelet": 0.0,
+    "T cell": 0.624,
+    "Other": 0.0
+   }
+  },
+  "consensus_by_confidence": {
+   "HIGH": {
+    "cells": 6106,
+    "accuracy": 0.9575827055355388
+   },
+   "MED": {
+    "cells": 1409,
+    "accuracy": 0.9815471965933286
+   },
+   "LOW": {
+    "cells": 4475,
+    "accuracy": 0.0
+   }
+  },
+  "singler_fine": {
+   "n_cells": 11990,
+   "all_cell_accuracy": 0.17105921601334445,
+   "annotation_ari": 0.2487069815601857,
+   "macro_f1": 0.2137294703579079,
+   "weighted_f1": 0.166996017480189,
+   "balanced_accuracy": 0.21740353820127362,
+   "prediction_coverage": 0.1817347789824854,
+   "unassigned_rate": 0.8182652210175146,
+   "accuracy_among_assigned": 0.9412574575493345,
+   "taxonomy_eligibility": 1.0,
+   "supported_true_classes": {
+    "n_cells": 11990,
+    "fraction": 1.0,
+    "accuracy": 0.17105921601334445,
+    "coverage": 0.1817347789824854,
+    "accuracy_among_assigned": 0.9412574575493345
+   },
+   "unsupported_true_classes": {
+    "n_cells": 0,
+    "fraction": 0.0,
+    "false_assignment_rate": null,
+    "unassigned_rate": null,
+    "predicted_label_distribution": {}
+   },
+   "cluster_level_accuracy": 0.16666666666666666,
+   "clusters": 12,
+   "clusters_correct": 2,
+   "wilson95": [
+    0.047,
+    0.448
+   ],
+   "accuracy_ci95": [
+    0.0,
+    0.557
+   ],
+   "ari_ci95": [
+    0.0,
+    0.773
+   ],
+   "per_class_f1": {
+    "B cells": 0.965,
+    "CD14+ Monocytes": 0.0,
+    "CD4 T cells": 0.0,
+    "CD8 T cells": 0.0,
+    "Dendritic Cells": 0.0,
+    "FCGR3A+ Monocytes": 0.0,
+    "Megakaryocytes": 0.0,
+    "NK cells": 0.959,
+    "Other": 0.0
+   }
+  },
+  "marker_fine": {
+   "n_cells": 11990,
+   "all_cell_accuracy": 0.509257714762302,
+   "annotation_ari": 0.6009275729577866,
+   "macro_f1": 0.4676716616221675,
+   "weighted_f1": 0.5268347932037315,
+   "balanced_accuracy": 0.4679660934655745,
+   "prediction_coverage": 0.6665554628857381,
+   "unassigned_rate": 0.33344453711426186,
+   "accuracy_among_assigned": 0.764014014014014,
+   "taxonomy_eligibility": 1.0,
+   "supported_true_classes": {
+    "n_cells": 11990,
+    "fraction": 1.0,
+    "accuracy": 0.509257714762302,
+    "coverage": 0.6665554628857381,
+    "accuracy_among_assigned": 0.764014014014014
+   },
+   "unsupported_true_classes": {
+    "n_cells": 0,
+    "fraction": 0.0,
+    "false_assignment_rate": null,
+    "unassigned_rate": null,
+    "predicted_label_distribution": {}
+   },
+   "cluster_level_accuracy": 0.5,
+   "clusters": 12,
+   "clusters_correct": 6,
+   "wilson95": [
+    0.254,
+    0.746
+   ],
+   "accuracy_ci95": [
+    0.158,
+    0.892
+   ],
+   "ari_ci95": [
+    0.322,
+    0.915
+   ],
+   "per_class_f1": {
+    "B cells": 0.965,
+    "CD14+ Monocytes": 0.934,
+    "CD4 T cells": 0.381,
+    "CD8 T cells": 0.0,
+    "Dendritic Cells": 0.97,
+    "FCGR3A+ Monocytes": 0.0,
+    "Megakaryocytes": 0.0,
+    "NK cells": 0.959,
+    "Other": 0.0
+   }
+  }
+ },
+ "raw_calls": {
+  "singler_hpca_main": {
+   "0": {
+    "raw": "T_cells",
+    "pruned": "T_cells",
+    "delta_next": 0.0971041009309245
+   },
+   "1": {
+    "raw": "T_cells",
+    "pruned": "T_cells",
+    "delta_next": 0.119971163626729
+   },
+   "2": {
+    "raw": "Monocyte",
+    "pruned": "Monocyte",
+    "delta_next": 0.381488365791999
+   },
+   "3": {
+    "raw": "T_cells",
+    "pruned": "T_cells",
+    "delta_next": 0.181306650893362
+   },
+   "4": {
+    "raw": "B_cell",
+    "pruned": "B_cell",
+    "delta_next": 0.116730327539625
+   },
+   "5": {
+    "raw": "NK_cell",
+    "pruned": "NK_cell",
+    "delta_next": 0.0842750856716502
+   },
+   "6": {
+    "raw": "Monocyte",
+    "pruned": "Monocyte",
+    "delta_next": 0.249940550120089
+   },
+   "7": {
+    "raw": "Monocyte",
+    "pruned": "Monocyte",
+    "delta_next": 0.0741341991337595
+   },
+   "8": {
+    "raw": "GMP",
+    "pruned": "GMP",
+    "delta_next": 0.0100791001073379
+   },
+   "9": {
+    "raw": "Pre-B_cell_CD34-",
+    "pruned": "Pre-B_cell_CD34-",
+    "delta_next": 0.183172988725762
+   },
+   "10": {
+    "raw": "Pre-B_cell_CD34-",
+    "pruned": "Pre-B_cell_CD34-",
+    "delta_next": 0.0611821778127991
+   },
+   "11": {
+    "raw": "CMP",
+    "pruned": "CMP",
+    "delta_next": 0.33228523001696
+   }
+  },
+  "marker": {
+   "0": "CD4 T cell",
+   "1": "Unknown",
+   "10": "Unknown",
+   "11": "Unknown",
+   "2": "CD14 Monocyte",
+   "3": "CD4 T cell",
+   "4": "B cell",
+   "5": "NK cell",
+   "6": "Dendritic cell",
+   "7": "Unknown",
+   "8": "Dendritic cell",
+   "9": "CD14 Monocyte"
+  },
+  "kb2": {
+   "0": "CD4 T cell",
+   "1": "Platelet",
+   "10": "NK cell",
+   "11": "NK cell",
+   "2": "CD14 Monocyte",
+   "3": "NK cell",
+   "4": "B cell",
+   "5": "NK cell",
+   "6": "B cell",
+   "7": "Dendritic cell",
+   "8": "B cell",
+   "9": "Dendritic cell"
+  }
+ },
+ "label_map_sha256": "0963ec19ade321765eac1a87600e57b2546c5a5156cfee7b086ead4109208434",
+ "provenance": {
+  "git_commit": "e70dbdab1dfc3fb3bb9c79bf5bcb4ab34134acb9",
+  "gate2_lock_sha256": "1ddbb6073d798eccf55227f6c668a0468095653c80202f70d9f876a4a3e7ae33",
+  "run_utc": "20261210T143817Z",
+  "bootstrap": {
+   "resamples": 1000,
+   "seed": 0,
+   "unit": "cluster"
+  }
+ }
+}

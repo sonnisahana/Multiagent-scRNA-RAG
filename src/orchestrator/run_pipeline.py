@@ -5,9 +5,11 @@ from src.schemas.state import PipelineState
 from src.orchestrator.graph import build_graph
 
 
-def run_pipeline(input_path: str, tissue: str = "general", disease: str = "") -> PipelineState:
+def run_pipeline(input_path: str, tissue: str = "general", disease: str = "",
+                 dataset_context: dict | None = None) -> PipelineState:
     graph = build_graph()
-    initial = PipelineState(input_path=input_path, tissue=tissue, disease=disease)
+    initial = PipelineState(input_path=input_path, tissue=tissue, disease=disease,
+                            dataset_context=dict(dataset_context or {}))
     final = graph.invoke(initial)
 
     # FR-26: persist audit trail to disk

@@ -17,6 +17,8 @@ _CANON = {
     "Dendritic cell": "Dendritic cell", "DC": "Dendritic cell",
     # Platelet
     "Platelet": "Platelet", "Platelets": "Platelet",
+    # SingleR HPCA labels (underscores replaced by spaces in method_singler)
+    "T cells": "T cell", "B cell": "B cell", "NK cell": "NK cell", "Monocyte": "Monocyte",
 }
 
 

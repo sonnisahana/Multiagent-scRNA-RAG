@@ -1,0 +1,45 @@
+{
+ "dataset_id": "he_blood",
+ "display_name": "He et al. 2020 organ atlas - Blood (healthy adult)",
+ "doi": "10.1186/s13059-020-02210-0",
+ "role": "held-out (exploratory)",
+ "canonical_source_path": "data/raw/heldout/he_blood/he_blood.h5ad",
+ "sha256": "f55be6eb2c0eb109d4f3eddf7386ea057187d648b6089c2c6c24416d3b21eb97",
+ "tissue_query": "PBMC",
+ "label_column": "label",
+ "raw_counts": true,
+ "mitochondrial_qc": {
+  "available": true,
+  "reason": "13 MT- genes in the matrix."
+ },
+ "expected_shape": [
+  1407,
+  14552
+ ],
+ "cells_in_source": 1407,
+ "expected_label_counts": {
+  "CD4 T Cell IL7R_high Blood": 395,
+  "CD4 T Cell LTB_high Blood": 369,
+  "CD8 T Cell RP11-291B21.2_high Blood": 203,
+  "B Cell HLA-DRA_high Blood": 109,
+  "NK/T Cell Blood": 91,
+  "Myeloid Blood": 88,
+  "B Cell TCL1A_high Blood": 84,
+  "Plasma Cell IGKV1-27_high Blood": 34,
+  "Plasma Cell JCHAIN_high Blood": 34
+ },
+ "source": {
+  "export_info": [
+   "scRNAseq 2.26.0",
+   "R R version 4.6.1 (2026-06-24 ucrt)",
+   "dim 14552 x 1407",
+   "label_column Cell_type_in_each_tissue"
+  ],
+  "source_files_sha256": {
+   "cells.csv": "cefe7efb9ccc4d87ac00b6bf951d8bad3a9be95268f6da5af60a23ca0cc8e5a3",
+   "export_info.txt": "b5509db46cdc196f39557956b7ec285e917a8307da452c50b976dd9f5a1cd348",
+   "genes.csv": "7dc6176085d73add66aa798e73a69cf54046be5342e9137606da2685cb38fd49",
+   "matrix.mtx": "673aa78f00a1409c4981001f6b6c5daa700e5a0e87b0b91f38f2ac00f04d4cc8"
+  }
+ }
+}

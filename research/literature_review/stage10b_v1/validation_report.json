@@ -1,0 +1,47 @@
+{
+  "stage": "10B",
+  "version": "1.0",
+  "status": "pass",
+  "architecture": {
+    "reviewed_retrieval": "deterministic evidence-manifest lookup",
+    "untrusted_discovery": "existing FAISS index, unchanged and separately labeled",
+    "authentication": "EvidenceValidator full bibliography, trust-pin, source, passage, value, tissue, and context checks",
+    "promotion_policy": "reported_use is authenticated but never changes trusted configuration"
+  },
+  "automatic_operational_check": {
+    "parameter_agent_invoked": true,
+    "verifier_agent_invoked": true,
+    "manual_claim_construction": false,
+    "evidence_id": "pmc9876931-pbmc-n-pcs-50-reported-use",
+    "pmid": "36697445",
+    "pmcid": "PMC9876931",
+    "parameter": "n_pcs",
+    "reported_value": 50,
+    "claim_scope": "reported_use",
+    "retrieval_source": "reviewed_evidence_manifest",
+    "verification_outcome": "verified_reported_use",
+    "trusted_n_pcs_before": 30,
+    "trusted_n_pcs_after": 30
+  },
+  "tests": [
+    {
+      "command": ".\\venv\\Scripts\\python.exe -m pytest tests/rag/test_reviewed_evidence_integration.py tests/rag/test_real_publication_evidence.py -q --basetemp .pytest_stage10b_focused",
+      "result": "22 passed, 1 warning",
+      "duration_seconds": 7.88
+    },
+    {
+      "command": ".\\venv\\Scripts\\python.exe -m pytest tests/rag/test_reviewed_evidence_integration.py tests/rag/test_real_publication_evidence.py tests/agents tests/pipeline tests/benchmarks -q --basetemp .pytest_stage10b_regression",
+      "result": "131 passed, 7 warnings",
+      "duration_seconds": 72.73
+    }
+  ],
+  "preservation": {
+    "stage9b_pmc_source_hash_match": true,
+    "stage9b_pubmed_source_hash_match": true,
+    "frozen_benchmark_files": {"passed": 6, "failed": 0},
+    "stage6_analysis_files": {"passed": 22, "failed": 0},
+    "faiss_index_rebuilt": false,
+    "benchmark_or_clustering_run": false
+  },
+  "scientific_interpretation": "The publication identity and exact reported-use passage are authenticated automatically. This does not show that 50 PCs is optimal, does not make the value promotion-eligible, and does not demonstrate improved clustering or verified-RAG performance."
+}

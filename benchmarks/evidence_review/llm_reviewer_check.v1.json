@@ -1,0 +1,19 @@
+{
+ "what": "gemma3:27b first-pass reviewer (scripts/review_candidates_llm.py) run blind on the v1 sheet; reference = human-verified v1 decisions",
+ "prompt_sha256": "dc32b2550abfcacb88bfadae163a3165640f74063aefb941f32adde6656eceeb",
+ "reference_sha256": "6b67a11aec6e9bab528941683d4023fec32973477ccf88623a35e1b2fa70aef7",
+ "papers": 105,
+ "tp": 14,
+ "fp": 56,
+ "fn": 1,
+ "tn": 34,
+ "precision": 0.2,
+ "recall": 0.933,
+ "same_sentence_among_tp": 14,
+ "regex_auto_check_looks_usable": {
+  "papers": 7,
+  "tp": 2,
+  "recall": 0.133,
+  "precision": 0.286
+ }
+}

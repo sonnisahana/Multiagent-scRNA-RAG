@@ -1,0 +1,22 @@
+{
+  "baseline_resolution_0.7": {
+    "main": {
+      "mapped_supported_reference_label": 9713,
+      "unsupported_or_ambiguous_reference_label": 1182
+    },
+    "fine": {
+      "mapped_supported_reference_label": 9748,
+      "unsupported_or_ambiguous_reference_label": 1147
+    }
+  },
+  "exploratory_direct_rag_resolution_0.25": {
+    "main": {
+      "mapped_supported_reference_label": 9716,
+      "unsupported_or_ambiguous_reference_label": 1179
+    },
+    "fine": {
+      "mapped_supported_reference_label": 9751,
+      "unsupported_or_ambiguous_reference_label": 1144
+    }
+  }
+}

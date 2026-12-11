@@ -1,0 +1,23 @@
+{
+  "marker_panel_path": "data/kb/markers_seed.jsonl",
+  "marker_panel_sha256": "cccff4d829d2715ca334f36fcec72ca3b2c6a0d48077b237df4f57c49952e388",
+  "cell_type_panels": 8,
+  "knowledge_sources": ["PanglaoDB", "CellMarker2.0"],
+  "scientific_independence": {
+    "marker_overlap_and_kb2_independent": false,
+    "reason": "The hard-coded overlap panel and KB-2 seed collection contain substantially the same cell types and marker lists.",
+    "later_consensus_category": "marker_family"
+  },
+  "predeclared_policy": {
+    "minimum_distinct_marker_hits": 2,
+    "tie": "Unassigned",
+    "missing_genes": "record present and absent genes; do not impute",
+    "kb2": "corroborative only; no independent vote and no confidence increase",
+    "ground_truth_used_to_select_policy": false
+  },
+  "limitations": [
+    "Database-level PMIDs do not independently authenticate each marker-to-cell-type assertion.",
+    "The panel has no Other class.",
+    "The panel is PBMC-domain-specific and this overlap must be disclosed."
+  ]
+}

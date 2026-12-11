@@ -1,0 +1,14 @@
+sha256	size_bytes	relative_cache_path
+b8bcba08049c81f95838a737da6cf6ce570f560c04e75996d5c99895903dd41e	706	bucket/celldex/hpca/2024-02-26/..manifest
+dfc2c805032eb8787b9df1fc376fe663f59b9369ba8606e66bf741a3094aec12	110	bucket/celldex/hpca/2024-02-26/..summary
+4cbed6280f1e5350dbf15ca59b0c1c6b9eabba64d4ba6a11fb2d29840bb342ab	1677	bucket/celldex/hpca/2024-02-26/_bioconductor.json
+699c86f1243905762d0de8f8dbb08e2253b1c48e453cb230ea96966ced2e05e0	46020044	bucket/celldex/hpca/2024-02-26/assays/0/array.h5
+f8066633fc2959a85bdfdaf9418452195d269de5605cb3ea8bfb79eabf03de48	84	bucket/celldex/hpca/2024-02-26/assays/0/OBJECT
+eaedce33da9bc58fdce3b096b8045a95c0e4fc9a41c076ee69c7d8f9a4dbef3a	14	bucket/celldex/hpca/2024-02-26/assays/names.json
+338ec1fa3394e07359d82cb894b2fb7623ccfea3b40080f6d4e06ca167e17b20	21659	bucket/celldex/hpca/2024-02-26/column_data/basic_columns.h5
+2eda18880c97a9d6fab09a6164ab21c274860cd61ef357bfb734f358a93987fb	82	bucket/celldex/hpca/2024-02-26/column_data/OBJECT
+882abd7b1e16a8644b6035e9d001427afec63bedd0fa3d887829caa49b72c735	174	bucket/celldex/hpca/2024-02-26/OBJECT
+c0e942cc94e170f326a917c4fe8e06e28785778219df49dbcb44629d8c79b0d1	70203	bucket/celldex/hpca/2024-02-26/row_data/basic_columns.h5
+2eda18880c97a9d6fab09a6164ab21c274860cd61ef357bfb734f358a93987fb	82	bucket/celldex/hpca/2024-02-26/row_data/OBJECT
+7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6	2	status/celldex/hpca/2024-02-26/COMPLETE
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	0	status/celldex/hpca/2024-02-26/LOCK

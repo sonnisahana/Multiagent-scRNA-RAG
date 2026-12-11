@@ -1,0 +1,101 @@
+{
+ "zheng68k": {
+  "run": "benchmarks/o1_runs/zheng68k/zheng68k_o1_20261210T145205Z_16480d34",
+  "clusters": 39,
+  "primary": {
+   "cluster_level_accuracy": 0.8974358974358975,
+   "clusters_correct": 35,
+   "wilson95": [
+    0.764,
+    0.959
+   ],
+   "annotation_ari": 0.6223262453273244,
+   "ari_ci95": [
+    0.29,
+    0.881
+   ],
+   "all_cell_accuracy": 0.773968605940363,
+   "accuracy_ci95": [
+    0.552,
+    0.937
+   ],
+   "macro_f1": 0.5728515477650675,
+   "prediction_coverage": 0.8396014471611134,
+   "accuracy_among_assigned": 0.921828575400066
+  },
+  "O1a_met": true,
+  "O1b_met": false,
+  "post_hoc": {
+   "unpruned_ari": 0.6822798202515384,
+   "unpruned_cell_accuracy": 0.8698138530664644,
+   "purity_ceiling_cell_accuracy": 0.8978088346851841,
+   "note": "decided after seeing the primary result; not used for O1 verdicts"
+  }
+ },
+ "pbmc12k": {
+  "run": "benchmarks/o1_runs/pbmc12k/pbmc12k_o1_20261210T143817Z_831d4642",
+  "clusters": 12,
+  "primary": {
+   "cluster_level_accuracy": 0.5833333333333334,
+   "clusters_correct": 7,
+   "wilson95": [
+    0.32,
+    0.807
+   ],
+   "annotation_ari": 0.9417789094244824,
+   "ari_ci95": [
+    0.788,
+    0.974
+   ],
+   "all_cell_accuracy": 0.9203502919099249,
+   "accuracy_ci95": [
+    0.792,
+    0.97
+   ],
+   "macro_f1": 0.5485011923209057,
+   "prediction_coverage": 0.9703919933277732,
+   "accuracy_among_assigned": 0.9484314568113451
+  },
+  "O1a_met": false,
+  "O1b_met": null,
+  "post_hoc": {
+   "unpruned_ari": 0.9417789094244824,
+   "unpruned_cell_accuracy": 0.9203502919099249,
+   "purity_ceiling_cell_accuracy": 0.9696413678065054,
+   "note": "decided after seeing the primary result; not used for O1 verdicts"
+  }
+ },
+ "baron": {
+  "run": "benchmarks/o1_runs/baron/baron_o1_20261210T145304Z_e5c4a7dd",
+  "clusters": 19,
+  "primary": {
+   "cluster_level_accuracy": 0.6842105263157895,
+   "clusters_correct": 13,
+   "wilson95": [
+    0.46,
+    0.846
+   ],
+   "annotation_ari": 0.8153727884111588,
+   "ari_ci95": [
+    0.61,
+    0.969
+   ],
+   "all_cell_accuracy": 0.8463515374024781,
+   "accuracy_ci95": [
+    0.66,
+    0.957
+   ],
+   "macro_f1": 0.7473122563040847,
+   "prediction_coverage": 0.8915098669114273,
+   "accuracy_among_assigned": 0.9493462370019562
+  },
+  "O1a_met": false,
+  "O1b_met": null,
+  "post_hoc": {
+   "unpruned_ari": 0.8153727884111588,
+   "unpruned_cell_accuracy": 0.8463515374024781,
+   "purity_ceiling_cell_accuracy": 0.9624598439651216,
+   "note": "decided after seeing the primary result; not used for O1 verdicts"
+  }
+ }
+}

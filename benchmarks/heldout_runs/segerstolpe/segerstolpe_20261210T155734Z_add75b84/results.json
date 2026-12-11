@@ -1,0 +1,219 @@
+{
+ "dataset_id": "segerstolpe",
+ "tissue_query": "pancreas",
+ "n_seeds": 30,
+ "load": {
+  "source": "data/raw/heldout/segerstolpe/segerstolpe.h5ad",
+  "label_key": "label",
+  "qc": {
+   "apply": true,
+   "mt": false,
+   "reason": "raw counts: section 3 QC"
+  }
+ },
+ "preprocessing": {
+  "cells_in": 2127,
+  "cells_after_qc": 2127,
+  "genes_used": 2000
+ },
+ "arms": {
+  "A0": {
+   "resolution": 0.7,
+   "source": "trusted default"
+  },
+  "A1": {
+   "resolution": 1.0,
+   "source": "accepted_direct_proposal",
+   "claim": {
+    "parameter": "resolution",
+    "value": 0.05,
+    "pmid": "42997265",
+    "tissue": "pancreas",
+    "verified": false,
+    "confidence": "MED",
+    "pmcid": "PMC13741292",
+    "doi": "10.1155/humu/7172433",
+    "title": "Single-Cell RNA Sequencing-Integrated Fibroblast Markers and Candidate Drug-Target Associations in Pancreatic Ductal Adenocarcinoma.",
+    "year": 2026,
+    "snippet": "A k‐nearest neighbor (KNN) graph was then constructed from Euclidean distances in the top 50 principal components using FindNeighbors, and unsupervised clusteri",
+    "retrieval_score": null,
+    "evidence_id": "pmc13741292-resolution-0.05-c13d8b66830",
+    "document_id": "PMC13741292",
+    "source_passage_sha256": "859dcb44a1a8072a093cbab68b987a749ce6be9a19b98a68c13292e222d50117",
+    "evidence_outcome": null,
+    "evidence_detail": {}
+   }
+  },
+  "A2": {
+   "resolution": 0.7,
+   "source": "verified_reported_use_consensus",
+   "verifier_log": [
+    {
+     "t": 1796918164.25,
+     "agent": "verifier",
+     "action": "parameter_finalized",
+     "detail": {
+      "parameter": "resolution",
+      "proposed": [
+       0.05,
+       0.8,
+       0.6,
+       1.2
+      ],
+      "rejected": [],
+      "final": 0.7,
+      "source": "verified_reported_use_consensus",
+      "verified": true,
+      "evidence_outcome": "verified_reported_use",
+      "evidence": {
+       "papers": [
+        "42997265",
+        "43112334",
+        "43120048",
+        "43144995"
+       ],
+       "values": [
+        0.05,
+        0.6,
+        0.8,
+        1.2
+       ],
+       "rule": "median",
+       "min_papers": 3
+      }
+     }
+    }
+   ]
+  },
+  "A3": {
+   "resolution": 0.7,
+   "source": "router use_rag=False (gemma3:27b)",
+   "reason": "The provided papers all focus on pancreatic ductal adenocarcinoma (PDAC), a cancerous tissue state, while this dataset comprises healthy and type 2 diabetic islet cells, making the published resolutions unsuitable for this analysis."
+  },
+  "C3": {
+   "resolution": 0.5,
+   "source": "random off-tissue chunk (seed 0, draw 1)",
+   "claim": {
+    "pmcid": "PMC13726561",
+    "pmid": "42742984",
+    "tissue": "tumor",
+    "sentence": "A UMAP embedding was computed from the first 30 principal components, and clusters were obtained with FindNeighbors using dimensions 1–30 and FindClusters with the resolution set to 0.5.",
+    "extractor": "gemma3:27b"
+   }
+  },
+  "C4": {
+   "resolution": 0.4,
+   "source": "top claim for tissue query 'tumor'",
+   "claim": {
+    "pmid": "42628796",
+    "pmcid": "PMC13742103",
+    "title": "Bile extracellular vesicles for early cholangiocarcinoma detection in primary sclerosing cholangitis",
+    "extracted_sentence": "Unsupervised clustering was performed using the Leiden algorithm across multiple resolutions, with a resolution of 0.4 chosen as optimal.",
+    "extractor": "gemma3:27b"
+   }
+  },
+  "C2": {
+   "resolution": 0.1,
+   "source": "stability selector (chooseR-style)",
+   "grid_scores": {
+    "0.1": 0.9846596515154693,
+    "0.2": 0.950172288912366,
+    "0.3": 0.885196350971319,
+    "0.4": 0.9248686338772015,
+    "0.5": 0.9254923947761753,
+    "0.6": 0.8981254335635709,
+    "0.7": 0.8811261330749753,
+    "0.8": 0.8663801996887616,
+    "0.9": 0.840028106183385,
+    "1.0": 0.8407807705464767,
+    "1.1": 0.8381835525260745,
+    "1.2": 0.827944852383147,
+    "1.3": 0.813279605688764,
+    "1.4": 0.7866114695473884,
+    "1.5": 0.7939299389538854,
+    "1.6": 0.8021851643306606,
+    "1.7": 0.7948148313979052,
+    "1.8": 0.7900135369503959,
+    "1.9": 0.7801551220210076,
+    "2.0": 0.7842720965556198
+   }
+  },
+  "C1": {
+   "resolution": 0.1,
+   "source": "oracle: best mean ARI on the grid (uses labels; upper bound only)"
+  }
+ },
+ "summary": {
+  "A0": {
+   "resolution": 0.7,
+   "mean_ari": 0.4827760319131489,
+   "sd_ari": 0.01589395146473803,
+   "mean_nmi": 0.7873287481507686,
+   "mean_n_clusters": 18.7
+  },
+  "A1": {
+   "resolution": 1.0,
+   "mean_ari": 0.39808652193725713,
+   "sd_ari": 0.020192235431492896,
+   "mean_nmi": 0.7497291142743518,
+   "mean_n_clusters": 20.733333333333334
+  },
+  "A2": {
+   "resolution": 0.7,
+   "mean_ari": 0.4827760319131489,
+   "sd_ari": 0.01589395146473803,
+   "mean_nmi": 0.7873287481507686,
+   "mean_n_clusters": 18.7
+  },
+  "A3": {
+   "resolution": 0.7,
+   "mean_ari": 0.4827760319131489,
+   "sd_ari": 0.01589395146473803,
+   "mean_nmi": 0.7873287481507686,
+   "mean_n_clusters": 18.7
+  },
+  "C1": {
+   "resolution": 0.1,
+   "mean_ari": 0.9741751325258231,
+   "sd_ari": 2.220446049250313e-16,
+   "mean_nmi": 0.9647358506872309,
+   "mean_n_clusters": 7.0
+  },
+  "C2": {
+   "resolution": 0.1,
+   "mean_ari": 0.9741751325258231,
+   "sd_ari": 2.220446049250313e-16,
+   "mean_nmi": 0.9647358506872309,
+   "mean_n_clusters": 7.0
+  },
+  "C3": {
+   "resolution": 0.5,
+   "mean_ari": 0.570981974291616,
+   "sd_ari": 0.006376196515823337,
+   "mean_nmi": 0.8269326170135165,
+   "mean_n_clusters": 14.2
+  },
+  "C4": {
+   "resolution": 0.4,
+   "mean_ari": 0.5929938220485174,
+   "sd_ari": 0.021090603151990288,
+   "mean_nmi": 0.8426271490232369,
+   "mean_n_clusters": 12.933333333333334
+  }
+ },
+ "timings_seconds": {
+  "load_preprocess": 2.0,
+  "rag_arms": 18.1,
+  "c2": 35.4,
+  "leiden_all": 45.7,
+  "total": 101.2
+ },
+ "provenance": {
+  "git_commit": "a087ce5ade1cfd742b0a5376b188900bbed70cf5",
+  "gate2_lock_sha256": "1ddbb6073d798eccf55227f6c668a0468095653c80202f70d9f876a4a3e7ae33",
+  "lock_verified": false,
+  "labels_sha256": "eff5ff4507e989ad32b9533d5a405966f94f1e6082f49e21c214d99df81cffed",
+  "cell_ids_sha256": "b24fdbe1fddabf2057dfcf6adeafef312f11bccd65ed37b7d471cfe407cfd66c",
+  "run_utc": "20261210T155734Z"
+ }
+}

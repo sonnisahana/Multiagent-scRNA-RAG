@@ -1,0 +1,17 @@
+{
+  "corpus": "data\\kb\\corpus_clean.v2.jsonl",
+  "corpus_sha256": "8ad27c3a46a88c659374c81231717d0aa12c49c568a30e3f1e4ec05ee6cbbe76",
+  "papers": 604,
+  "chunks": 14023,
+  "chunking": {
+    "unit": "section",
+    "chunk_size_words": 250,
+    "overlap_words": 50
+  },
+  "embedding_model": "all-MiniLM-L6-v2",
+  "index_type": "faiss.IndexFlatIP (cosine on normalised vectors)",
+  "files_sha256": {
+    "kb1.faiss": "2ef5acf180033d2ee0b7cbee8a1a0677ad7c4505e320b2c034e2f3e7e6732712",
+    "kb1_meta.json": "4ac99fc5050a88c0bbff980d2cd3d6c5bb1dc760bd2b1830b0a4853cef3362a5"
+  }
+}

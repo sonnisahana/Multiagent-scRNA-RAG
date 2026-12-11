@@ -1,0 +1,9 @@
+,B cell,Dendritic cell,Monocyte,NK cell,Megakaryocyte/Platelet,T cell,Other,Unassigned
+B cell,0,0,0,0,0,0,0,1621
+Dendritic cell,0,0,0,0,0,0,0,339
+Monocyte,0,0,0,0,0,0,0,2578
+NK cell,0,0,0,0,0,0,0,457
+Megakaryocyte/Platelet,0,0,0,0,0,0,0,88
+T cell,0,0,0,0,0,0,0,6444
+Other,0,0,0,0,0,0,0,463
+Unassigned,0,0,0,0,0,0,0,0

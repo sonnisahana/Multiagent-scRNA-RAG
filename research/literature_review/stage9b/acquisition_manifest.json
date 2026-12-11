@@ -1,0 +1,200 @@
+﻿{
+    "schema_version":  "1.0",
+    "created_utc":  "2026-10-28T09:11:57.9156614Z",
+    "purpose":  "Stage 9B authoritative literature acquisition and applicability review",
+    "production_changes":  false,
+    "authoritative_services":  [
+                                   "NCBI PubMed EFetch",
+                                   "NCBI PMC ESearch",
+                                   "NCBI PMC EFetch"
+                               ],
+    "searches":  [
+                     {
+                         "file":  "authoritative_searches/q1.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "(\"peripheral blood mononuclear cells\" OR PBMC) AND scanpy AND leiden AND \"50 principal components\"",
+                         "result_count":  79,
+                         "acquired_utc":  "2026-10-28T09:06:00.9553288Z",
+                         "sha256":  "531b4176f006c50f8c65831c8e1c9c631623614a55b4e6757a336c805e8314a4"
+                     },
+                     {
+                         "file":  "authoritative_searches/q2.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "(\"peripheral blood mononuclear cells\" OR PBMC) AND scanpy AND leiden AND \"50 PCs\"",
+                         "result_count":  56,
+                         "acquired_utc":  "2026-10-28T09:06:01.9376373Z",
+                         "sha256":  "de82102e6633b975dcc1537a79e2a70cef4dbe024e5070c10f27afdd3f320429"
+                     },
+                     {
+                         "file":  "authoritative_searches/q3.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "(\"peripheral blood mononuclear cells\" OR PBMC) AND \"scanpy.tl.leiden\" AND resolution",
+                         "result_count":  47,
+                         "acquired_utc":  "2026-10-28T09:06:02.8316776Z",
+                         "sha256":  "d644d958352df6a197f3d014e8fd938940ac03761dcf7e9d3261308223f5d281"
+                     },
+                     {
+                         "file":  "authoritative_searches/q4.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "(\"peripheral blood mononuclear cells\" OR PBMC) AND leiden AND resolution AND (\"principal components\" OR PCs)",
+                         "result_count":  824,
+                         "acquired_utc":  "2026-10-28T09:06:03.9663992Z",
+                         "sha256":  "ccf06e68b3236a668ac5235bdbb74d06db22a3de33837005cf065af809164239"
+                     },
+                     {
+                         "file":  "authoritative_searches/q5.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "PBMC AND leiden AND resolution AND scanpy AND harmony",
+                         "result_count":  229,
+                         "acquired_utc":  "2026-10-28T09:06:04.8519584Z",
+                         "sha256":  "5f402101ce965820f18f04d654589ddc8df25d3bebc168236a0a33fe6eb343a7"
+                     },
+                     {
+                         "file":  "authoritative_searches/q6.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "PBMC AND scanpy AND leiden AND resolution AND \"without batch correction\"",
+                         "result_count":  9,
+                         "acquired_utc":  "2026-10-28T09:08:06.3453861Z",
+                         "sha256":  "b4839cfb71dfb28f010f9df6470ff0657a65d3526db7f63819e6172985f5ae2a"
+                     },
+                     {
+                         "file":  "authoritative_searches/q7.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "PBMC AND scanpy AND leiden AND resolution AND \"no batch correction\"",
+                         "result_count":  5,
+                         "acquired_utc":  "2026-10-28T09:08:07.8714709Z",
+                         "sha256":  "e514017b9dc16df9e900ca9d5eddf3f184111819f7da22605be0587d85f6b1cd"
+                     },
+                     {
+                         "file":  "authoritative_searches/q8.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "PBMC AND scanpy AND leiden AND resolution AND \"without integration\" AND \"50\"",
+                         "result_count":  3,
+                         "acquired_utc":  "2026-10-28T09:08:09.1565342Z",
+                         "sha256":  "4112a50fc75296e09f7fe3c63944f44f3de50b9e7dc61ad5845755dd70a0d2b2"
+                     },
+                     {
+                         "file":  "authoritative_searches/q9.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "PBMC AND scanpy AND leiden AND resolution AND \"each sample separately\" AND \"50\"",
+                         "result_count":  13,
+                         "acquired_utc":  "2026-10-28T09:08:10.7850080Z",
+                         "sha256":  "242d8022c38f32055db65bcfe2434f6bb11fd5cd9e89c646acc31e2a9deeff63"
+                     },
+                     {
+                         "file":  "authoritative_searches/q10.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "PBMC AND scanpy AND leiden AND resolution AND \"n_pc = 50\"",
+                         "result_count":  1,
+                         "acquired_utc":  "2026-10-28T09:08:11.6710172Z",
+                         "sha256":  "759067f1b4d8aa9aaf072aa5a19f1c6634331ba3e446c805e38d1df6d5a8e2dc"
+                     },
+                     {
+                         "file":  "authoritative_searches/q11.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "PBMC AND scanpy AND leiden AND resolution AND \"50 principal components\" AND \"without batch correction\"",
+                         "result_count":  1,
+                         "acquired_utc":  "2026-10-28T09:09:17.3472400Z",
+                         "sha256":  "79259eb6991a13584ff4908bc67b065b3c12d3821635a4f40b28b26ad2c8cec1"
+                     },
+                     {
+                         "file":  "authoritative_searches/q12.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "PBMC AND scanpy AND leiden AND resolution AND \"50 PCs\" AND \"without batch correction\"",
+                         "result_count":  1,
+                         "acquired_utc":  "2026-10-28T09:09:18.8428325Z",
+                         "sha256":  "d48a5b1953554638cf59330a24a9a251eda26ef7830cbc3a87dd22ae24ea81b4"
+                     },
+                     {
+                         "file":  "authoritative_searches/q13.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "\"peripheral blood mononuclear cells\" AND scanpy AND leiden AND resolution AND 50 AND \"no integration\"",
+                         "result_count":  0,
+                         "acquired_utc":  "2026-10-28T09:09:20.2198952Z",
+                         "sha256":  "c5012fb84bd0d583cabae85d157505d4b5d49160b3104ab4eaf62e80287f11f7"
+                     },
+                     {
+                         "file":  "authoritative_searches/q14.json",
+                         "service":  "NCBI PMC ESearch",
+                         "base_url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                         "query":  "PBMC AND scanpy AND leiden AND resolution AND 50 AND \"no batch correction\"",
+                         "result_count":  0,
+                         "acquired_utc":  "2026-10-28T09:09:21.0314925Z",
+                         "sha256":  "b7deb7220bd9b144942e4a5e3134be1bf39150c4c1ae4852f316c8b7b695cdbb"
+                     }
+                 ],
+    "original_sources":  [
+                             {
+                                 "file":  "original_sources/priority_candidates_pmc_efetch.xml",
+                                 "service":  "NCBI PMC EFetch",
+                                 "url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc\u0026id=7852188,12920142,12581948,10363915,9876931,11186793,13331481\u0026rettype=full\u0026retmode=xml",
+                                 "acquired_utc":  "2026-10-28T09:06:53.5599881Z",
+                                 "size_bytes":  1538240,
+                                 "sha256":  "99f59a12357464d99f02200b7c46cc8f68eca347714324451540d3700b181f36",
+                                 "preserved_verbatim":  true
+                             },
+                             {
+                                 "file":  "original_sources/no_batch_candidates_pmc_efetch.xml",
+                                 "service":  "NCBI PMC EFetch",
+                                 "url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc\u0026id=9812356,7437817,13648483,10713451,13648330,13674473,9789208,13192644,10482700,11530671,8121667,13180658\u0026rettype=full\u0026retmode=xml",
+                                 "acquired_utc":  "2026-10-28T09:08:41.5815781Z",
+                                 "size_bytes":  3177364,
+                                 "sha256":  "a33138baab795f6506bf9f04860c3f6a1d1dc8e284e60f28a3e08de0f05fc738",
+                                 "preserved_verbatim":  true
+                             },
+                             {
+                                 "file":  "original_sources/PMC9876931.xml",
+                                 "service":  "NCBI PMC EFetch",
+                                 "url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc\u0026id=9876931\u0026rettype=full\u0026retmode=xml",
+                                 "acquired_utc":  "2026-10-28T09:09:51.0231913Z",
+                                 "size_bytes":  185864,
+                                 "sha256":  "bfe305c9ac6e2284370b05d7209d9a117b427d3794e0d1c0165350a4bdf383f8",
+                                 "preserved_verbatim":  true
+                             },
+                             {
+                                 "file":  "original_sources/PMC10363915.xml",
+                                 "service":  "NCBI PMC EFetch",
+                                 "url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc\u0026id=10363915\u0026rettype=full\u0026retmode=xml",
+                                 "acquired_utc":  "2026-10-28T09:09:53.3692183Z",
+                                 "size_bytes":  187884,
+                                 "sha256":  "b34ff6180d0cf6add66c3c1e04dc1059883dcd43e1925af3b43f230c4711c1e1",
+                                 "preserved_verbatim":  true
+                             },
+                             {
+                                 "file":  "original_sources/PMC13648483.xml",
+                                 "service":  "NCBI PMC EFetch",
+                                 "url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc\u0026id=13648483\u0026rettype=full\u0026retmode=xml",
+                                 "acquired_utc":  "2026-10-28T09:09:56.4324327Z",
+                                 "size_bytes":  257968,
+                                 "sha256":  "82206a3c30b7b004d93f66fd442d2ccad8aa5f90c1018c84c5ad6fbd5d3670c6",
+                                 "preserved_verbatim":  true
+                             },
+                             {
+                                 "file":  "original_sources/pubmed_candidates.xml",
+                                 "service":  "NCBI PubMed EFetch",
+                                 "url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed\u0026id=36697445,37492103,42856347,32719530,42105147\u0026rettype=xml\u0026retmode=xml",
+                                 "acquired_utc":  "2026-10-28T09:09:58.3529135Z",
+                                 "size_bytes":  145904,
+                                 "sha256":  "75d640a7afc1ee6bda85e4ce9e10a58ba9194f379bb89dbf83a8ae4e23f6ad10",
+                                 "preserved_verbatim":  true
+                             }
+                         ],
+    "interpretation":  {
+                           "exact_frozen_resolution_match_found":  false,
+                           "real_publication_n_pcs_positive_candidate":  "PMID 36697445 / PMCID PMC9876931, paragraph Par64",
+                           "warning":  "Downloaded authoritative records are research artifacts, not production trust pins."
+                       }
+}

@@ -1,0 +1,53 @@
+﻿query_id,tissue,template,query
+PBMC-q01,PBMC,1,PBMC single-cell RNA-seq clustering resolution
+PBMC-q02,PBMC,2,Leiden clustering resolution used for PBMC scRNA-seq data
+PBMC-q03,PBMC,3,Louvain FindClusters resolution PBMC
+PBMC-q04,PBMC,4,What resolution parameter should I use to cluster PBMC cells?
+PBMC-q05,PBMC,5,Seurat FindNeighbors FindClusters resolution parameter peripheral blood mononuclear cell cells
+PBMC-q06,PBMC,6,scanpy leiden resolution peripheral blood mononuclear cell single cell
+PBMC-q07,PBMC,7,graph-based clustering of peripheral blood mononuclear cell cells at resolution
+PBMC-q08,PBMC,8,number of clusters and resolution chosen for a PBMC single-cell atlas
+PBMC-q09,PBMC,9,"quality control mitochondrial threshold, number of principal components, and Leiden clustering resolution for PBMC  single-cell RNA-seq"
+PBMC-q10,PBMC,10,unsupervised clustering resolution of peripheral blood mononuclear cell single-cell transcriptomes
+PBMC-q11,PBMC,11,"peripheral blood mononuclear cell scRNA-seq methods: PCA, neighbour graph, clustering resolution"
+PBMC-q12,PBMC,12,shared nearest neighbor graph Louvain resolution PBMC cell populations
+PBMC-q13,PBMC,13,how were peripheral blood mononuclear cell cells clustered in single-cell sequencing and at what resolution
+pancreas-q01,pancreas,1,pancreas single-cell RNA-seq clustering resolution
+pancreas-q02,pancreas,2,Leiden clustering resolution used for pancreas scRNA-seq data
+pancreas-q03,pancreas,3,Louvain FindClusters resolution pancreas
+pancreas-q04,pancreas,4,What resolution parameter should I use to cluster pancreas cells?
+pancreas-q05,pancreas,5,Seurat FindNeighbors FindClusters resolution parameter human pancreatic cells
+pancreas-q06,pancreas,6,scanpy leiden resolution human pancreatic single cell
+pancreas-q07,pancreas,7,graph-based clustering of human pancreatic cells at resolution
+pancreas-q08,pancreas,8,number of clusters and resolution chosen for a pancreas single-cell atlas
+pancreas-q09,pancreas,9,"quality control mitochondrial threshold, number of principal components, and Leiden clustering resolution for pancreas  single-cell RNA-seq"
+pancreas-q10,pancreas,10,unsupervised clustering resolution of human pancreatic single-cell transcriptomes
+pancreas-q11,pancreas,11,"human pancreatic scRNA-seq methods: PCA, neighbour graph, clustering resolution"
+pancreas-q12,pancreas,12,shared nearest neighbor graph Louvain resolution pancreas cell populations
+pancreas-q13,pancreas,13,how were human pancreatic cells clustered in single-cell sequencing and at what resolution
+lung-q01,lung,1,lung single-cell RNA-seq clustering resolution
+lung-q02,lung,2,Leiden clustering resolution used for lung scRNA-seq data
+lung-q03,lung,3,Louvain FindClusters resolution lung
+lung-q04,lung,4,What resolution parameter should I use to cluster lung cells?
+lung-q05,lung,5,Seurat FindNeighbors FindClusters resolution parameter human lung tissue cells
+lung-q06,lung,6,scanpy leiden resolution human lung tissue single cell
+lung-q07,lung,7,graph-based clustering of human lung tissue cells at resolution
+lung-q08,lung,8,number of clusters and resolution chosen for a lung single-cell atlas
+lung-q09,lung,9,"quality control mitochondrial threshold, number of principal components, and Leiden clustering resolution for lung  single-cell RNA-seq"
+lung-q10,lung,10,unsupervised clustering resolution of human lung tissue single-cell transcriptomes
+lung-q11,lung,11,"human lung tissue scRNA-seq methods: PCA, neighbour graph, clustering resolution"
+lung-q12,lung,12,shared nearest neighbor graph Louvain resolution lung cell populations
+lung-q13,lung,13,how were human lung tissue cells clustered in single-cell sequencing and at what resolution
+bone_marrow-q01,bone_marrow,1,bone marrow single-cell RNA-seq clustering resolution
+bone_marrow-q02,bone_marrow,2,Leiden clustering resolution used for bone marrow scRNA-seq data
+bone_marrow-q03,bone_marrow,3,Louvain FindClusters resolution bone marrow
+bone_marrow-q04,bone_marrow,4,What resolution parameter should I use to cluster bone marrow cells?
+bone_marrow-q05,bone_marrow,5,Seurat FindNeighbors FindClusters resolution parameter human bone marrow cells
+bone_marrow-q06,bone_marrow,6,scanpy leiden resolution human bone marrow single cell
+bone_marrow-q07,bone_marrow,7,graph-based clustering of human bone marrow cells at resolution
+bone_marrow-q08,bone_marrow,8,number of clusters and resolution chosen for a bone marrow single-cell atlas
+bone_marrow-q09,bone_marrow,9,"quality control mitochondrial threshold, number of principal components, and Leiden clustering resolution for bone marrow  single-cell RNA-seq"
+bone_marrow-q10,bone_marrow,10,unsupervised clustering resolution of human bone marrow single-cell transcriptomes
+bone_marrow-q11,bone_marrow,11,"human bone marrow scRNA-seq methods: PCA, neighbour graph, clustering resolution"
+bone_marrow-q12,bone_marrow,12,shared nearest neighbor graph Louvain resolution bone marrow cell populations
+bone_marrow-q13,bone_marrow,13,how were human bone marrow cells clustered in single-cell sequencing and at what resolution

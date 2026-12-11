@@ -3,3 +3,12 @@
 -r requirements/agents.txt
 -r requirements/app.txt
 -r requirements/dev.txt
+-r requirements/base.txt
+
+# demo, paper check and observability (2026-12-10)
+pypdf>=7.3
+plotly>=7.2
+reportlab>=5.0
+arize-phoenix-otel>=0.17
+openinference-instrumentation-openai>=0.1.79
+# Phoenix server itself: separate env (pip install arize-phoenix), see docs/OBSERVABILITY.md

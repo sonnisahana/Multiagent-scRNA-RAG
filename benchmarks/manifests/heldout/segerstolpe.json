@@ -1,0 +1,45 @@
+{
+ "dataset_id": "segerstolpe",
+ "display_name": "Segerstolpe et al. 2016 human islets (Smart-seq2)",
+ "doi": "10.1016/j.cmet.2016.08.020",
+ "role": "held-out (exploratory)",
+ "canonical_source_path": "data/raw/heldout/segerstolpe/segerstolpe.h5ad",
+ "sha256": "02dae8f0e80b0dced78f1a2380338ccd5ded499f95b5454c90bc6955a4a97684",
+ "tissue_query": "pancreas",
+ "label_column": "label",
+ "raw_counts": true,
+ "mitochondrial_qc": {
+  "available": false,
+  "reason": "0 MT- genes in the matrix."
+ },
+ "expected_shape": [
+  2127,
+  25453
+ ],
+ "cells_in_source": 2209,
+ "expected_label_counts": {
+  "alpha cell": 886,
+  "ductal cell": 386,
+  "beta cell": 270,
+  "gamma cell": 197,
+  "acinar cell": 185,
+  "delta cell": 114,
+  "PSC cell": 54,
+  "endothelial cell": 16,
+  "epsilon cell": 7,
+  "mast cell": 7,
+  "MHC class II cell": 5
+ },
+ "source": {
+  "export_info": [
+   "E-MTAB-5061 original files (ArrayExpress)"
+  ],
+  "source_files_sha256": {
+   "E-MTAB-5061.biostudies.json": "8adcfc784ff44886cdc96f2dc9b44cf55ff1a2fa6951938ad5284ac7a2299cee",
+   "E-MTAB-5061.idf.txt": "8a2569933ddcd91399c53923c71fdbe22c0940205c401f032cb72a05c13d0201",
+   "E-MTAB-5061.processed.1.zip": "e6dbc46ceed2933ff936715cc2a11b4ceecac3ebb60e51df83e3373607359c51",
+   "E-MTAB-5061.sdrf.txt": "65161475631723b384fcacdb2bbcdfbcfcb93fcdfe25c58fa23f474e95e5572b",
+   "pancreas_refseq_rpkms_counts_3514sc.txt": "e51b72df9bbb4a5a6aed46ffb3345783dbce5b03d4718ca35b3ac45ce54e38c3"
+  }
+ }
+}

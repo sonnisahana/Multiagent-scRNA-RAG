@@ -1,0 +1,5265 @@
+{
+ "zheng68k": {
+  "dataset": "zheng68k",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 68579,
+   "cells_after_qc": 68548,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/journal_runs/zheng68k/zheng68k_20261210T162638Z_df29b48e",
+  "CL_llm": {
+   "resolution": 0.3,
+   "start": 0.2,
+   "stop": "revisit",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.2,
+     "n_clusters": 11,
+     "coherence": 0.1715,
+     "split_excess": 1,
+     "mixed": 3,
+     "found": [
+      "NK Cells",
+      "Plasma Cells",
+      "Dendritic Cells - Plasmacytoid",
+      "Erythroid Progenitors",
+      "Classical Monocytes"
+     ],
+     "objective": 0.126,
+     "action": "increase",
+     "reason": "The current clustering has low coherence and several mixed/split types, suggesting a higher resolution could better separate the cell types."
+    },
+    {
+     "step": 2,
+     "resolution": 0.3,
+     "n_clusters": 14,
+     "coherence": 0.235,
+     "split_excess": 1,
+     "mixed": 3,
+     "found": [
+      "NK Cells",
+      "CD8+ T Cells",
+      "Plasma Cells",
+      "Dendritic Cells - Plasmacytoid",
+      "Erythroid Progenitors",
+      "Classical Monocytes"
+     ],
+     "objective": 0.1993,
+     "action": "increase",
+     "reason": "While the current clustering is a slight improvement over 0.2, several cell types remain hidden or mixed, and increasing the resolution may help to resolve these issues despite the lower coherence at 0.4."
+    },
+    {
+     "step": 3,
+     "resolution": 0.4,
+     "n_clusters": 21,
+     "coherence": 0.2352,
+     "split_excess": 2,
+     "mixed": 3,
+     "found": [
+      "NK Cells",
+      "CD8+ T Cells",
+      "Plasma Cells",
+      "Dendritic Cells - Plasmacytoid",
+      "Erythroid Progenitors",
+      "Classical Monocytes"
+     ],
+     "objective": 0.1876,
+     "action": "increase",
+     "reason": "While the current clustering has some good assignments, increasing the resolution may help resolve the splitting of NK Cells and Plasma Cells, and potentially separate mixed clusters like those containing monocytes."
+    },
+    {
+     "step": 4,
+     "resolution": 0.5,
+     "n_clusters": 24,
+     "coherence": 0.2613,
+     "split_excess": 3,
+     "mixed": 3,
+     "found": [
+      "CD8+ T Cells",
+      "Plasma Cells",
+      "NK Cells",
+      "Dendritic Cells - Plasmacytoid",
+      "Erythroid Progenitors",
+      "Classical Monocytes"
+     ],
+     "objective": 0.1988,
+     "action": "increase",
+     "reason": "While the current resolution has a reasonable number of clusters, the coherence is low and several cell types are split or mixed, suggesting further refinement with a higher resolution is needed."
+    },
+    {
+     "step": 5,
+     "resolution": 0.6,
+     "n_clusters": 29,
+     "coherence": 0.2616,
+     "split_excess": 4,
+     "mixed": 3,
+     "found": [
+      "CD8+ T Cells",
+      "Plasma Cells",
+      "NK Cells",
+      "Dendritic Cells - Plasmacytoid",
+      "Erythroid Progenitors",
+      "Classical Monocytes"
+     ],
+     "objective": 0.1926,
+     "action": "decrease",
+     "reason": "The coherence is not improving with increasing resolution, and we are getting more splits and mixed clusters without finding more cell types, suggesting over-splitting."
+    }
+   ],
+   "types": [
+    {
+     "name": "Classical Monocytes",
+     "markers": [
+      "CD14",
+      "LYZ",
+      "FCGR3A",
+      "CLEC7A",
+      "CX3CR1"
+     ]
+    },
+    {
+     "name": "Non-Classical Monocytes",
+     "markers": [
+      "CD14",
+      "FCGR3A",
+      "CX3CR1",
+      "VCAM1"
+     ]
+    },
+    {
+     "name": "Intermediate Monocytes",
+     "markers": [
+      "CD14",
+      "FCGR3A",
+      "MS4A6A",
+      "CX3CR1"
+     ]
+    },
+    {
+     "name": "CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "IL2RA",
+      "CD28",
+      "CCR7",
+      "CD69"
+     ]
+    },
+    {
+     "name": "CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD8B",
+      "CD28",
+      "CCR7",
+      "CD69"
+     ]
+    },
+    {
+     "name": "Regulatory T Cells",
+     "markers": [
+      "FOXP3",
+      "CD4",
+      "CTLA4",
+      "IL2RA"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1",
+      "GNLY"
+     ]
+    },
+    {
+     "name": "B Cells - Naive",
+     "markers": [
+      "CD19",
+      "PAX5",
+      "CD27",
+      "CD79A"
+     ]
+    },
+    {
+     "name": "B Cells - Memory",
+     "markers": [
+      "CD19",
+      "PAX5",
+      "CD27",
+      "CD79A"
+     ]
+    },
+    {
+     "name": "Plasma Cells",
+     "markers": [
+      "CD19",
+      "PAX5",
+      "CD27",
+      "CD79A"
+     ]
+    },
+    {
+     "name": "Dendritic Cells - Classical",
+     "markers": [
+      "CD1E",
+      "HLA-DRB1",
+      "CCL19"
+     ]
+    },
+    {
+     "name": "Dendritic Cells - Plasmacytoid",
+     "markers": [
+      "HLA-DRB1",
+      "IRF7",
+      "TLR7"
+     ]
+    },
+    {
+     "name": "NK T Cells",
+     "markers": [
+      "CD3D",
+      "KLRF1"
+     ]
+    },
+    {
+     "name": "Gamma Delta T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E"
+     ]
+    },
+    {
+     "name": "Erythroid Progenitors",
+     "markers": [
+      "HBA1",
+      "HBB",
+      "ALAS2",
+      "GATA1",
+      "KDR"
+     ]
+    }
+   ],
+   "mode": "llm"
+  },
+  "CL_rule": {
+   "resolution": 0.1,
+   "start": 0.2,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.2,
+     "n_clusters": 11,
+     "coherence": 0.1715,
+     "split_excess": 1,
+     "mixed": 3,
+     "found": [
+      "NK Cells",
+      "Plasma Cells",
+      "Dendritic Cells - Plasmacytoid",
+      "Erythroid Progenitors",
+      "Classical Monocytes"
+     ],
+     "objective": 0.126,
+     "action": "decrease",
+     "reason": "rule"
+    },
+    {
+     "step": 2,
+     "resolution": 0.1,
+     "n_clusters": 7,
+     "coherence": 0.291,
+     "split_excess": 1,
+     "mixed": 3,
+     "found": [
+      "NK Cells",
+      "Plasma Cells",
+      "Dendritic Cells - Plasmacytoid",
+      "Classical Monocytes",
+      "Erythroid Progenitors"
+     ],
+     "objective": 0.2196,
+     "action": "accept",
+     "reason": "rule"
+    }
+   ],
+   "types": [
+    {
+     "name": "Classical Monocytes",
+     "markers": [
+      "CD14",
+      "LYZ",
+      "FCGR3A",
+      "CLEC7A",
+      "CX3CR1"
+     ]
+    },
+    {
+     "name": "Non-Classical Monocytes",
+     "markers": [
+      "CD14",
+      "FCGR3A",
+      "CX3CR1",
+      "VCAM1"
+     ]
+    },
+    {
+     "name": "Intermediate Monocytes",
+     "markers": [
+      "CD14",
+      "FCGR3A",
+      "MS4A6A",
+      "CX3CR1"
+     ]
+    },
+    {
+     "name": "CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "IL2RA",
+      "CD28",
+      "CCR7",
+      "CD69"
+     ]
+    },
+    {
+     "name": "CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD8B",
+      "CD28",
+      "CCR7",
+      "CD69"
+     ]
+    },
+    {
+     "name": "Regulatory T Cells",
+     "markers": [
+      "FOXP3",
+      "CD4",
+      "CTLA4",
+      "IL2RA"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1",
+      "GNLY"
+     ]
+    },
+    {
+     "name": "B Cells - Naive",
+     "markers": [
+      "CD19",
+      "PAX5",
+      "CD27",
+      "CD79A"
+     ]
+    },
+    {
+     "name": "B Cells - Memory",
+     "markers": [
+      "CD19",
+      "PAX5",
+      "CD27",
+      "CD79A"
+     ]
+    },
+    {
+     "name": "Plasma Cells",
+     "markers": [
+      "CD19",
+      "PAX5",
+      "CD27",
+      "CD79A"
+     ]
+    },
+    {
+     "name": "Dendritic Cells - Classical",
+     "markers": [
+      "CD1E",
+      "HLA-DRB1",
+      "CCL19"
+     ]
+    },
+    {
+     "name": "Dendritic Cells - Plasmacytoid",
+     "markers": [
+      "HLA-DRB1",
+      "IRF7",
+      "TLR7"
+     ]
+    },
+    {
+     "name": "NK T Cells",
+     "markers": [
+      "CD3D",
+      "KLRF1"
+     ]
+    },
+    {
+     "name": "Gamma Delta T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E"
+     ]
+    },
+    {
+     "name": "Erythroid Progenitors",
+     "markers": [
+      "HBA1",
+      "HBB",
+      "ALAS2",
+      "GATA1",
+      "KDR"
+     ]
+    }
+   ],
+   "mode": "rule"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.19926231624379526,
+    "per_seed_ari": [
+     0.203491,
+     0.202889,
+     0.193138,
+     0.200073,
+     0.20471,
+     0.204216,
+     0.186611,
+     0.198111,
+     0.204161,
+     0.187505,
+     0.192503,
+     0.206821,
+     0.201541,
+     0.203098,
+     0.189123,
+     0.207317,
+     0.19268,
+     0.194542,
+     0.203966,
+     0.203648,
+     0.197159,
+     0.206037,
+     0.205327,
+     0.190851,
+     0.198275,
+     0.201784,
+     0.195877,
+     0.201041,
+     0.197477,
+     0.203899
+    ]
+   },
+   "C2": {
+    "resolution": 0.2,
+    "mean_ari": 0.23823835598705354,
+    "per_seed_ari": [
+     0.245435,
+     0.244082,
+     0.237328,
+     0.245304,
+     0.245693,
+     0.241194,
+     0.23855,
+     0.229983,
+     0.241617,
+     0.232689,
+     0.243205,
+     0.237401,
+     0.23193,
+     0.234998,
+     0.23321,
+     0.236346,
+     0.239963,
+     0.235482,
+     0.229531,
+     0.230772,
+     0.230077,
+     0.250446,
+     0.229087,
+     0.245251,
+     0.23258,
+     0.236148,
+     0.247354,
+     0.2365,
+     0.254462,
+     0.230535
+    ]
+   },
+   "C1": {
+    "resolution": 0.1,
+    "mean_ari": 0.24317295469448982,
+    "per_seed_ari": [
+     0.244787,
+     0.244193,
+     0.244324,
+     0.244854,
+     0.243524,
+     0.243691,
+     0.24403,
+     0.242791,
+     0.244165,
+     0.242049,
+     0.243504,
+     0.242721,
+     0.24412,
+     0.244511,
+     0.240887,
+     0.244343,
+     0.239397,
+     0.240969,
+     0.243629,
+     0.243901,
+     0.24044,
+     0.244036,
+     0.241988,
+     0.243979,
+     0.242808,
+     0.243991,
+     0.244044,
+     0.245035,
+     0.244347,
+     0.238131
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.3,
+    "mean_ari": 0.2235344132158152,
+    "per_seed_ari": [
+     0.224266,
+     0.224009,
+     0.227763,
+     0.254436,
+     0.224988,
+     0.225648,
+     0.219415,
+     0.220338,
+     0.228952,
+     0.227247,
+     0.223552,
+     0.227578,
+     0.2219,
+     0.224371,
+     0.218832,
+     0.226356,
+     0.198666,
+     0.219604,
+     0.219821,
+     0.222813,
+     0.220516,
+     0.227259,
+     0.224586,
+     0.223952,
+     0.218951,
+     0.221298,
+     0.229124,
+     0.220963,
+     0.230251,
+     0.20858
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.1,
+    "mean_ari": 0.24317295469448982,
+    "per_seed_ari": [
+     0.244787,
+     0.244193,
+     0.244324,
+     0.244854,
+     0.243524,
+     0.243691,
+     0.24403,
+     0.242791,
+     0.244165,
+     0.242049,
+     0.243504,
+     0.242721,
+     0.24412,
+     0.244511,
+     0.240887,
+     0.244343,
+     0.239397,
+     0.240969,
+     0.243629,
+     0.243901,
+     0.24044,
+     0.244036,
+     0.241988,
+     0.243979,
+     0.242808,
+     0.243991,
+     0.244044,
+     0.245035,
+     0.244347,
+     0.238131
+    ]
+   }
+  }
+ },
+ "pbmc12k": {
+  "dataset": "pbmc12k",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 11990,
+   "cells_after_qc": 11990,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/journal_runs/pbmc12k/pbmc12k_20261210T143333Z_ebf350e6",
+  "CL_llm": {
+   "resolution": 0.6,
+   "start": 0.5,
+   "stop": "revisit",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.5,
+     "n_clusters": 10,
+     "coherence": 0.5272,
+     "split_excess": 2,
+     "mixed": 2,
+     "found": [
+      "CD3+ T Cells",
+      "Non-Classical Monocytes",
+      "NK Cells",
+      "B Cells",
+      "pDCs (Plasmacytoid Dendritic Cells)"
+     ],
+     "objective": 0.4272,
+     "action": "increase",
+     "reason": "The current clustering has mixed clusters and splits several cell types, and increasing the resolution may help to refine these clusters and better separate the cell types."
+    },
+    {
+     "step": 2,
+     "resolution": 0.6,
+     "n_clusters": 11,
+     "coherence": 0.5328,
+     "split_excess": 2,
+     "mixed": 2,
+     "found": [
+      "CD3+ T Cells",
+      "Non-Classical Monocytes",
+      "NK Cells",
+      "B Cells",
+      "pDCs (Plasmacytoid Dendritic Cells)"
+     ],
+     "objective": 0.4419,
+     "action": "decrease",
+     "reason": "The current resolution and neighboring resolutions all have the same low coherence, and increasing the resolution further worsens it, suggesting we need fewer, more consolidated clusters."
+    }
+   ],
+   "types": [
+    {
+     "name": "CD3+ T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E",
+      "CD3G"
+     ]
+    },
+    {
+     "name": "CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "PRF1",
+      "GZMA",
+      "GZMB"
+     ]
+    },
+    {
+     "name": "Naive CD4+ T Cells",
+     "markers": [
+      "IL7R",
+      "CCR7"
+     ]
+    },
+    {
+     "name": "Naive CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "IL7R",
+      "CCR7"
+     ]
+    },
+    {
+     "name": "Memory CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD27"
+     ]
+    },
+    {
+     "name": "B Cells",
+     "markers": [
+      "CD19",
+      "CD79A"
+     ]
+    },
+    {
+     "name": "Naive B Cells",
+     "markers": [
+      "CD19",
+      "CD27",
+      "BANK1"
+     ]
+    },
+    {
+     "name": "Memory B Cells",
+     "markers": [
+      "CD19",
+      "CD27",
+      "SPIB"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1"
+     ]
+    },
+    {
+     "name": "Non-Classical Monocytes",
+     "markers": [
+      "CD14",
+      "CX3CR1"
+     ]
+    },
+    {
+     "name": "pDCs (Plasmacytoid Dendritic Cells)",
+     "markers": [
+      "IRF7",
+      "TLR7",
+      "PDCD1"
+     ]
+    }
+   ],
+   "mode": "llm"
+  },
+  "CL_rule": {
+   "resolution": 0.5,
+   "start": 0.5,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.5,
+     "n_clusters": 10,
+     "coherence": 0.5272,
+     "split_excess": 2,
+     "mixed": 2,
+     "found": [
+      "CD3+ T Cells",
+      "Non-Classical Monocytes",
+      "NK Cells",
+      "B Cells",
+      "pDCs (Plasmacytoid Dendritic Cells)"
+     ],
+     "objective": 0.4272,
+     "action": "accept",
+     "reason": "rule"
+    }
+   ],
+   "types": [
+    {
+     "name": "CD3+ T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E",
+      "CD3G"
+     ]
+    },
+    {
+     "name": "CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "PRF1",
+      "GZMA",
+      "GZMB"
+     ]
+    },
+    {
+     "name": "Naive CD4+ T Cells",
+     "markers": [
+      "IL7R",
+      "CCR7"
+     ]
+    },
+    {
+     "name": "Naive CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "IL7R",
+      "CCR7"
+     ]
+    },
+    {
+     "name": "Memory CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD27"
+     ]
+    },
+    {
+     "name": "B Cells",
+     "markers": [
+      "CD19",
+      "CD79A"
+     ]
+    },
+    {
+     "name": "Naive B Cells",
+     "markers": [
+      "CD19",
+      "CD27",
+      "BANK1"
+     ]
+    },
+    {
+     "name": "Memory B Cells",
+     "markers": [
+      "CD19",
+      "CD27",
+      "SPIB"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1"
+     ]
+    },
+    {
+     "name": "Non-Classical Monocytes",
+     "markers": [
+      "CD14",
+      "CX3CR1"
+     ]
+    },
+    {
+     "name": "pDCs (Plasmacytoid Dendritic Cells)",
+     "markers": [
+      "IRF7",
+      "TLR7",
+      "PDCD1"
+     ]
+    }
+   ],
+   "mode": "rule"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.7113912473787605,
+    "per_seed_ari": [
+     0.723737,
+     0.710778,
+     0.722812,
+     0.716491,
+     0.709806,
+     0.704437,
+     0.715036,
+     0.706385,
+     0.706439,
+     0.705166,
+     0.706006,
+     0.706129,
+     0.71638,
+     0.720619,
+     0.712073,
+     0.707484,
+     0.7062,
+     0.707116,
+     0.712567,
+     0.716704,
+     0.707467,
+     0.716248,
+     0.705866,
+     0.706864,
+     0.723665,
+     0.709066,
+     0.717122,
+     0.711995,
+     0.705259,
+     0.70582
+    ]
+   },
+   "C2": {
+    "resolution": 0.5,
+    "mean_ari": 0.709958353534028,
+    "per_seed_ari": [
+     0.713522,
+     0.716005,
+     0.714877,
+     0.708516,
+     0.713589,
+     0.706077,
+     0.707409,
+     0.70988,
+     0.707959,
+     0.709686,
+     0.707601,
+     0.709735,
+     0.707986,
+     0.713403,
+     0.702561,
+     0.71031,
+     0.706449,
+     0.709158,
+     0.713203,
+     0.709524,
+     0.710094,
+     0.71342,
+     0.710324,
+     0.708829,
+     0.710503,
+     0.712585,
+     0.7067,
+     0.713753,
+     0.70726,
+     0.707832
+    ]
+   },
+   "C1": {
+    "resolution": 0.2,
+    "mean_ari": 0.8478170477784504,
+    "per_seed_ari": [
+     0.86625,
+     0.865971,
+     0.867365,
+     0.864396,
+     0.867167,
+     0.598515,
+     0.863945,
+     0.862174,
+     0.859151,
+     0.865828,
+     0.867337,
+     0.865991,
+     0.86563,
+     0.866941,
+     0.858616,
+     0.862734,
+     0.865513,
+     0.867484,
+     0.862234,
+     0.865766,
+     0.865379,
+     0.864425,
+     0.864654,
+     0.863946,
+     0.861162,
+     0.865511,
+     0.861454,
+     0.865914,
+     0.630757,
+     0.862302
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.6,
+    "mean_ari": 0.7098450507088111,
+    "per_seed_ari": [
+     0.714991,
+     0.717647,
+     0.710959,
+     0.707947,
+     0.711326,
+     0.711214,
+     0.703222,
+     0.713772,
+     0.707179,
+     0.706652,
+     0.706006,
+     0.707137,
+     0.707503,
+     0.711631,
+     0.7085,
+     0.708043,
+     0.70853,
+     0.708243,
+     0.714224,
+     0.7077,
+     0.709171,
+     0.712163,
+     0.713699,
+     0.714559,
+     0.709152,
+     0.710721,
+     0.70724,
+     0.713203,
+     0.70629,
+     0.706729
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.5,
+    "mean_ari": 0.709958353534028,
+    "per_seed_ari": [
+     0.713522,
+     0.716005,
+     0.714877,
+     0.708516,
+     0.713589,
+     0.706077,
+     0.707409,
+     0.70988,
+     0.707959,
+     0.709686,
+     0.707601,
+     0.709735,
+     0.707986,
+     0.713403,
+     0.702561,
+     0.71031,
+     0.706449,
+     0.709158,
+     0.713203,
+     0.709524,
+     0.710094,
+     0.71342,
+     0.710324,
+     0.708829,
+     0.710503,
+     0.712585,
+     0.7067,
+     0.713753,
+     0.70726,
+     0.707832
+    ]
+   }
+  }
+ },
+ "baron": {
+  "dataset": "baron",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 10895,
+   "cells_after_qc": 10895,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/journal_runs/baron/baron_20261210T144121Z_36f06534",
+  "CL_llm": {
+   "resolution": 0.2,
+   "start": 0.1,
+   "stop": "revisit",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 11,
+     "coherence": 0.5079,
+     "split_excess": 0,
+     "mixed": 3,
+     "found": [
+      "Ductal Cells",
+      "Beta Cells",
+      "Delta Cells",
+      "Endothelial Cells",
+      "Immune Cells - B Cells",
+      "Alpha Cells",
+      "Stellate Cells",
+      "Immune Cells - CD4+ T Cells"
+     ],
+     "objective": 0.5079,
+     "action": "increase",
+     "reason": "The current clustering has several mixed clusters and hidden types, and increasing the resolution may help to separate these into more distinct cell type clusters despite the decrease in coherence."
+    },
+    {
+     "step": 2,
+     "resolution": 0.2,
+     "n_clusters": 13,
+     "coherence": 0.6517,
+     "split_excess": 1,
+     "mixed": 3,
+     "found": [
+      "Ductal Cells",
+      "Beta Cells",
+      "Alpha Cells",
+      "Delta Cells",
+      "Endothelial Cells",
+      "Immune Cells - B Cells",
+      "Stellate Cells",
+      "Immune Cells - CD4+ T Cells"
+     ],
+     "objective": 0.6132,
+     "action": "increase",
+     "reason": "While the current clustering is decent, increasing the resolution may help resolve the remaining mixed clusters and split types like Alpha Cells into more distinct subtypes."
+    },
+    {
+     "step": 3,
+     "resolution": 0.3,
+     "n_clusters": 15,
+     "coherence": 0.6654,
+     "split_excess": 2,
+     "mixed": 3,
+     "found": [
+      "Ductal Cells",
+      "Beta Cells",
+      "Alpha Cells",
+      "Endothelial Cells",
+      "Immune Cells - B Cells",
+      "Delta Cells",
+      "Stellate Cells",
+      "Immune Cells - Macrophages",
+      "Immune Cells - CD4+ T Cells"
+     ],
+     "objective": 0.5988,
+     "action": "decrease",
+     "reason": "While coherence is good, the number of mixed and split types is not improving with higher resolutions, and the lower resolution (0.2) had a better objective score."
+    }
+   ],
+   "types": [
+    {
+     "name": "Alpha Cells",
+     "markers": [
+      "GCG",
+      "PPY",
+      "ARX",
+      "TAC1",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Beta Cells",
+     "markers": [
+      "INS",
+      "PDX1",
+      "KCNJ11",
+      "SLC2A2",
+      "MAFA"
+     ]
+    },
+    {
+     "name": "PP Cells",
+     "markers": [
+      "PPY",
+      "GCG",
+      "TAC1",
+      "NPY",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Delta Cells",
+     "markers": [
+      "SST",
+      "SCG3",
+      "TAC1",
+      "CALCA",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Epsilon Cells",
+     "markers": [
+      "GHRL",
+      "TAC1",
+      "SLC2A2",
+      "ARX",
+      "NPY"
+     ]
+    },
+    {
+     "name": "Ductal Cells",
+     "markers": [
+      "CFTR",
+      "PDX1",
+      "SOX9",
+      "HNF1B",
+      "KRT19"
+     ]
+    },
+    {
+     "name": "Endothelial Cells",
+     "markers": [
+      "ICAM2",
+      "VWF",
+      "ENG",
+      "CLDN5"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "CD3E",
+      "IL2RA",
+      "CD28",
+      "CCR7"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD3E",
+      "CD28",
+      "PRF1"
+     ]
+    },
+    {
+     "name": "Immune Cells - Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "CD163",
+      "LYZ",
+      "CCL2"
+     ]
+    },
+    {
+     "name": "Immune Cells - B Cells",
+     "markers": [
+      "CD19",
+      "CD79A",
+      "PAX5",
+      "MS4A1",
+      "CD27"
+     ]
+    },
+    {
+     "name": "Stellate Cells",
+     "markers": [
+      "FAP",
+      "PDGFRB",
+      "ACTA2",
+      "TAGLN",
+      "DCN"
+     ]
+    }
+   ],
+   "mode": "llm"
+  },
+  "CL_rule": {
+   "resolution": 0.2,
+   "start": 0.1,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 11,
+     "coherence": 0.5079,
+     "split_excess": 0,
+     "mixed": 3,
+     "found": [
+      "Ductal Cells",
+      "Beta Cells",
+      "Delta Cells",
+      "Endothelial Cells",
+      "Immune Cells - B Cells",
+      "Alpha Cells",
+      "Stellate Cells",
+      "Immune Cells - CD4+ T Cells"
+     ],
+     "objective": 0.5079,
+     "action": "increase",
+     "reason": "rule"
+    },
+    {
+     "step": 2,
+     "resolution": 0.2,
+     "n_clusters": 13,
+     "coherence": 0.6517,
+     "split_excess": 1,
+     "mixed": 3,
+     "found": [
+      "Ductal Cells",
+      "Beta Cells",
+      "Alpha Cells",
+      "Delta Cells",
+      "Endothelial Cells",
+      "Immune Cells - B Cells",
+      "Stellate Cells",
+      "Immune Cells - CD4+ T Cells"
+     ],
+     "objective": 0.6132,
+     "action": "accept",
+     "reason": "rule"
+    }
+   ],
+   "types": [
+    {
+     "name": "Alpha Cells",
+     "markers": [
+      "GCG",
+      "PPY",
+      "ARX",
+      "TAC1",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Beta Cells",
+     "markers": [
+      "INS",
+      "PDX1",
+      "KCNJ11",
+      "SLC2A2",
+      "MAFA"
+     ]
+    },
+    {
+     "name": "PP Cells",
+     "markers": [
+      "PPY",
+      "GCG",
+      "TAC1",
+      "NPY",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Delta Cells",
+     "markers": [
+      "SST",
+      "SCG3",
+      "TAC1",
+      "CALCA",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Epsilon Cells",
+     "markers": [
+      "GHRL",
+      "TAC1",
+      "SLC2A2",
+      "ARX",
+      "NPY"
+     ]
+    },
+    {
+     "name": "Ductal Cells",
+     "markers": [
+      "CFTR",
+      "PDX1",
+      "SOX9",
+      "HNF1B",
+      "KRT19"
+     ]
+    },
+    {
+     "name": "Endothelial Cells",
+     "markers": [
+      "ICAM2",
+      "VWF",
+      "ENG",
+      "CLDN5"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "CD3E",
+      "IL2RA",
+      "CD28",
+      "CCR7"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD3E",
+      "CD28",
+      "PRF1"
+     ]
+    },
+    {
+     "name": "Immune Cells - Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "CD163",
+      "LYZ",
+      "CCL2"
+     ]
+    },
+    {
+     "name": "Immune Cells - B Cells",
+     "markers": [
+      "CD19",
+      "CD79A",
+      "PAX5",
+      "MS4A1",
+      "CD27"
+     ]
+    },
+    {
+     "name": "Stellate Cells",
+     "markers": [
+      "FAP",
+      "PDGFRB",
+      "ACTA2",
+      "TAGLN",
+      "DCN"
+     ]
+    }
+   ],
+   "mode": "rule"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.5788429495499353,
+    "per_seed_ari": [
+     0.595107,
+     0.575721,
+     0.577239,
+     0.582657,
+     0.580643,
+     0.574202,
+     0.582313,
+     0.577213,
+     0.580088,
+     0.583133,
+     0.576597,
+     0.57323,
+     0.582283,
+     0.5725,
+     0.58247,
+     0.585507,
+     0.574075,
+     0.574842,
+     0.585135,
+     0.574643,
+     0.576418,
+     0.577706,
+     0.576156,
+     0.556066,
+     0.589976,
+     0.580402,
+     0.579188,
+     0.581072,
+     0.574071,
+     0.584633
+    ]
+   },
+   "C2": {
+    "resolution": 0.1,
+    "mean_ari": 0.8795601041225368,
+    "per_seed_ari": [
+     0.912418,
+     0.870745,
+     0.86989,
+     0.869603,
+     0.912105,
+     0.908824,
+     0.871897,
+     0.872192,
+     0.908947,
+     0.869603,
+     0.869595,
+     0.869892,
+     0.869871,
+     0.869865,
+     0.870149,
+     0.869931,
+     0.873842,
+     0.871599,
+     0.86902,
+     0.869595,
+     0.869595,
+     0.869295,
+     0.870148,
+     0.869603,
+     0.870179,
+     0.908045,
+     0.908351,
+     0.907714,
+     0.87557,
+     0.868719
+    ]
+   },
+   "C1": {
+    "resolution": 0.1,
+    "mean_ari": 0.8795601041225368,
+    "per_seed_ari": [
+     0.912418,
+     0.870745,
+     0.86989,
+     0.869603,
+     0.912105,
+     0.908824,
+     0.871897,
+     0.872192,
+     0.908947,
+     0.869603,
+     0.869595,
+     0.869892,
+     0.869871,
+     0.869865,
+     0.870149,
+     0.869931,
+     0.873842,
+     0.871599,
+     0.86902,
+     0.869595,
+     0.869595,
+     0.869295,
+     0.870148,
+     0.869603,
+     0.870179,
+     0.908045,
+     0.908351,
+     0.907714,
+     0.87557,
+     0.868719
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.2,
+    "mean_ari": 0.7258217693000032,
+    "per_seed_ari": [
+     0.797894,
+     0.697426,
+     0.697847,
+     0.697677,
+     0.698617,
+     0.7972,
+     0.797571,
+     0.697911,
+     0.698065,
+     0.696145,
+     0.698224,
+     0.697543,
+     0.798505,
+     0.698317,
+     0.697616,
+     0.699657,
+     0.798189,
+     0.70059,
+     0.696665,
+     0.699964,
+     0.698086,
+     0.698697,
+     0.696907,
+     0.698236,
+     0.698223,
+     0.799238,
+     0.798231,
+     0.697727,
+     0.700436,
+     0.827252
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.2,
+    "mean_ari": 0.7258217693000032,
+    "per_seed_ari": [
+     0.797894,
+     0.697426,
+     0.697847,
+     0.697677,
+     0.698617,
+     0.7972,
+     0.797571,
+     0.697911,
+     0.698065,
+     0.696145,
+     0.698224,
+     0.697543,
+     0.798505,
+     0.698317,
+     0.697616,
+     0.699657,
+     0.798189,
+     0.70059,
+     0.696665,
+     0.699964,
+     0.698086,
+     0.698697,
+     0.696907,
+     0.698236,
+     0.698223,
+     0.799238,
+     0.798231,
+     0.697727,
+     0.700436,
+     0.827252
+    ]
+   }
+  }
+ },
+ "muraro": {
+  "dataset": "muraro",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 2122,
+   "cells_after_qc": 2122,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/journal_runs/muraro/muraro_20261210T142344Z_9e53b221",
+  "CL_llm": {
+   "resolution": 0.2,
+   "start": 0.1,
+   "stop": "revisit",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 8,
+     "coherence": 0.574,
+     "split_excess": 0,
+     "mixed": 1,
+     "found": [
+      "Endothelial Cells",
+      "Delta Cells",
+      "Beta Cells",
+      "Ductal Cells",
+      "Immune Cells - Macrophages",
+      "Epsilon Cells",
+      "Stellate Cells"
+     ],
+     "objective": 0.574,
+     "action": "increase",
+     "reason": "While the current clustering has good stability, the coherence is low and several expected cell types are hidden or mixed, suggesting a higher resolution could better resolve these populations."
+    },
+    {
+     "step": 2,
+     "resolution": 0.2,
+     "n_clusters": 10,
+     "coherence": 0.5796,
+     "split_excess": 0,
+     "mixed": 1,
+     "found": [
+      "Endothelial Cells",
+      "Delta Cells",
+      "Ductal Cells",
+      "Beta Cells",
+      "Immune Cells - Macrophages",
+      "Epsilon Cells",
+      "Stellate Cells",
+      "Alpha Cells"
+     ],
+     "objective": 0.5796,
+     "action": "increase",
+     "reason": "While the current clustering is decent, increasing the resolution may help resolve the mixed cluster (Epsilon/Alpha) and potentially reveal the hidden types (PP Cells, CD4+ T Cells) without significantly fragmenting established clusters."
+    },
+    {
+     "step": 3,
+     "resolution": 0.5,
+     "n_clusters": 11,
+     "coherence": 0.5641,
+     "split_excess": 0,
+     "mixed": 1,
+     "found": [
+      "Ductal Cells",
+      "Immune Cells - Macrophages",
+      "Endothelial Cells",
+      "Delta Cells",
+      "Beta Cells",
+      "Epsilon Cells",
+      "Stellate Cells",
+      "Alpha Cells"
+     ],
+     "objective": 0.5641,
+     "action": "decrease",
+     "reason": "The coherence score decreased at resolution 0.6, and while 0.4 is slightly better than the current resolution, further decreasing might help consolidate the mixed cluster and improve overall coherence without splitting types."
+    },
+    {
+     "step": 4,
+     "resolution": 0.4,
+     "n_clusters": 10,
+     "coherence": 0.5796,
+     "split_excess": 0,
+     "mixed": 1,
+     "found": [
+      "Endothelial Cells",
+      "Delta Cells",
+      "Ductal Cells",
+      "Beta Cells",
+      "Epsilon Cells",
+      "Stellate Cells",
+      "Immune Cells - Macrophages",
+      "Alpha Cells"
+     ],
+     "objective": 0.5796,
+     "action": "decrease",
+     "reason": "The objective score decreased at resolution 0.5, and while 0.4 is slightly better, the coherence remains low, suggesting we need fewer, more cohesive clusters."
+    }
+   ],
+   "types": [
+    {
+     "name": "Alpha Cells",
+     "markers": [
+      "GCG",
+      "PPY",
+      "ARX",
+      "TAC1",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Beta Cells",
+     "markers": [
+      "INS",
+      "PDX1",
+      "KCNJ11",
+      "SLC2A2",
+      "MAFA"
+     ]
+    },
+    {
+     "name": "PP Cells",
+     "markers": [
+      "PPY",
+      "TAOK1",
+      "SCG5",
+      "NPY",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Delta Cells",
+     "markers": [
+      "SST",
+      "SCG3",
+      "TAC3",
+      "CALCA",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Epsilon Cells",
+     "markers": [
+      "GHRL",
+      "TAC1",
+      "SLC2A2",
+      "ARX",
+      "PPY"
+     ]
+    },
+    {
+     "name": "Ductal Cells",
+     "markers": [
+      "CFTR",
+      "PDX1",
+      "SOX9",
+      "HNF1B",
+      "KRT19"
+     ]
+    },
+    {
+     "name": "Endothelial Cells",
+     "markers": [
+      "VWF",
+      "ENG",
+      "CLDN5"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "IL2RA",
+      "CCR7"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "PRF1"
+     ]
+    },
+    {
+     "name": "Immune Cells - Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "CD163",
+      "LYZ",
+      "CCL2"
+     ]
+    },
+    {
+     "name": "Immune Cells - NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1"
+     ]
+    },
+    {
+     "name": "Stellate Cells",
+     "markers": [
+      "FAP",
+      "PDGFRB",
+      "ACTA2",
+      "TAGLN",
+      "DCN"
+     ]
+    }
+   ],
+   "mode": "llm"
+  },
+  "CL_rule": {
+   "resolution": 0.1,
+   "start": 0.1,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 8,
+     "coherence": 0.574,
+     "split_excess": 0,
+     "mixed": 1,
+     "found": [
+      "Endothelial Cells",
+      "Delta Cells",
+      "Beta Cells",
+      "Ductal Cells",
+      "Immune Cells - Macrophages",
+      "Epsilon Cells",
+      "Stellate Cells"
+     ],
+     "objective": 0.574,
+     "action": "accept",
+     "reason": "rule"
+    }
+   ],
+   "types": [
+    {
+     "name": "Alpha Cells",
+     "markers": [
+      "GCG",
+      "PPY",
+      "ARX",
+      "TAC1",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Beta Cells",
+     "markers": [
+      "INS",
+      "PDX1",
+      "KCNJ11",
+      "SLC2A2",
+      "MAFA"
+     ]
+    },
+    {
+     "name": "PP Cells",
+     "markers": [
+      "PPY",
+      "TAOK1",
+      "SCG5",
+      "NPY",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Delta Cells",
+     "markers": [
+      "SST",
+      "SCG3",
+      "TAC3",
+      "CALCA",
+      "SLC2A2"
+     ]
+    },
+    {
+     "name": "Epsilon Cells",
+     "markers": [
+      "GHRL",
+      "TAC1",
+      "SLC2A2",
+      "ARX",
+      "PPY"
+     ]
+    },
+    {
+     "name": "Ductal Cells",
+     "markers": [
+      "CFTR",
+      "PDX1",
+      "SOX9",
+      "HNF1B",
+      "KRT19"
+     ]
+    },
+    {
+     "name": "Endothelial Cells",
+     "markers": [
+      "VWF",
+      "ENG",
+      "CLDN5"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "IL2RA",
+      "CCR7"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "PRF1"
+     ]
+    },
+    {
+     "name": "Immune Cells - Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "CD163",
+      "LYZ",
+      "CCL2"
+     ]
+    },
+    {
+     "name": "Immune Cells - NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1"
+     ]
+    },
+    {
+     "name": "Stellate Cells",
+     "markers": [
+      "FAP",
+      "PDGFRB",
+      "ACTA2",
+      "TAGLN",
+      "DCN"
+     ]
+    }
+   ],
+   "mode": "rule"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.6616431924778523,
+    "per_seed_ari": [
+     0.685338,
+     0.687482,
+     0.695544,
+     0.640315,
+     0.677747,
+     0.627588,
+     0.659572,
+     0.61803,
+     0.673992,
+     0.673992,
+     0.696368,
+     0.662505,
+     0.688457,
+     0.615109,
+     0.662505,
+     0.685338,
+     0.693483,
+     0.658645,
+     0.613773,
+     0.625304,
+     0.666266,
+     0.66338,
+     0.656313,
+     0.621061,
+     0.691213,
+     0.672743,
+     0.674852,
+     0.661214,
+     0.615848,
+     0.685319
+    ]
+   },
+   "C2": {
+    "resolution": 0.1,
+    "mean_ari": 0.9129523943023631,
+    "per_seed_ari": [
+     0.913643,
+     0.913643,
+     0.912077,
+     0.912729,
+     0.913643,
+     0.913643,
+     0.912729,
+     0.913643,
+     0.913643,
+     0.913643,
+     0.912729,
+     0.913643,
+     0.912729,
+     0.912729,
+     0.912729,
+     0.913643,
+     0.912729,
+     0.913643,
+     0.910725,
+     0.913643,
+     0.913643,
+     0.912729,
+     0.912729,
+     0.912729,
+     0.913643,
+     0.912729,
+     0.912729,
+     0.912729,
+     0.910213,
+     0.912729
+    ]
+   },
+   "C1": {
+    "resolution": 0.1,
+    "mean_ari": 0.9129523943023631,
+    "per_seed_ari": [
+     0.913643,
+     0.913643,
+     0.912077,
+     0.912729,
+     0.913643,
+     0.913643,
+     0.912729,
+     0.913643,
+     0.913643,
+     0.913643,
+     0.912729,
+     0.913643,
+     0.912729,
+     0.912729,
+     0.912729,
+     0.913643,
+     0.912729,
+     0.913643,
+     0.910725,
+     0.913643,
+     0.913643,
+     0.912729,
+     0.912729,
+     0.912729,
+     0.913643,
+     0.912729,
+     0.912729,
+     0.912729,
+     0.910213,
+     0.912729
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.2,
+    "mean_ari": 0.7270786771215093,
+    "per_seed_ari": [
+     0.727894,
+     0.724577,
+     0.727894,
+     0.727119,
+     0.728002,
+     0.728002,
+     0.727119,
+     0.72701,
+     0.727119,
+     0.728002,
+     0.7249,
+     0.727894,
+     0.727119,
+     0.727894,
+     0.72701,
+     0.727894,
+     0.7249,
+     0.72701,
+     0.72701,
+     0.728002,
+     0.724594,
+     0.727119,
+     0.727119,
+     0.727119,
+     0.727894,
+     0.727119,
+     0.727894,
+     0.72701,
+     0.727119,
+     0.72701
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.1,
+    "mean_ari": 0.9129523943023631,
+    "per_seed_ari": [
+     0.913643,
+     0.913643,
+     0.912077,
+     0.912729,
+     0.913643,
+     0.913643,
+     0.912729,
+     0.913643,
+     0.913643,
+     0.913643,
+     0.912729,
+     0.913643,
+     0.912729,
+     0.912729,
+     0.912729,
+     0.913643,
+     0.912729,
+     0.913643,
+     0.910725,
+     0.913643,
+     0.913643,
+     0.912729,
+     0.912729,
+     0.912729,
+     0.913643,
+     0.912729,
+     0.912729,
+     0.912729,
+     0.910213,
+     0.912729
+    ]
+   }
+  }
+ },
+ "paul15": {
+  "dataset": "paul15",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 2730,
+   "cells_after_qc": 2730,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/journal_runs/paul15/paul15_20261210T144339Z_ab40b737",
+  "CL_llm": {
+   "resolution": 0.1,
+   "start": 0.1,
+   "stop": "revisit",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 4,
+     "coherence": 0.4674,
+     "split_excess": 0,
+     "mixed": 0,
+     "found": [
+      "Neutrophils"
+     ],
+     "objective": 0.4674,
+     "action": "increase",
+     "reason": "The current clustering has low coherence and only identifies one cell type, so increasing the resolution to create more refined clusters is likely to improve type separation."
+    },
+    {
+     "step": 2,
+     "resolution": 0.2,
+     "n_clusters": 5,
+     "coherence": 0.4648,
+     "split_excess": 0,
+     "mixed": 0,
+     "found": [
+      "Neutrophils"
+     ],
+     "objective": 0.4648,
+     "action": "increase",
+     "reason": "The current clustering has low coherence and only identifies one cell type, and increasing the resolution may help resolve the remaining types into distinct clusters."
+    },
+    {
+     "step": 3,
+     "resolution": 0.4,
+     "n_clusters": 6,
+     "coherence": 0.4509,
+     "split_excess": 0,
+     "mixed": 0,
+     "found": [
+      "Pre-GMP",
+      "Neutrophils"
+     ],
+     "objective": 0.4509,
+     "action": "increase",
+     "reason": "The current clustering has low coherence and finds only two expected cell types, so increasing the resolution to create more refined clusters is likely to improve the separation of cell types."
+    },
+    {
+     "step": 4,
+     "resolution": 0.5,
+     "n_clusters": 7,
+     "coherence": 0.4531,
+     "split_excess": 0,
+     "mixed": 1,
+     "found": [
+      "Pre-GMP",
+      "Megakaryocyte-Erythrocyte Progenitors (MEP)",
+      "Neutrophils"
+     ],
+     "objective": 0.4531,
+     "action": "decrease",
+     "reason": "The coherence decreased at resolution 0.7, and the current resolution (0.5) already shows a mixed cluster, suggesting further increasing will worsen the clustering, while decreasing might consolidate the mixed cluster and improve coherence."
+    }
+   ],
+   "types": [
+    {
+     "name": "Granulocyte-Macrophage Progenitors (GMP)",
+     "markers": [
+      "Csf1r",
+      "Gata1",
+      "Mpo",
+      "Elane"
+     ]
+    },
+    {
+     "name": "Megakaryocyte-Erythrocyte Progenitors (MEP)",
+     "markers": [
+      "Gata1",
+      "Pf4",
+      "Runx1",
+      "Klf1",
+      "Epor"
+     ]
+    },
+    {
+     "name": "Common Myeloid Progenitors (CMP)",
+     "markers": [
+      "Flt3",
+      "Cd34",
+      "Kit"
+     ]
+    },
+    {
+     "name": "Multipotent Progenitors (MPP)",
+     "markers": [
+      "Cd34",
+      "Flt3",
+      "Kit"
+     ]
+    },
+    {
+     "name": "Pre-GMP",
+     "markers": [
+      "Csf1r",
+      "Cd34"
+     ]
+    },
+    {
+     "name": "Pre-MEP",
+     "markers": [
+      "Gata1",
+      "Cd34",
+      "Epor"
+     ]
+    },
+    {
+     "name": "Neutrophils",
+     "markers": [
+      "Mpo",
+      "Elane",
+      "S100a8"
+     ]
+    },
+    {
+     "name": "Monocytes",
+     "markers": [
+      "Csf1r",
+      "Itgam"
+     ]
+    },
+    {
+     "name": "Macrophages",
+     "markers": [
+      "Csf1r",
+      "Cd68"
+     ]
+    }
+   ],
+   "mode": "llm"
+  },
+  "CL_rule": {
+   "resolution": 0.1,
+   "start": 0.1,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 4,
+     "coherence": 0.4674,
+     "split_excess": 0,
+     "mixed": 0,
+     "found": [
+      "Neutrophils"
+     ],
+     "objective": 0.4674,
+     "action": "accept",
+     "reason": "rule"
+    }
+   ],
+   "types": [
+    {
+     "name": "Granulocyte-Macrophage Progenitors (GMP)",
+     "markers": [
+      "Csf1r",
+      "Gata1",
+      "Mpo",
+      "Elane"
+     ]
+    },
+    {
+     "name": "Megakaryocyte-Erythrocyte Progenitors (MEP)",
+     "markers": [
+      "Gata1",
+      "Pf4",
+      "Runx1",
+      "Klf1",
+      "Epor"
+     ]
+    },
+    {
+     "name": "Common Myeloid Progenitors (CMP)",
+     "markers": [
+      "Flt3",
+      "Cd34",
+      "Kit"
+     ]
+    },
+    {
+     "name": "Multipotent Progenitors (MPP)",
+     "markers": [
+      "Cd34",
+      "Flt3",
+      "Kit"
+     ]
+    },
+    {
+     "name": "Pre-GMP",
+     "markers": [
+      "Csf1r",
+      "Cd34"
+     ]
+    },
+    {
+     "name": "Pre-MEP",
+     "markers": [
+      "Gata1",
+      "Cd34",
+      "Epor"
+     ]
+    },
+    {
+     "name": "Neutrophils",
+     "markers": [
+      "Mpo",
+      "Elane",
+      "S100a8"
+     ]
+    },
+    {
+     "name": "Monocytes",
+     "markers": [
+      "Csf1r",
+      "Itgam"
+     ]
+    },
+    {
+     "name": "Macrophages",
+     "markers": [
+      "Csf1r",
+      "Cd68"
+     ]
+    }
+   ],
+   "mode": "rule"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.3180922173485103,
+    "per_seed_ari": [
+     0.288437,
+     0.325628,
+     0.323105,
+     0.30779,
+     0.326227,
+     0.324051,
+     0.306121,
+     0.326304,
+     0.321591,
+     0.340191,
+     0.319294,
+     0.317128,
+     0.34246,
+     0.316585,
+     0.334108,
+     0.301633,
+     0.311565,
+     0.310427,
+     0.314026,
+     0.331736,
+     0.324031,
+     0.324781,
+     0.310901,
+     0.308508,
+     0.307272,
+     0.327431,
+     0.32603,
+     0.298783,
+     0.299776,
+     0.326846
+    ]
+   },
+   "C2": {
+    "resolution": 0.1,
+    "mean_ari": 0.16844912507831855,
+    "per_seed_ari": [
+     0.168327,
+     0.168467,
+     0.167499,
+     0.168467,
+     0.168467,
+     0.168467,
+     0.168327,
+     0.168467,
+     0.167912,
+     0.168989,
+     0.168933,
+     0.168467,
+     0.168487,
+     0.168849,
+     0.168327,
+     0.168467,
+     0.168487,
+     0.168467,
+     0.168327,
+     0.168849,
+     0.168467,
+     0.168327,
+     0.168327,
+     0.167742,
+     0.168989,
+     0.168327,
+     0.168989,
+     0.168327,
+     0.168467,
+     0.168467
+    ]
+   },
+   "C1": {
+    "resolution": 1.0,
+    "mean_ari": 0.33172626054817034,
+    "per_seed_ari": [
+     0.360851,
+     0.335272,
+     0.311599,
+     0.321766,
+     0.329756,
+     0.335276,
+     0.356771,
+     0.363847,
+     0.337723,
+     0.329494,
+     0.319486,
+     0.350969,
+     0.300816,
+     0.322376,
+     0.314165,
+     0.339968,
+     0.339864,
+     0.343096,
+     0.353216,
+     0.327927,
+     0.322631,
+     0.320367,
+     0.297305,
+     0.336472,
+     0.338276,
+     0.298499,
+     0.34926,
+     0.315358,
+     0.353336,
+     0.326047
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.1,
+    "mean_ari": 0.16844912507831855,
+    "per_seed_ari": [
+     0.168327,
+     0.168467,
+     0.167499,
+     0.168467,
+     0.168467,
+     0.168467,
+     0.168327,
+     0.168467,
+     0.167912,
+     0.168989,
+     0.168933,
+     0.168467,
+     0.168487,
+     0.168849,
+     0.168327,
+     0.168467,
+     0.168487,
+     0.168467,
+     0.168327,
+     0.168849,
+     0.168467,
+     0.168327,
+     0.168327,
+     0.167742,
+     0.168989,
+     0.168327,
+     0.168989,
+     0.168327,
+     0.168467,
+     0.168467
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.1,
+    "mean_ari": 0.16844912507831855,
+    "per_seed_ari": [
+     0.168327,
+     0.168467,
+     0.167499,
+     0.168467,
+     0.168467,
+     0.168467,
+     0.168327,
+     0.168467,
+     0.167912,
+     0.168989,
+     0.168933,
+     0.168467,
+     0.168487,
+     0.168849,
+     0.168327,
+     0.168467,
+     0.168487,
+     0.168467,
+     0.168327,
+     0.168849,
+     0.168467,
+     0.168327,
+     0.168327,
+     0.167742,
+     0.168989,
+     0.168327,
+     0.168989,
+     0.168327,
+     0.168467,
+     0.168467
+    ]
+   }
+  }
+ },
+ "ts_lung": {
+  "dataset": "ts_lung",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 62954,
+   "cells_after_qc": 59310,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/journal_runs/ts_lung/ts_lung_20261210T172441Z_402f8149",
+  "CL_llm": {
+   "resolution": 0.1,
+   "start": 0.1,
+   "stop": "revisit",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 15,
+     "coherence": 0.7488,
+     "split_excess": 1,
+     "mixed": 2,
+     "found": [
+      "Pulmonary Endothelial Cells",
+      "Pulmonary Artery Smooth Muscle Cells",
+      "Macrophages",
+      "Alveolar Type II Pneumocytes",
+      "Basal Cells",
+      "Alveolar Type I Pneumocytes",
+      "Fibroblasts",
+      "NK Cells",
+      "Mast Cells",
+      "Ciliated Cells",
+      "B Cells"
+     ],
+     "objective": 0.7155,
+     "action": "increase",
+     "reason": "While the current clustering has reasonable coherence, several cell types are split across clusters or mixed with others, suggesting a higher resolution could refine the separation."
+    },
+    {
+     "step": 2,
+     "resolution": 0.2,
+     "n_clusters": 20,
+     "coherence": 0.6651,
+     "split_excess": 5,
+     "mixed": 4,
+     "found": [
+      "Pulmonary Endothelial Cells",
+      "Macrophages",
+      "Dendritic Cells",
+      "Basal Cells",
+      "Alveolar Type II Pneumocytes",
+      "Ciliated Cells",
+      "Fibroblasts",
+      "Alveolar Type I Pneumocytes",
+      "NK Cells",
+      "Mast Cells",
+      "Pulmonary Artery Smooth Muscle Cells",
+      "B Cells"
+     ],
+     "objective": 0.5401,
+     "action": "increase",
+     "reason": "The current clustering has low coherence and several mixed/split types, suggesting a higher resolution could refine the clusters and better separate cell types."
+    },
+    {
+     "step": 3,
+     "resolution": 0.3,
+     "n_clusters": 27,
+     "coherence": 0.7828,
+     "split_excess": 10,
+     "mixed": 2,
+     "found": [
+      "Pulmonary Endothelial Cells",
+      "Macrophages",
+      "Dendritic Cells",
+      "Basal Cells",
+      "Alveolar Type II Pneumocytes",
+      "Pulmonary Artery Smooth Muscle Cells",
+      "Fibroblasts",
+      "Alveolar Type I Pneumocytes",
+      "T Cells",
+      "NK Cells",
+      "Mast Cells",
+      "Ciliated Cells",
+      "B Cells"
+     ],
+     "objective": 0.5976,
+     "action": "increase",
+     "reason": "While coherence is decent, there are still several cell types split across multiple clusters, and increasing the resolution may further refine these separations."
+    },
+    {
+     "step": 4,
+     "resolution": 0.4,
+     "n_clusters": 29,
+     "coherence": 0.8348,
+     "split_excess": 12,
+     "mixed": 1,
+     "found": [
+      "Pulmonary Endothelial Cells",
+      "Macrophages",
+      "Basal Cells",
+      "Alveolar Type II Pneumocytes",
+      "Ciliated Cells",
+      "Fibroblasts",
+      "Alveolar Type I Pneumocytes",
+      "T Cells",
+      "NK Cells",
+      "Mast Cells",
+      "Pulmonary Artery Smooth Muscle Cells",
+      "B Cells",
+      "Dendritic Cells"
+     ],
+     "objective": 0.6279,
+     "action": "increase",
+     "reason": "While the current clustering has good coherence, several key cell types are split across multiple clusters, and increasing the resolution may help refine these separations."
+    },
+    {
+     "step": 5,
+     "resolution": 0.6,
+     "n_clusters": 31,
+     "coherence": 0.7805,
+     "split_excess": 13,
+     "mixed": 4,
+     "found": [
+      "Pulmonary Endothelial Cells",
+      "Macrophages",
+      "Dendritic Cells",
+      "Basal Cells",
+      "Alveolar Type II Pneumocytes",
+      "Club Cells",
+      "Fibroblasts",
+      "Alveolar Type I Pneumocytes",
+      "T Cells",
+      "NK Cells",
+      "Mast Cells",
+      "Pulmonary Artery Smooth Muscle Cells",
+      "Ciliated Cells",
+      "B Cells"
+     ],
+     "objective": 0.5708,
+     "action": "decrease",
+     "reason": "The coherence is relatively low and the number of mixed and split types is high, but lowering the resolution from 0.6 to 0.5 resulted in a better coherence score and fewer split types, suggesting further decreasing might improve the clustering."
+    },
+    {
+     "step": 6,
+     "resolution": 0.5,
+     "n_clusters": 29,
+     "coherence": 0.8396,
+     "split_excess": 12,
+     "mixed": 1,
+     "found": [
+      "Pulmonary Endothelial Cells",
+      "Macrophages",
+      "Basal Cells",
+      "Alveolar Type II Pneumocytes",
+      "Ciliated Cells",
+      "T Cells",
+      "NK Cells",
+      "Fibroblasts",
+      "Alveolar Type I Pneumocytes",
+      "Mast Cells",
+      "Pulmonary Artery Smooth Muscle Cells",
+      "B Cells",
+      "Dendritic Cells"
+     ],
+     "objective": 0.6327,
+     "action": "decrease",
+     "reason": "The current clustering has good coherence, but a slight decrease in resolution might consolidate some of the split cell types (like Macrophages and Alveolar Type II) without significantly harming the overall cluster quality, as indicated by the objective function and coherence values."
+    }
+   ],
+   "types": [
+    {
+     "name": "Alveolar Type I Pneumocytes",
+     "markers": [
+      "SFTPC",
+      "PDPN",
+      "AGER",
+      "HOPX",
+      "CRYAB"
+     ]
+    },
+    {
+     "name": "Alveolar Type II Pneumocytes",
+     "markers": [
+      "SFTPC",
+      "SCGB3A1",
+      "ABCA3",
+      "NKX2-1",
+      "CDH17"
+     ]
+    },
+    {
+     "name": "Club Cells",
+     "markers": [
+      "SCGB3A1",
+      "PI3",
+      "AGER",
+      "MUC5B"
+     ]
+    },
+    {
+     "name": "Ciliated Cells",
+     "markers": [
+      "FOXJ1",
+      "DNAI1",
+      "CFTR"
+     ]
+    },
+    {
+     "name": "Secretory Cells",
+     "markers": [
+      "SCGB1A1",
+      "MUC5AC",
+      "CLCA1",
+      "TREH",
+      "SPINK4"
+     ]
+    },
+    {
+     "name": "Basal Cells",
+     "markers": [
+      "KRT5",
+      "TP63",
+      "CDH1",
+      "PIK3CA",
+      "MYCN"
+     ]
+    },
+    {
+     "name": "Pulmonary Endothelial Cells",
+     "markers": [
+      "CDH5",
+      "EMCN",
+      "VWF",
+      "ICAM2",
+      "ENG"
+     ]
+    },
+    {
+     "name": "Pulmonary Artery Smooth Muscle Cells",
+     "markers": [
+      "ACTA2",
+      "MYH11",
+      "TAGLN",
+      "CALD1"
+     ]
+    },
+    {
+     "name": "Pulmonary Vein Smooth Muscle Cells",
+     "markers": [
+      "ACTA2",
+      "MYH11",
+      "TAGLN",
+      "CALD1"
+     ]
+    },
+    {
+     "name": "Fibroblasts",
+     "markers": [
+      "COL1A1",
+      "FAP",
+      "ACTA2",
+      "PDGFRB",
+      "LOX"
+     ]
+    },
+    {
+     "name": "Mast Cells",
+     "markers": [
+      "TPSAB1",
+      "KIT",
+      "MS4A2",
+      "CCL2",
+      "HDDC3"
+     ]
+    },
+    {
+     "name": "Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "CXCL12",
+      "CD163",
+      "MNDA"
+     ]
+    },
+    {
+     "name": "Dendritic Cells",
+     "markers": [
+      "CD1A",
+      "HLA-DRB1",
+      "SPIC",
+      "FCER1A"
+     ]
+    },
+    {
+     "name": "T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E",
+      "CD2",
+      "CD4",
+      "CD8A"
+     ]
+    },
+    {
+     "name": "B Cells",
+     "markers": [
+      "CD19",
+      "CD79A",
+      "PAX5",
+      "BLNK",
+      "CD27"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1",
+      "GNLY"
+     ]
+    }
+   ],
+   "mode": "llm"
+  },
+  "CL_rule": {
+   "resolution": 0.1,
+   "start": 0.1,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 15,
+     "coherence": 0.7488,
+     "split_excess": 1,
+     "mixed": 2,
+     "found": [
+      "Pulmonary Endothelial Cells",
+      "Pulmonary Artery Smooth Muscle Cells",
+      "Macrophages",
+      "Alveolar Type II Pneumocytes",
+      "Basal Cells",
+      "Alveolar Type I Pneumocytes",
+      "Fibroblasts",
+      "NK Cells",
+      "Mast Cells",
+      "Ciliated Cells",
+      "B Cells"
+     ],
+     "objective": 0.7155,
+     "action": "accept",
+     "reason": "rule"
+    }
+   ],
+   "types": [
+    {
+     "name": "Alveolar Type I Pneumocytes",
+     "markers": [
+      "SFTPC",
+      "PDPN",
+      "AGER",
+      "HOPX",
+      "CRYAB"
+     ]
+    },
+    {
+     "name": "Alveolar Type II Pneumocytes",
+     "markers": [
+      "SFTPC",
+      "SCGB3A1",
+      "ABCA3",
+      "NKX2-1",
+      "CDH17"
+     ]
+    },
+    {
+     "name": "Club Cells",
+     "markers": [
+      "SCGB3A1",
+      "PI3",
+      "AGER",
+      "MUC5B"
+     ]
+    },
+    {
+     "name": "Ciliated Cells",
+     "markers": [
+      "FOXJ1",
+      "DNAI1",
+      "CFTR"
+     ]
+    },
+    {
+     "name": "Secretory Cells",
+     "markers": [
+      "SCGB1A1",
+      "MUC5AC",
+      "CLCA1",
+      "TREH",
+      "SPINK4"
+     ]
+    },
+    {
+     "name": "Basal Cells",
+     "markers": [
+      "KRT5",
+      "TP63",
+      "CDH1",
+      "PIK3CA",
+      "MYCN"
+     ]
+    },
+    {
+     "name": "Pulmonary Endothelial Cells",
+     "markers": [
+      "CDH5",
+      "EMCN",
+      "VWF",
+      "ICAM2",
+      "ENG"
+     ]
+    },
+    {
+     "name": "Pulmonary Artery Smooth Muscle Cells",
+     "markers": [
+      "ACTA2",
+      "MYH11",
+      "TAGLN",
+      "CALD1"
+     ]
+    },
+    {
+     "name": "Pulmonary Vein Smooth Muscle Cells",
+     "markers": [
+      "ACTA2",
+      "MYH11",
+      "TAGLN",
+      "CALD1"
+     ]
+    },
+    {
+     "name": "Fibroblasts",
+     "markers": [
+      "COL1A1",
+      "FAP",
+      "ACTA2",
+      "PDGFRB",
+      "LOX"
+     ]
+    },
+    {
+     "name": "Mast Cells",
+     "markers": [
+      "TPSAB1",
+      "KIT",
+      "MS4A2",
+      "CCL2",
+      "HDDC3"
+     ]
+    },
+    {
+     "name": "Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "CXCL12",
+      "CD163",
+      "MNDA"
+     ]
+    },
+    {
+     "name": "Dendritic Cells",
+     "markers": [
+      "CD1A",
+      "HLA-DRB1",
+      "SPIC",
+      "FCER1A"
+     ]
+    },
+    {
+     "name": "T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E",
+      "CD2",
+      "CD4",
+      "CD8A"
+     ]
+    },
+    {
+     "name": "B Cells",
+     "markers": [
+      "CD19",
+      "CD79A",
+      "PAX5",
+      "BLNK",
+      "CD27"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1",
+      "GNLY"
+     ]
+    }
+   ],
+   "mode": "rule"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.485949768064513,
+    "per_seed_ari": [
+     0.489043,
+     0.494177,
+     0.487567,
+     0.488718,
+     0.492326,
+     0.482891,
+     0.481513,
+     0.487972,
+     0.479526,
+     0.483489,
+     0.496446,
+     0.489754,
+     0.495007,
+     0.472431,
+     0.499328,
+     0.478404,
+     0.486484,
+     0.485321,
+     0.484123,
+     0.487239,
+     0.481304,
+     0.479091,
+     0.486802,
+     0.480988,
+     0.481051,
+     0.489847,
+     0.4848,
+     0.480593,
+     0.487303,
+     0.484954
+    ]
+   },
+   "C2": {
+    "resolution": 0.1,
+    "mean_ari": 0.6225672889376639,
+    "per_seed_ari": [
+     0.618723,
+     0.625251,
+     0.620784,
+     0.62148,
+     0.621017,
+     0.621442,
+     0.622221,
+     0.620802,
+     0.622229,
+     0.617784,
+     0.615458,
+     0.625041,
+     0.632053,
+     0.619027,
+     0.627485,
+     0.620271,
+     0.619459,
+     0.629204,
+     0.628974,
+     0.620598,
+     0.61923,
+     0.619338,
+     0.620277,
+     0.632339,
+     0.627746,
+     0.62655,
+     0.615681,
+     0.619071,
+     0.619205,
+     0.628278
+    ]
+   },
+   "C1": {
+    "resolution": 0.1,
+    "mean_ari": 0.6225672889376639,
+    "per_seed_ari": [
+     0.618723,
+     0.625251,
+     0.620784,
+     0.62148,
+     0.621017,
+     0.621442,
+     0.622221,
+     0.620802,
+     0.622229,
+     0.617784,
+     0.615458,
+     0.625041,
+     0.632053,
+     0.619027,
+     0.627485,
+     0.620271,
+     0.619459,
+     0.629204,
+     0.628974,
+     0.620598,
+     0.61923,
+     0.619338,
+     0.620277,
+     0.632339,
+     0.627746,
+     0.62655,
+     0.615681,
+     0.619071,
+     0.619205,
+     0.628278
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.1,
+    "mean_ari": 0.6225672889376639,
+    "per_seed_ari": [
+     0.618723,
+     0.625251,
+     0.620784,
+     0.62148,
+     0.621017,
+     0.621442,
+     0.622221,
+     0.620802,
+     0.622229,
+     0.617784,
+     0.615458,
+     0.625041,
+     0.632053,
+     0.619027,
+     0.627485,
+     0.620271,
+     0.619459,
+     0.629204,
+     0.628974,
+     0.620598,
+     0.61923,
+     0.619338,
+     0.620277,
+     0.632339,
+     0.627746,
+     0.62655,
+     0.615681,
+     0.619071,
+     0.619205,
+     0.628278
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.1,
+    "mean_ari": 0.6225672889376639,
+    "per_seed_ari": [
+     0.618723,
+     0.625251,
+     0.620784,
+     0.62148,
+     0.621017,
+     0.621442,
+     0.622221,
+     0.620802,
+     0.622229,
+     0.617784,
+     0.615458,
+     0.625041,
+     0.632053,
+     0.619027,
+     0.627485,
+     0.620271,
+     0.619459,
+     0.629204,
+     0.628974,
+     0.620598,
+     0.61923,
+     0.619338,
+     0.620277,
+     0.632339,
+     0.627746,
+     0.62655,
+     0.615681,
+     0.619071,
+     0.619205,
+     0.628278
+    ]
+   }
+  }
+ },
+ "ts_bone_marrow": {
+  "dataset": "ts_bone_marrow",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 17941,
+   "cells_after_qc": 17683,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/journal_runs/ts_bone_marrow/ts_bone_marrow_20261210T145654Z_3436547f",
+  "CL_llm": {
+   "resolution": 0.1,
+   "start": 0.1,
+   "stop": "revisit",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 10,
+     "coherence": 0.4058,
+     "split_excess": 1,
+     "mixed": 2,
+     "found": [
+      "Erythroid Progenitors",
+      "T Cells",
+      "Granulocyte Progenitors",
+      "Fibroblasts",
+      "Monocytes",
+      "NK Cells",
+      "Plasma Cells",
+      "B Cells"
+     ],
+     "objective": 0.3558,
+     "action": "increase",
+     "reason": "The current clustering has several mixed and split types, and increasing the resolution may help to refine the clusters and better separate the cell types."
+    },
+    {
+     "step": 2,
+     "resolution": 0.2,
+     "n_clusters": 16,
+     "coherence": 0.3866,
+     "split_excess": 2,
+     "mixed": 4,
+     "found": [
+      "Erythroid Progenitors",
+      "Granulocyte Progenitors",
+      "Fibroblasts",
+      "Endothelial Cells",
+      "Macrophages",
+      "HSCs/MPPs",
+      "Monocytes",
+      "NK Cells",
+      "Plasma Cells",
+      "T Cells",
+      "B Cells"
+     ],
+     "objective": 0.3241,
+     "action": "decrease",
+     "reason": "The current clustering has a moderate number of mixed and split types, and increasing the resolution further (to 0.3) significantly worsened coherence, suggesting we should try a lower resolution to consolidate clusters."
+    }
+   ],
+   "types": [
+    {
+     "name": "HSCs/MPPs",
+     "markers": [
+      "CD34",
+      "KIT",
+      "FLT3"
+     ]
+    },
+    {
+     "name": "Lymphoid Progenitors",
+     "markers": [
+      "IL7R",
+      "RAG1",
+      "CD79A",
+      "PAX5",
+      "TCF7"
+     ]
+    },
+    {
+     "name": "Myeloid Progenitors",
+     "markers": [
+      "CEBPA",
+      "GATA1",
+      "CSF1R",
+      "IRF8"
+     ]
+    },
+    {
+     "name": "Erythroid Progenitors",
+     "markers": [
+      "GATA1",
+      "KLF1",
+      "EPOR",
+      "HBA1",
+      "HBB"
+     ]
+    },
+    {
+     "name": "Megakaryocyte Progenitors",
+     "markers": [
+      "PPBP",
+      "GATA1",
+      "PF4"
+     ]
+    },
+    {
+     "name": "Granulocyte Progenitors",
+     "markers": [
+      "CEBPE",
+      "SPI1",
+      "ELANE",
+      "MPO",
+      "CSF1R"
+     ]
+    },
+    {
+     "name": "Monocytes",
+     "markers": [
+      "CD68",
+      "CD14",
+      "LYZ",
+      "CCL2",
+      "CXCR2"
+     ]
+    },
+    {
+     "name": "Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "FCGR1A",
+      "TREM1",
+      "MARCO"
+     ]
+    },
+    {
+     "name": "Dendritic Cells",
+     "markers": [
+      "CD1A",
+      "HLA-DRB1",
+      "IRF8"
+     ]
+    },
+    {
+     "name": "B Cells",
+     "markers": [
+      "CD19",
+      "PAX5",
+      "CD79A",
+      "BLNK",
+      "MS4A1"
+     ]
+    },
+    {
+     "name": "T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E",
+      "CD2",
+      "IL2RA",
+      "ZAP70"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRD1",
+      "GNLY"
+     ]
+    },
+    {
+     "name": "Plasma Cells",
+     "markers": [
+      "PAX5",
+      "MZB1",
+      "IRF4",
+      "XBP1"
+     ]
+    },
+    {
+     "name": "Mast Cells",
+     "markers": [
+      "TPSAB1",
+      "KIT",
+      "MS4A2",
+      "FCER1A",
+      "CCL2"
+     ]
+    },
+    {
+     "name": "Adipocytes",
+     "markers": [
+      "ADIPOQ",
+      "PPARG",
+      "FABP4",
+      "LPL",
+      "SREBF1"
+     ]
+    },
+    {
+     "name": "Endothelial Cells",
+     "markers": [
+      "VEGFA",
+      "VWF",
+      "ENG",
+      "CLDN5"
+     ]
+    },
+    {
+     "name": "Fibroblasts",
+     "markers": [
+      "COL1A1",
+      "COL3A1",
+      "PDGFRB",
+      "ACTA2"
+     ]
+    }
+   ],
+   "mode": "llm"
+  },
+  "CL_rule": {
+   "resolution": 0.1,
+   "start": 0.1,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 10,
+     "coherence": 0.4058,
+     "split_excess": 1,
+     "mixed": 2,
+     "found": [
+      "Erythroid Progenitors",
+      "T Cells",
+      "Granulocyte Progenitors",
+      "Fibroblasts",
+      "Monocytes",
+      "NK Cells",
+      "Plasma Cells",
+      "B Cells"
+     ],
+     "objective": 0.3558,
+     "action": "accept",
+     "reason": "rule"
+    }
+   ],
+   "types": [
+    {
+     "name": "HSCs/MPPs",
+     "markers": [
+      "CD34",
+      "KIT",
+      "FLT3"
+     ]
+    },
+    {
+     "name": "Lymphoid Progenitors",
+     "markers": [
+      "IL7R",
+      "RAG1",
+      "CD79A",
+      "PAX5",
+      "TCF7"
+     ]
+    },
+    {
+     "name": "Myeloid Progenitors",
+     "markers": [
+      "CEBPA",
+      "GATA1",
+      "CSF1R",
+      "IRF8"
+     ]
+    },
+    {
+     "name": "Erythroid Progenitors",
+     "markers": [
+      "GATA1",
+      "KLF1",
+      "EPOR",
+      "HBA1",
+      "HBB"
+     ]
+    },
+    {
+     "name": "Megakaryocyte Progenitors",
+     "markers": [
+      "PPBP",
+      "GATA1",
+      "PF4"
+     ]
+    },
+    {
+     "name": "Granulocyte Progenitors",
+     "markers": [
+      "CEBPE",
+      "SPI1",
+      "ELANE",
+      "MPO",
+      "CSF1R"
+     ]
+    },
+    {
+     "name": "Monocytes",
+     "markers": [
+      "CD68",
+      "CD14",
+      "LYZ",
+      "CCL2",
+      "CXCR2"
+     ]
+    },
+    {
+     "name": "Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "FCGR1A",
+      "TREM1",
+      "MARCO"
+     ]
+    },
+    {
+     "name": "Dendritic Cells",
+     "markers": [
+      "CD1A",
+      "HLA-DRB1",
+      "IRF8"
+     ]
+    },
+    {
+     "name": "B Cells",
+     "markers": [
+      "CD19",
+      "PAX5",
+      "CD79A",
+      "BLNK",
+      "MS4A1"
+     ]
+    },
+    {
+     "name": "T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E",
+      "CD2",
+      "IL2RA",
+      "ZAP70"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRD1",
+      "GNLY"
+     ]
+    },
+    {
+     "name": "Plasma Cells",
+     "markers": [
+      "PAX5",
+      "MZB1",
+      "IRF4",
+      "XBP1"
+     ]
+    },
+    {
+     "name": "Mast Cells",
+     "markers": [
+      "TPSAB1",
+      "KIT",
+      "MS4A2",
+      "FCER1A",
+      "CCL2"
+     ]
+    },
+    {
+     "name": "Adipocytes",
+     "markers": [
+      "ADIPOQ",
+      "PPARG",
+      "FABP4",
+      "LPL",
+      "SREBF1"
+     ]
+    },
+    {
+     "name": "Endothelial Cells",
+     "markers": [
+      "VEGFA",
+      "VWF",
+      "ENG",
+      "CLDN5"
+     ]
+    },
+    {
+     "name": "Fibroblasts",
+     "markers": [
+      "COL1A1",
+      "COL3A1",
+      "PDGFRB",
+      "ACTA2"
+     ]
+    }
+   ],
+   "mode": "rule"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.24677114307226083,
+    "per_seed_ari": [
+     0.242402,
+     0.249903,
+     0.226353,
+     0.252355,
+     0.260419,
+     0.245723,
+     0.247637,
+     0.249736,
+     0.249753,
+     0.249527,
+     0.245741,
+     0.252652,
+     0.254163,
+     0.246922,
+     0.251922,
+     0.247268,
+     0.251295,
+     0.250568,
+     0.24484,
+     0.219778,
+     0.247353,
+     0.250726,
+     0.247644,
+     0.246527,
+     0.247898,
+     0.230154,
+     0.245572,
+     0.255665,
+     0.248652,
+     0.243984
+    ]
+   },
+   "C2": {
+    "resolution": 0.1,
+    "mean_ari": 0.7094208061763918,
+    "per_seed_ari": [
+     0.713644,
+     0.71336,
+     0.707591,
+     0.713243,
+     0.712043,
+     0.713957,
+     0.712239,
+     0.708068,
+     0.71304,
+     0.712729,
+     0.714,
+     0.713085,
+     0.713879,
+     0.714049,
+     0.716273,
+     0.713619,
+     0.707908,
+     0.708224,
+     0.714564,
+     0.715454,
+     0.706919,
+     0.712122,
+     0.711825,
+     0.710212,
+     0.714082,
+     0.624988,
+     0.712076,
+     0.712852,
+     0.712311,
+     0.714269
+    ]
+   },
+   "C1": {
+    "resolution": 0.1,
+    "mean_ari": 0.7094208061763918,
+    "per_seed_ari": [
+     0.713644,
+     0.71336,
+     0.707591,
+     0.713243,
+     0.712043,
+     0.713957,
+     0.712239,
+     0.708068,
+     0.71304,
+     0.712729,
+     0.714,
+     0.713085,
+     0.713879,
+     0.714049,
+     0.716273,
+     0.713619,
+     0.707908,
+     0.708224,
+     0.714564,
+     0.715454,
+     0.706919,
+     0.712122,
+     0.711825,
+     0.710212,
+     0.714082,
+     0.624988,
+     0.712076,
+     0.712852,
+     0.712311,
+     0.714269
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.1,
+    "mean_ari": 0.7094208061763918,
+    "per_seed_ari": [
+     0.713644,
+     0.71336,
+     0.707591,
+     0.713243,
+     0.712043,
+     0.713957,
+     0.712239,
+     0.708068,
+     0.71304,
+     0.712729,
+     0.714,
+     0.713085,
+     0.713879,
+     0.714049,
+     0.716273,
+     0.713619,
+     0.707908,
+     0.708224,
+     0.714564,
+     0.715454,
+     0.706919,
+     0.712122,
+     0.711825,
+     0.710212,
+     0.714082,
+     0.624988,
+     0.712076,
+     0.712852,
+     0.712311,
+     0.714269
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.1,
+    "mean_ari": 0.7094208061763918,
+    "per_seed_ari": [
+     0.713644,
+     0.71336,
+     0.707591,
+     0.713243,
+     0.712043,
+     0.713957,
+     0.712239,
+     0.708068,
+     0.71304,
+     0.712729,
+     0.714,
+     0.713085,
+     0.713879,
+     0.714049,
+     0.716273,
+     0.713619,
+     0.707908,
+     0.708224,
+     0.714564,
+     0.715454,
+     0.706919,
+     0.712122,
+     0.711825,
+     0.710212,
+     0.714082,
+     0.624988,
+     0.712076,
+     0.712852,
+     0.712311,
+     0.714269
+    ]
+   }
+  }
+ },
+ "he_blood": {
+  "dataset": "he_blood",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 1407,
+   "cells_after_qc": 1407,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/heldout_runs/he_blood/he_blood_20261210T155458Z_e783c729",
+  "CL_llm": {
+   "resolution": 0.4,
+   "start": 0.2,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.2,
+     "n_clusters": 7,
+     "coherence": 0.2715,
+     "split_excess": 0,
+     "mixed": 2,
+     "found": [
+      "NK Cells",
+      "Naive CD8+ T Cells",
+      "B Cells",
+      "Classical Monocytes",
+      "Granulocytes"
+     ],
+     "objective": 0.2715,
+     "action": "increase",
+     "reason": "The current clustering has low coherence and several hidden cell types, suggesting increasing the resolution to separate them into distinct clusters."
+    },
+    {
+     "step": 2,
+     "resolution": 0.5,
+     "n_clusters": 8,
+     "coherence": 0.2743,
+     "split_excess": 0,
+     "mixed": 2,
+     "found": [
+      "NK Cells",
+      "Naive CD8+ T Cells",
+      "Classical Monocytes",
+      "B Cells",
+      "Granulocytes"
+     ],
+     "objective": 0.2743,
+     "action": "increase",
+     "reason": "The current clustering has some mixed and hidden types, and increasing the resolution may help to separate these into distinct clusters while avoiding excessive splitting of cell types."
+    },
+    {
+     "step": 3,
+     "resolution": 0.8,
+     "n_clusters": 10,
+     "coherence": 0.2267,
+     "split_excess": 1,
+     "mixed": 3,
+     "found": [
+      "NK Cells",
+      "Eosinophils",
+      "Naive CD8+ T Cells",
+      "Classical Monocytes",
+      "B Cells",
+      "Granulocytes"
+     ],
+     "objective": 0.1767,
+     "action": "decrease",
+     "reason": "The current resolution yields many mixed and split clusters with low coherence, and increasing the resolution further worsens these issues, so decreasing the resolution to consolidate clusters is the best next step."
+    },
+    {
+     "step": 4,
+     "resolution": 0.7,
+     "n_clusters": 8,
+     "coherence": 0.2779,
+     "split_excess": 0,
+     "mixed": 2,
+     "found": [
+      "NK Cells",
+      "Naive CD8+ T Cells",
+      "Classical Monocytes",
+      "B Cells",
+      "Granulocytes"
+     ],
+     "objective": 0.2779,
+     "action": "decrease",
+     "reason": "The higher resolution (0.8) significantly decreased coherence and increased mixed/split clusters, indicating over-splitting, while the current resolution and lower resolution have similar coherence; therefore, decreasing the resolution is the best next step."
+    },
+    {
+     "step": 5,
+     "resolution": 0.4,
+     "n_clusters": 7,
+     "coherence": 0.2765,
+     "split_excess": 0,
+     "mixed": 2,
+     "found": [
+      "NK Cells",
+      "Naive CD8+ T Cells",
+      "Classical Monocytes",
+      "B Cells",
+      "Granulocytes"
+     ],
+     "objective": 0.2765,
+     "action": "accept",
+     "reason": "The objective score has fluctuated and decreased with higher resolutions, and the current coherence is low, suggesting we need fewer, more cohesive clusters. [edge of grid]"
+    }
+   ],
+   "types": [
+    {
+     "name": "CD3+ T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E",
+      "CD3G",
+      "TRAC",
+      "TRBC1"
+     ]
+    },
+    {
+     "name": "CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "IL2RA",
+      "CCR5",
+      "CD28",
+      "CTLA4"
+     ]
+    },
+    {
+     "name": "CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD8B",
+      "PRF1",
+      "GZMA",
+      "GZMB"
+     ]
+    },
+    {
+     "name": "Naive CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "IL7R",
+      "CCR7",
+      "LEF1"
+     ]
+    },
+    {
+     "name": "Memory CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "CD27",
+      "CD28",
+      "ITGA1"
+     ]
+    },
+    {
+     "name": "Naive CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "IL7R",
+      "CCR7",
+      "LEF1"
+     ]
+    },
+    {
+     "name": "Memory CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD27",
+      "CD28",
+      "ITGA1"
+     ]
+    },
+    {
+     "name": "B Cells",
+     "markers": [
+      "CD19",
+      "CD79A",
+      "PAX5",
+      "MS4A1"
+     ]
+    },
+    {
+     "name": "Naive B Cells",
+     "markers": [
+      "CD19",
+      "CD27",
+      "IGHD",
+      "CD24",
+      "BANK1"
+     ]
+    },
+    {
+     "name": "Memory B Cells",
+     "markers": [
+      "CD19",
+      "CD27",
+      "IGHD",
+      "CD24",
+      "BLNK"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1",
+      "GNLY"
+     ]
+    },
+    {
+     "name": "Monocytes",
+     "markers": [
+      "CD14",
+      "CD68",
+      "LYZ",
+      "VCAN",
+      "FCGR3A"
+     ]
+    },
+    {
+     "name": "Classical Monocytes",
+     "markers": [
+      "CD14",
+      "VCAN",
+      "LYZ",
+      "S100A12"
+     ]
+    },
+    {
+     "name": "Non-Classical Monocytes",
+     "markers": [
+      "CD14",
+      "VCAN",
+      "LYZ",
+      "CX3CR1"
+     ]
+    },
+    {
+     "name": "Dendritic Cells",
+     "markers": [
+      "CD1A",
+      "HLA-DRB1",
+      "IRF8",
+      "CCL3"
+     ]
+    },
+    {
+     "name": "pDCs (Plasmacytoid Dendritic Cells)",
+     "markers": [
+      "IRF7",
+      "TLR7",
+      "TCF4"
+     ]
+    },
+    {
+     "name": "Granulocytes",
+     "markers": [
+      "MPO",
+      "ELANE",
+      "S100A8",
+      "FCGR3B"
+     ]
+    },
+    {
+     "name": "Neutrophils",
+     "markers": [
+      "MPO",
+      "ELANE",
+      "S100A8",
+      "FCGR3B"
+     ]
+    },
+    {
+     "name": "Eosinophils",
+     "markers": [
+      "CCL5",
+      "IL5RA"
+     ]
+    }
+   ],
+   "mode": "llm"
+  },
+  "CL_rule": {
+   "resolution": 0.2,
+   "start": 0.2,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.2,
+     "n_clusters": 7,
+     "coherence": 0.2715,
+     "split_excess": 0,
+     "mixed": 2,
+     "found": [
+      "NK Cells",
+      "Naive CD8+ T Cells",
+      "B Cells",
+      "Classical Monocytes",
+      "Granulocytes"
+     ],
+     "objective": 0.2715,
+     "action": "accept",
+     "reason": "rule"
+    }
+   ],
+   "types": [
+    {
+     "name": "CD3+ T Cells",
+     "markers": [
+      "CD3D",
+      "CD3E",
+      "CD3G",
+      "TRAC",
+      "TRBC1"
+     ]
+    },
+    {
+     "name": "CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "IL2RA",
+      "CCR5",
+      "CD28",
+      "CTLA4"
+     ]
+    },
+    {
+     "name": "CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD8B",
+      "PRF1",
+      "GZMA",
+      "GZMB"
+     ]
+    },
+    {
+     "name": "Naive CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "IL7R",
+      "CCR7",
+      "LEF1"
+     ]
+    },
+    {
+     "name": "Memory CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "CD27",
+      "CD28",
+      "ITGA1"
+     ]
+    },
+    {
+     "name": "Naive CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "IL7R",
+      "CCR7",
+      "LEF1"
+     ]
+    },
+    {
+     "name": "Memory CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD27",
+      "CD28",
+      "ITGA1"
+     ]
+    },
+    {
+     "name": "B Cells",
+     "markers": [
+      "CD19",
+      "CD79A",
+      "PAX5",
+      "MS4A1"
+     ]
+    },
+    {
+     "name": "Naive B Cells",
+     "markers": [
+      "CD19",
+      "CD27",
+      "IGHD",
+      "CD24",
+      "BANK1"
+     ]
+    },
+    {
+     "name": "Memory B Cells",
+     "markers": [
+      "CD19",
+      "CD27",
+      "IGHD",
+      "CD24",
+      "BLNK"
+     ]
+    },
+    {
+     "name": "NK Cells",
+     "markers": [
+      "NKG7",
+      "KLRF1",
+      "GNLY"
+     ]
+    },
+    {
+     "name": "Monocytes",
+     "markers": [
+      "CD14",
+      "CD68",
+      "LYZ",
+      "VCAN",
+      "FCGR3A"
+     ]
+    },
+    {
+     "name": "Classical Monocytes",
+     "markers": [
+      "CD14",
+      "VCAN",
+      "LYZ",
+      "S100A12"
+     ]
+    },
+    {
+     "name": "Non-Classical Monocytes",
+     "markers": [
+      "CD14",
+      "VCAN",
+      "LYZ",
+      "CX3CR1"
+     ]
+    },
+    {
+     "name": "Dendritic Cells",
+     "markers": [
+      "CD1A",
+      "HLA-DRB1",
+      "IRF8",
+      "CCL3"
+     ]
+    },
+    {
+     "name": "pDCs (Plasmacytoid Dendritic Cells)",
+     "markers": [
+      "IRF7",
+      "TLR7",
+      "TCF4"
+     ]
+    },
+    {
+     "name": "Granulocytes",
+     "markers": [
+      "MPO",
+      "ELANE",
+      "S100A8",
+      "FCGR3B"
+     ]
+    },
+    {
+     "name": "Neutrophils",
+     "markers": [
+      "MPO",
+      "ELANE",
+      "S100A8",
+      "FCGR3B"
+     ]
+    },
+    {
+     "name": "Eosinophils",
+     "markers": [
+      "CCL5",
+      "IL5RA"
+     ]
+    }
+   ],
+   "mode": "rule"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.4432631784104639,
+    "per_seed_ari": [
+     0.442731,
+     0.443923,
+     0.445639,
+     0.44467,
+     0.445966,
+     0.442689,
+     0.423439,
+     0.443872,
+     0.446797,
+     0.444899,
+     0.441337,
+     0.440827,
+     0.443577,
+     0.444346,
+     0.443911,
+     0.442743,
+     0.442689,
+     0.447256,
+     0.440586,
+     0.444899,
+     0.445488,
+     0.442221,
+     0.442243,
+     0.444784,
+     0.44514,
+     0.442474,
+     0.444327,
+     0.443566,
+     0.446431,
+     0.444426
+    ]
+   },
+   "C2": {
+    "resolution": 0.2,
+    "mean_ari": 0.5481208220052404,
+    "per_seed_ari": [
+     0.548614,
+     0.548614,
+     0.547929,
+     0.547789,
+     0.54846,
+     0.54846,
+     0.547789,
+     0.546537,
+     0.547929,
+     0.547929,
+     0.548614,
+     0.54754,
+     0.54846,
+     0.547929,
+     0.547789,
+     0.547789,
+     0.547929,
+     0.548614,
+     0.547789,
+     0.547929,
+     0.54846,
+     0.548614,
+     0.547929,
+     0.548614,
+     0.547789,
+     0.548614,
+     0.54846,
+     0.547789,
+     0.54846,
+     0.54846
+    ]
+   },
+   "C1": {
+    "resolution": 0.3,
+    "mean_ari": 0.5499187090193934,
+    "per_seed_ari": [
+     0.553225,
+     0.552685,
+     0.546408,
+     0.547929,
+     0.547789,
+     0.553957,
+     0.549192,
+     0.546537,
+     0.554103,
+     0.546537,
+     0.551381,
+     0.553225,
+     0.549192,
+     0.547929,
+     0.547929,
+     0.546408,
+     0.547789,
+     0.547929,
+     0.552548,
+     0.547789,
+     0.553957,
+     0.553376,
+     0.552685,
+     0.548614,
+     0.546408,
+     0.54846,
+     0.54846,
+     0.548614,
+     0.553957,
+     0.552548
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.4,
+    "mean_ari": 0.5445862329698691,
+    "per_seed_ari": [
+     0.551062,
+     0.55119,
+     0.527824,
+     0.547789,
+     0.55119,
+     0.55119,
+     0.529566,
+     0.545631,
+     0.549791,
+     0.526216,
+     0.55119,
+     0.549791,
+     0.526216,
+     0.547018,
+     0.546888,
+     0.525953,
+     0.549791,
+     0.55119,
+     0.527312,
+     0.549672,
+     0.55119,
+     0.55119,
+     0.55119,
+     0.547018,
+     0.526222,
+     0.55119,
+     0.55119,
+     0.55119,
+     0.551062,
+     0.549672
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.2,
+    "mean_ari": 0.5481208220052404,
+    "per_seed_ari": [
+     0.548614,
+     0.548614,
+     0.547929,
+     0.547789,
+     0.54846,
+     0.54846,
+     0.547789,
+     0.546537,
+     0.547929,
+     0.547929,
+     0.548614,
+     0.54754,
+     0.54846,
+     0.547929,
+     0.547789,
+     0.547789,
+     0.547929,
+     0.548614,
+     0.547789,
+     0.547929,
+     0.54846,
+     0.548614,
+     0.547929,
+     0.548614,
+     0.547789,
+     0.548614,
+     0.54846,
+     0.547789,
+     0.54846,
+     0.54846
+    ]
+   }
+  }
+ },
+ "lawlor": {
+  "dataset": "lawlor",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 617,
+   "cells_after_qc": 617,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/heldout_runs/lawlor/lawlor_20261210T155552Z_cb4ac017",
+  "CL_llm": {
+   "resolution": 0.5,
+   "steps": [],
+   "types": [],
+   "stop": "no measurable expected types"
+  },
+  "CL_rule": {
+   "resolution": 0.5,
+   "steps": [],
+   "types": [],
+   "stop": "no measurable expected types"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.7285891119425181,
+    "per_seed_ari": [
+     0.919288,
+     0.71504,
+     0.71504,
+     0.71504,
+     0.7143,
+     0.714857,
+     0.714396,
+     0.715487,
+     0.919288,
+     0.715487,
+     0.714857,
+     0.715487,
+     0.715487,
+     0.715487,
+     0.714451,
+     0.714401,
+     0.714689,
+     0.715487,
+     0.714355,
+     0.714702,
+     0.715487,
+     0.71504,
+     0.714323,
+     0.7143,
+     0.714574,
+     0.714574,
+     0.71504,
+     0.715487,
+     0.716363,
+     0.714857
+    ]
+   },
+   "C2": {
+    "resolution": 0.5,
+    "mean_ari": 0.9082419673720659,
+    "per_seed_ari": [
+     0.913108,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.910133,
+     0.913108,
+     0.869921,
+     0.910133,
+     0.913108,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.869921,
+     0.913108,
+     0.913108,
+     0.90725,
+     0.913359,
+     0.869921,
+     0.90725,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913108
+    ]
+   },
+   "C1": {
+    "resolution": 0.6,
+    "mean_ari": 0.9133418937969012,
+    "per_seed_ari": [
+     0.913108,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913108,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359,
+     0.913359
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.5,
+    "mean_ari": 0.9082419673720659,
+    "per_seed_ari": [
+     0.913108,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.910133,
+     0.913108,
+     0.869921,
+     0.910133,
+     0.913108,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.869921,
+     0.913108,
+     0.913108,
+     0.90725,
+     0.913359,
+     0.869921,
+     0.90725,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913108
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.5,
+    "mean_ari": 0.9082419673720659,
+    "per_seed_ari": [
+     0.913108,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.910133,
+     0.913108,
+     0.869921,
+     0.910133,
+     0.913108,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.869921,
+     0.913108,
+     0.913108,
+     0.90725,
+     0.913359,
+     0.869921,
+     0.90725,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913359,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913108,
+     0.913108
+    ]
+   }
+  }
+ },
+ "segerstolpe": {
+  "dataset": "segerstolpe",
+  "role": "development",
+  "preprocessing": {
+   "cells_in": 2127,
+   "cells_after_qc": 2127,
+   "genes_used": 2000
+  },
+  "run": "benchmarks/heldout_runs/segerstolpe/segerstolpe_20261210T155734Z_add75b84",
+  "CL_llm": {
+   "resolution": 0.2,
+   "start": 0.1,
+   "stop": "revisit",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 7,
+     "coherence": 0.481,
+     "split_excess": 0,
+     "mixed": 1,
+     "found": [
+      "PP Cells",
+      "Beta Cells",
+      "Acinar Cells",
+      "Ductal Cells",
+      "Delta Cells",
+      "Endothelial Cells"
+     ],
+     "objective": 0.481,
+     "action": "increase",
+     "reason": "The current clustering has several hidden types and a mixed cluster, suggesting increasing the resolution to separate these cells into distinct clusters."
+    },
+    {
+     "step": 2,
+     "resolution": 0.2,
+     "n_clusters": 8,
+     "coherence": 0.4814,
+     "split_excess": 0,
+     "mixed": 1,
+     "found": [
+      "PP Cells",
+      "Beta Cells",
+      "Acinar Cells",
+      "Ductal Cells",
+      "Delta Cells",
+      "Endothelial Cells"
+     ],
+     "objective": 0.4814,
+     "action": "increase",
+     "reason": "While the current clustering has minimal mixing and splitting, the coherence is low and several expected cell types are still missing, suggesting a higher resolution could reveal them."
+    },
+    {
+     "step": 3,
+     "resolution": 0.3,
+     "n_clusters": 11,
+     "coherence": 0.4913,
+     "split_excess": 1,
+     "mixed": 1,
+     "found": [
+      "PP Cells",
+      "Beta Cells",
+      "Acinar Cells",
+      "Immune Cells - Macrophages",
+      "Ductal Cells",
+      "Delta Cells",
+      "Endothelial Cells"
+     ],
+     "objective": 0.4458,
+     "action": "increase",
+     "reason": "While coherence is slightly better at 0.2, we need to find a resolution that captures more of the expected cell types, and increasing the resolution from 0.3 might help resolve the split Beta Cells and mixed PP/Alpha cluster."
+    },
+    {
+     "step": 4,
+     "resolution": 0.4,
+     "n_clusters": 13,
+     "coherence": 0.4692,
+     "split_excess": 2,
+     "mixed": 2,
+     "found": [
+      "Alpha Cells",
+      "Epsilon Cells",
+      "Beta Cells",
+      "Acinar Cells",
+      "Ductal Cells",
+      "Delta Cells",
+      "Endothelial Cells",
+      "Immune Cells - Macrophages"
+     ],
+     "objective": 0.3923,
+     "action": "decrease",
+     "reason": "The coherence is not improving with higher resolutions, and we want to reduce the number of split and mixed clusters while still capturing all expected cell types."
+    }
+   ],
+   "types": [
+    {
+     "name": "Alpha Cells",
+     "markers": [
+      "GCG",
+      "ARX",
+      "PPY",
+      "SLC2A2",
+      "TAC1"
+     ]
+    },
+    {
+     "name": "Beta Cells",
+     "markers": [
+      "INS",
+      "PDX1",
+      "SLC2A2",
+      "MAFA"
+     ]
+    },
+    {
+     "name": "PP Cells",
+     "markers": [
+      "PPY",
+      "TAOK1",
+      "SLC2A2",
+      "GPR4",
+      "NEUROG3"
+     ]
+    },
+    {
+     "name": "Delta Cells",
+     "markers": [
+      "SST",
+      "SCG3",
+      "TAC3",
+      "SLC2A2",
+      "NEUROG3"
+     ]
+    },
+    {
+     "name": "Epsilon Cells",
+     "markers": [
+      "GHRL",
+      "SLC2A2",
+      "TAC3",
+      "NEUROG3",
+      "SCG3"
+     ]
+    },
+    {
+     "name": "Ductal Cells",
+     "markers": [
+      "CFTR",
+      "KRT19",
+      "CDH1",
+      "PDGFRB",
+      "SOX9"
+     ]
+    },
+    {
+     "name": "Endothelial Cells",
+     "markers": [
+      "ICAM2",
+      "VWF",
+      "ENG",
+      "CLDN5"
+     ]
+    },
+    {
+     "name": "Acinar Cells",
+     "markers": [
+      "PRSS1",
+      "CELA3A",
+      "CPA1",
+      "AMY2A",
+      "REG1A"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD8B",
+      "GZMA",
+      "PRF1",
+      "CD3D"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "CD3D",
+      "IL2RA",
+      "CCR7",
+      "CTLA4"
+     ]
+    },
+    {
+     "name": "Immune Cells - Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "CD163",
+      "LYZ",
+      "CCL2"
+     ]
+    },
+    {
+     "name": "Immune Cells - Mast Cells",
+     "markers": [
+      "TPSAB1",
+      "KIT",
+      "MS4A2",
+      "FCGR2A",
+      "CCL2"
+     ]
+    }
+   ],
+   "mode": "llm"
+  },
+  "CL_rule": {
+   "resolution": 0.1,
+   "start": 0.1,
+   "stop": "accepted",
+   "steps": [
+    {
+     "step": 1,
+     "resolution": 0.1,
+     "n_clusters": 7,
+     "coherence": 0.481,
+     "split_excess": 0,
+     "mixed": 1,
+     "found": [
+      "PP Cells",
+      "Beta Cells",
+      "Acinar Cells",
+      "Ductal Cells",
+      "Delta Cells",
+      "Endothelial Cells"
+     ],
+     "objective": 0.481,
+     "action": "accept",
+     "reason": "rule"
+    }
+   ],
+   "types": [
+    {
+     "name": "Alpha Cells",
+     "markers": [
+      "GCG",
+      "ARX",
+      "PPY",
+      "SLC2A2",
+      "TAC1"
+     ]
+    },
+    {
+     "name": "Beta Cells",
+     "markers": [
+      "INS",
+      "PDX1",
+      "SLC2A2",
+      "MAFA"
+     ]
+    },
+    {
+     "name": "PP Cells",
+     "markers": [
+      "PPY",
+      "TAOK1",
+      "SLC2A2",
+      "GPR4",
+      "NEUROG3"
+     ]
+    },
+    {
+     "name": "Delta Cells",
+     "markers": [
+      "SST",
+      "SCG3",
+      "TAC3",
+      "SLC2A2",
+      "NEUROG3"
+     ]
+    },
+    {
+     "name": "Epsilon Cells",
+     "markers": [
+      "GHRL",
+      "SLC2A2",
+      "TAC3",
+      "NEUROG3",
+      "SCG3"
+     ]
+    },
+    {
+     "name": "Ductal Cells",
+     "markers": [
+      "CFTR",
+      "KRT19",
+      "CDH1",
+      "PDGFRB",
+      "SOX9"
+     ]
+    },
+    {
+     "name": "Endothelial Cells",
+     "markers": [
+      "ICAM2",
+      "VWF",
+      "ENG",
+      "CLDN5"
+     ]
+    },
+    {
+     "name": "Acinar Cells",
+     "markers": [
+      "PRSS1",
+      "CELA3A",
+      "CPA1",
+      "AMY2A",
+      "REG1A"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD8+ T Cells",
+     "markers": [
+      "CD8A",
+      "CD8B",
+      "GZMA",
+      "PRF1",
+      "CD3D"
+     ]
+    },
+    {
+     "name": "Immune Cells - CD4+ T Cells",
+     "markers": [
+      "CD4",
+      "CD3D",
+      "IL2RA",
+      "CCR7",
+      "CTLA4"
+     ]
+    },
+    {
+     "name": "Immune Cells - Macrophages",
+     "markers": [
+      "CD68",
+      "CSF1R",
+      "CD163",
+      "LYZ",
+      "CCL2"
+     ]
+    },
+    {
+     "name": "Immune Cells - Mast Cells",
+     "markers": [
+      "TPSAB1",
+      "KIT",
+      "MS4A2",
+      "FCGR2A",
+      "CCL2"
+     ]
+    }
+   ],
+   "mode": "rule"
+  },
+  "arms": {
+   "A0": {
+    "resolution": 0.7,
+    "mean_ari": 0.4827760319131489,
+    "per_seed_ari": [
+     0.476068,
+     0.476068,
+     0.473775,
+     0.492689,
+     0.481426,
+     0.475504,
+     0.487392,
+     0.475842,
+     0.475835,
+     0.476068,
+     0.476068,
+     0.476067,
+     0.531284,
+     0.476068,
+     0.481651,
+     0.475842,
+     0.475386,
+     0.478595,
+     0.47539,
+     0.476068,
+     0.475274,
+     0.47512,
+     0.476633,
+     0.475842,
+     0.476068,
+     0.495365,
+     0.54512,
+     0.475842,
+     0.487546,
+     0.487384
+    ]
+   },
+   "C2": {
+    "resolution": 0.1,
+    "mean_ari": 0.9741751325258232,
+    "per_seed_ari": [
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175
+    ]
+   },
+   "C1": {
+    "resolution": 0.1,
+    "mean_ari": 0.9741751325258232,
+    "per_seed_ari": [
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175
+    ]
+   },
+   "CL_llm": {
+    "resolution": 0.2,
+    "mean_ari": 0.7342538814227566,
+    "per_seed_ari": [
+     0.734554,
+     0.736045,
+     0.733535,
+     0.733566,
+     0.733201,
+     0.736045,
+     0.731674,
+     0.733201,
+     0.732218,
+     0.736355,
+     0.733201,
+     0.737516,
+     0.734228,
+     0.736045,
+     0.733535,
+     0.733201,
+     0.736409,
+     0.731095,
+     0.736409,
+     0.734973,
+     0.736355,
+     0.733199,
+     0.734228,
+     0.737821,
+     0.734554,
+     0.733199,
+     0.730949,
+     0.734554,
+     0.733535,
+     0.732218
+    ]
+   },
+   "CL_rule": {
+    "resolution": 0.1,
+    "mean_ari": 0.9741751325258232,
+    "per_seed_ari": [
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175,
+     0.974175
+    ]
+   }
+  }
+ }
+}
