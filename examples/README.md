@@ -11,6 +11,7 @@ Regenerate with `python scripts/build_examples.py`. Files here are not committed
 | `03_pancreas_Segerstolpe2016_islets.h5ad` | 2,127 | pancreas | human | Router skips RAG: evidence is from tumour papers. |
 | `04_bone_marrow_Paul15_MOUSE.h5ad` | 2,730 | bone_marrow | mouse | Router skips RAG: human evidence, mouse data. |
 | `05_lung_TabulaSapiens_3k_subsample.h5ad` | 3,000 | lung | human | Router uses RAG: verified lung evidence agrees on 0.5 (random 3,000-cell subsample). |
+| `06_bone_marrow_TabulaSapiens_3k_subsample.h5ad` | 3,000 | bone_marrow | human | Router skips RAG: the verified bone-marrow papers are disease samples, this donor is healthy (random 3,000-cell subsample). |
 
 ## Papers (Check a paper page)
 
