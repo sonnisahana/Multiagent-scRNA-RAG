@@ -6,6 +6,14 @@ from src.config.settings import settings
 _B = settings.api_base_url
 
 
+def alive() -> bool:
+    """True when the FastAPI backend answers its health check."""
+    try:
+        return requests.get(f"{_B}/health", timeout=3).ok
+    except requests.RequestException:
+        return False
+
+
 def upload(file_bytes: bytes, filename: str) -> dict:
     return requests.post(f"{_B}/api/upload",
                          files={"file": (filename, file_bytes)}, timeout=120).json()

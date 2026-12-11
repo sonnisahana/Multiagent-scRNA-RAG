@@ -55,6 +55,14 @@ if "_goto" in ss:                       # pending automatic move, applied before
     ss.nav = ss.pop("_goto")
 page = st.sidebar.radio("Navigate", PAGES, key="nav", label_visibility="collapsed")
 
+if page != "Home" and not api.alive():
+    st.error(f"The analysis server is not running (nothing answers at {settings.api_base_url}).")
+    st.markdown("Start it in a separate PowerShell window from the project folder, wait for "
+                "*Application startup complete*, then reload this page:")
+    st.code("venv\\Scripts\\python -m uvicorn src.api.main:app --port 8000", language="powershell")
+    st.caption("With Phoenix tracing (Phoenix must be running): put `$env:TRACING=\"1\";` in front. See docs/DEMO.md.")
+    st.stop()
+
 
 def goto(target: str) -> None:
     """Move the user to the next page of the flow."""
