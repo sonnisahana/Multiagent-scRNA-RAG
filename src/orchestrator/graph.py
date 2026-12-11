@@ -10,14 +10,15 @@ from src.agents.verifier_agent import VerifierAgent
 from src.agents.analysis_agent import AnalysisAgent
 from src.agents.annotation_agent import AnnotationAgent
 from src.agents.router_agent import RouterAgent
+from src.agents.literature_agent import LiteratureCheckAgent
 
 _AGENTS = {
     "data": DataAgent(), "router": RouterAgent(), "parameter": ParameterAgent(), "verifier": VerifierAgent(),
-    "analysis": AnalysisAgent(), "annotation": AnnotationAgent(),
+    "analysis": AnalysisAgent(), "literature": LiteratureCheckAgent(), "annotation": AnnotationAgent(),
 }
 # the happy-path order
 _NEXT = {"data": "router", "router": "parameter", "parameter": "verifier", "verifier": "analysis",
-         "analysis": "annotation", "annotation": END}
+         "analysis": "literature", "literature": "annotation", "annotation": END}
 
 
 def _node(name: str):

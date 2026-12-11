@@ -15,6 +15,8 @@ class RunRequest(BaseModel):
     disease: str = ""
     # pre-clustering facts for the router (species, sample, platform); never labels
     dataset_context: dict[str, Any] = {}
+    # set only when the user re-runs at a chosen resolution; otherwise the data choose it
+    resolution: float | None = None
 
 
 class RunResponse(BaseModel):
@@ -62,6 +64,8 @@ class ResultsResponse(BaseModel):
     config: dict[str, Any] = {}
     router: dict[str, Any] | None = None
     parameter_decisions: list[dict[str, Any]] = []
+    resolution_choice: dict[str, Any] | None = None
+    literature_check: dict[str, Any] | None = None
     umap: dict[str, Any] | None = None
 
 

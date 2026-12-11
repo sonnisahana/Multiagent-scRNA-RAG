@@ -46,9 +46,11 @@ def submit_review(job_id: str, cluster_id: str, approved: bool, override: str | 
 def report_url(job_id: str, fmt: str) -> str:
     return f"{_B}/api/report/{job_id}?fmt={fmt}"
 
-def run_with_context(file_id: str, tissue: str, disease: str, context: dict) -> dict:
+def run_with_context(file_id: str, tissue: str, disease: str, context: dict,
+                     resolution: float | None = None) -> dict:
     return requests.post(f"{_B}/api/run", json={"file_id": file_id, "tissue": tissue, "disease": disease,
-                                                "dataset_context": context}, timeout=30).json()
+                                                "dataset_context": context, "resolution": resolution},
+                         timeout=30).json()
 
 
 def examples() -> dict:

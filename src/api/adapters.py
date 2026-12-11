@@ -48,5 +48,8 @@ def state_to_results(final: dict) -> dict:
             "router": next((e["detail"] for e in final.get("log", []) if e.get("action") == "routed"), None),
             "parameter_decisions": [e["detail"] for e in final.get("log", [])
                                     if e.get("agent") == "verifier" and e.get("action") == "parameter_finalized"],
+            "resolution_choice": next((e["detail"] for e in final.get("log", [])
+                                       if e.get("action") == "resolution_selected"), None),
+            "literature_check": final.get("literature_check"),
             "umap": _umap(final["adata"]) if final.get("adata") is not None else None,
             "error": final.get("error")}

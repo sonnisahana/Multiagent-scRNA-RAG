@@ -11,15 +11,18 @@ class JobManager:
     def __init__(self) -> None:
         self._procs: dict[str, Process] = {}
 
-    def submit(self, file_path: str, tissue: str, disease: str, dataset_context: dict | None = None) -> str:
+    def submit(self, file_path: str, tissue: str, disease: str, dataset_context: dict | None = None,
+               resolution: float | None = None) -> str:
         job_id = uuid.uuid4().hex[:12]
         run_dir = str(Path(settings.runs_dir) / job_id)
         Path(run_dir).mkdir(parents=True, exist_ok=True)
         (Path(run_dir) / "status.json").write_text(json.dumps(
             {"status": "queued", "progress": 0, "message": "Queued", "error": None}))
         (Path(run_dir) / "meta.json").write_text(json.dumps(
-            {"tissue": tissue, "disease": disease, "file": file_path, "dataset_context": dataset_context or {}}))
-        p = Process(target=execute_job, args=(job_id, file_path, tissue, disease, run_dir, dataset_context or {}),
+            {"tissue": tissue, "disease": disease, "file": file_path, "dataset_context": dataset_context or {},
+             "user_resolution": resolution}))
+        p = Process(target=execute_job, args=(job_id, file_path, tissue, disease, run_dir, dataset_context or {},
+                                              resolution),
                     daemon=True)
         p.start()
         self._procs[job_id] = p

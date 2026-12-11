@@ -13,7 +13,10 @@ class AnalysisAgent(BaseAgent):
             return state
         state.adata = run_analysis(state.adata, state.config)
         n = state.adata.obs["leiden"].nunique()
-        state.log_event(self.agent_id, "analysed", {"clusters": n})
+        sel = state.adata.uns.get("resolution_selection")
+        if sel:
+            state.log_event(self.agent_id, "resolution_selected", dict(sel))
+        state.log_event(self.agent_id, "analysed", {"clusters": n, "resolution": state.config.resolution})
         return state
 
     def validate(self, state: PipelineState) -> bool:

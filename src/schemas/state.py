@@ -77,6 +77,7 @@ class PipelineState:
     # pre-clustering facts for the router (species, sample, platform...); never labels
     dataset_context: dict = field(default_factory=dict)
     use_rag: bool | None = None              # set by RouterAgent; None = router not run
+    literature_check: dict | None = None     # set by LiteratureCheckAgent (literature vs chosen value)
     claims: list[Claim] = field(default_factory=list)
     annotations: list[Annotation] = field(default_factory=list)
     log: list[dict] = field(default_factory=list)

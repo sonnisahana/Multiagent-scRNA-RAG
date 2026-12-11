@@ -11,7 +11,7 @@ def _write_status(run_dir: str, status: str, progress: int, message: str, error:
 
 
 def execute_job(job_id: str, file_path: str, tissue: str, disease: str, run_dir: str,
-                dataset_context: dict | None = None) -> None:
+                dataset_context: dict | None = None, user_resolution: float | None = None) -> None:
     """Top-level, picklable target for multiprocessing. Runs the full pipeline
     (clean process => rpy2/SingleR works) and writes all outputs to run_dir."""
     from src.config.logging_config import setup_logging
@@ -19,9 +19,13 @@ def execute_job(job_id: str, file_path: str, tissue: str, disease: str, run_dir:
     from src.observability.tracing import init_tracing
     init_tracing()                                       # no-op unless TRACING=1
     try:
-        _write_status(run_dir, "running", 15, "Running multi-agent pipeline")
+        _write_status(run_dir, "running", 15, "Router, QC, PCA, then choosing the resolution from the data "
+                                              "(stability over 20 subsamples, about 2 minutes for 3,000 cells) "
+                                              "and checking it against the literature")
         from src.orchestrator.run_pipeline import run_pipeline
-        final = run_pipeline(file_path, tissue=tissue, disease=disease, dataset_context=dataset_context or {})
+        from src.config.settings import settings
+        final = run_pipeline(file_path, tissue=tissue, disease=disease, dataset_context=dataset_context or {},
+                             resolution_mode=settings.app_resolution_mode, user_resolution=user_resolution)
         if final.get("error"):
             _write_status(run_dir, "failed", 100, "Pipeline error", error=final["error"])
             return

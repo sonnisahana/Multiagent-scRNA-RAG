@@ -42,7 +42,9 @@ async def run(req: RunRequest) -> RunResponse:
     fpath = Path(settings.upload_dir) / req.file_id
     if not fpath.exists():
         raise HTTPException(404, "file_id not found; upload first")
-    job_id = job_manager.submit(str(fpath), req.tissue, req.disease, req.dataset_context)
+    if req.resolution is not None and not 0.01 <= req.resolution <= 5:
+        raise HTTPException(400, "resolution must be between 0.01 and 5")
+    job_id = job_manager.submit(str(fpath), req.tissue, req.disease, req.dataset_context, req.resolution)
     return RunResponse(job_id=job_id)
 
 
@@ -69,7 +71,8 @@ async def results(job_id: str) -> ResultsResponse:
                            claims=[ClaimOut(**c) for c in d["claims"]],
                            review_queue=d["review_queue"], config=d.get("config", {}),
                            router=d.get("router"), parameter_decisions=d.get("parameter_decisions", []),
-                           umap=d.get("umap"))
+                           resolution_choice=d.get("resolution_choice"),
+                           literature_check=d.get("literature_check"), umap=d.get("umap"))
 
 
 @app.get("/api/review/{job_id}", response_model=list[AnnotationOut])

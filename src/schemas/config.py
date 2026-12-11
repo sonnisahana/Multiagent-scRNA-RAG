@@ -16,6 +16,9 @@ class PipelineConfig(BaseModel):
     n_pcs: int = 50
     # clustering
     resolution: float = 0.7
+    # "fixed": cluster at `resolution`; "stability": choose it from the data (src/pipeline/stability.py)
+    resolution_mode: str = "fixed"          # or "user": cluster at user_resolution (re-run from the app)
+    user_resolution: float | None = None
     # markers
     n_top_markers: int = 10
     # batch correction (set by the Data Router)

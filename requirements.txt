@@ -12,3 +12,5 @@ reportlab>=5.0
 arize-phoenix-otel>=0.17
 openinference-instrumentation-openai>=0.1.79
 # Phoenix server itself: separate env (pip install arize-phoenix), see docs/OBSERVABILITY.md
+biopython>=1.85
+lxml>=5.0

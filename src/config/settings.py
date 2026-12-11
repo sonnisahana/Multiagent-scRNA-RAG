@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     # Router (arm A3): decides before clustering whether literature evidence applies
     router_model: str = "gemma3:27b"
     router_cache: str = "data/kb/router_cache.jsonl"
+    # App: the data choose the resolution; the literature (incl. a live PMC search) checks it
+    app_resolution_mode: str = "stability"
+    live_literature_search: bool = True
 
     # Observability (Arize Phoenix); off by default, enable with TRACING=1
     tracing: bool = False

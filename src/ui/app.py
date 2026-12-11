@@ -110,12 +110,70 @@ def results() -> dict:
     return ss.results_cache
 
 
+def resolution_panel(d: dict) -> None:
+    """How the resolution was chosen: stability curve, published values, alternatives with re-run."""
+    rc, lc = d.get("resolution_choice") or {}, d.get("literature_check") or {}
+    st.markdown("#### How the resolution was chosen")
+    if rc.get("method") == "chosen by user":
+        st.info(f"You chose resolution {rc['resolution']:g} (the data-driven choice is in the earlier run).")
+    if not rc.get("grid_scores"):
+        if lc.get("message"):
+            st.caption(lc["message"])
+        return
+    import plotly.graph_objects as go
+    xs = sorted(float(k) for k in rc["grid_scores"])
+    ys = [rc["grid_scores"][str(x)] if str(x) in rc["grid_scores"] else rc["grid_scores"][x] for x in xs]
+    fig = go.Figure(go.Scatter(x=xs, y=ys, mode="lines+markers", name="stability", line={"width": 2},
+                               marker={"size": 8}, hovertemplate="resolution %{x:g}<br>stability %{y:.3f}<extra></extra>"))
+    fig.add_vline(x=rc["resolution"], line_dash="dot", annotation_text=f"chosen {rc['resolution']:g}")
+    src = lc.get("sources") or {}
+    lit = ([("verified", v["value"], v.get("title")) for v in src.get("verified", [])]
+           + [("indexed", v["value"], v.get("title")) for v in src.get("indexed", [])]
+           + [("live (unverified)", f["value"], f.get("title")) for f in (src.get("live") or {}).get("findings", [])])
+    y0 = min(ys) - 0.03
+    for i, name in enumerate(["verified", "indexed", "live (unverified)"]):
+        pts = [(v, t) for s, v, t in lit if s == name]
+        if pts:
+            fig.add_trace(go.Scatter(x=[min(max(v, 0.1), 2.0) for v, _ in pts], y=[y0 - 0.02 * i] * len(pts),
+                                     mode="markers", name=f"published: {name}", marker={"symbol": "line-ns-open", "size": 14},
+                                     text=[(t or "")[:80] for _, t in pts],
+                                     hovertemplate="published %{x:g}<br>%{text}<extra></extra>"))
+    fig.update_layout(height=320, margin={"l": 10, "r": 10, "t": 10, "b": 10}, plot_bgcolor="white",
+                      xaxis={"title": "Leiden resolution", "showgrid": False},
+                      yaxis={"title": "stability (mean ARI across subsamples)", "gridcolor": "#eee"},
+                      legend={"orientation": "h", "y": -0.25})
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption(f"Leiden on {rc.get('subsamples', 20)} random {int(100 * rc.get('fraction', 0.8))}% subsamples at each value; "
+               f"the most reproducible partition is chosen ({rc.get('cells_used', '?')} cells, {rc.get('seconds', '?')} s). "
+               "Ticks below the curve are values reported in papers (out-of-grid values drawn at the ends).")
+    if lc.get("message"):
+        st.markdown(f'<div class="verdict {"v-ok" if lc.get("verdict") == "within_published_range" else "v-warn"}">'
+                    f'<b>Literature check</b><br>{lc["message"]}</div>', unsafe_allow_html=True)
+    alts = rc.get("alternatives") or []
+    if len(alts) > 1:
+        st.markdown("##### Other stable choices")
+        st.caption("Coarser partitions are always a little more stable, so a nearly-as-stable finer peak is a "
+                   "reasonable alternative, e.g. to separate more cell types. Re-running keeps everything else the same.")
+        cols = st.columns(len(alts))
+        for col, a in zip(cols, alts):
+            col.metric(f"resolution {a['resolution']:g}" + (" (chosen)" if a["chosen"] else ""),
+                       f"{a['n_clusters']} clusters", f"stability {a['stability']:.3f}", delta_color="off")
+            if not a["chosen"] and ss.get("run_args") and col.button(f"Re-run at {a['resolution']:g}",
+                                                                      key=f"rerun_{a['resolution']}"):
+                ra = ss.run_args
+                j = api.run_with_context(ra["file_id"], ra["tissue"], ra["disease"], ra["context"], a["resolution"])
+                ss.job_id = j["job_id"]
+                ss.pop("results_cache", None)
+                goto("Progress")
+
+
 # ------------------------------------------------------------------ Home
 if page == "Home":
     st.markdown(f"""<div class="hero"><h1>🧬 {settings.app_name}</h1>
-<p>Clusters and annotates single-cell RNA-seq data. A literature-retrieval agent proposes parameters,
-a verifier checks every cited value against the source paper, and a router decides whether the
-literature applies to <i>your</i> dataset at all.</p></div>""", unsafe_allow_html=True)
+<p>Clusters and annotates single-cell RNA-seq data. <b>The data choose the clustering resolution</b>
+(the most stable partition across subsamples); <b>the literature checks it</b>: verified papers, the
+indexed corpus and a live PubMed Central search show what other studies used, and a verifier and a
+router decide which of those papers apply to <i>your</i> dataset.</p></div>""", unsafe_allow_html=True)
     c1, c2, c3 = st.columns(3)
     c1.markdown('<div class="card"><h4>1 · Analyse data</h4><div class="muted">Pick an example or upload a .h5ad. '
                 'Describe the sample so the router can judge whether published settings apply.</div></div>',
@@ -128,16 +186,19 @@ literature applies to <i>your</i> dataset at all.</p></div>""", unsafe_allow_htm
                 unsafe_allow_html=True)
     st.markdown("#### How a run works")
     st.markdown("".join(f'<span class="step done">{x}</span> →' for x in
-                        ["Load data", "Router", "Retrieve papers", "Extract values (gemma3:27b)", "Verify evidence",
-                         "Cluster (Leiden)", "Annotate (SingleR + markers)"])[:-1], unsafe_allow_html=True)
+                        ["Load data", "Router", "QC & PCA", "Choose resolution (stability)", "Cluster (Leiden)",
+                         "Literature check (verified + indexed + live PubMed)", "Annotate (SingleR + markers)"])[:-1],
+                unsafe_allow_html=True)
     dag = ROOT / "docs/agent_dag.png"
     if dag.exists():
         with st.expander("Agent graph"):
             st.image(str(dag))
     st.markdown("#### What the evaluation showed")
-    st.markdown("- Copying a resolution straight from a paper **lowered** clustering ARI by up to 0.20 on 3 of 10 datasets.\n"
-                "- With verification and the router, the literature never did more than ±0.02 of harm.\n"
-                "- The verifier rejected **38/38** defective claims and accepted **15/15** correct ones.")
+    st.markdown("- Choosing the resolution by stability beat the default 0.7 on **12 of 14** datasets (mean +0.21 ARI).\n"
+                "- Copying a resolution straight from a paper **lowered** clustering ARI by up to 0.20; published values "
+                "for the same tissue range from 0.01 to 3.0, and only about 1 in 7 lands near the best one.\n"
+                "- So the literature is used to **check**, not to set: the verifier rejected **38/38** defective claims "
+                "and accepted **15/15** correct ones.")
     st.divider()
     b1, b2 = st.columns(2)
     if b1.button("🚀 Analyse a dataset →", type="primary", use_container_width=True):
@@ -158,7 +219,7 @@ elif page == "Analyse data":
             st.dataframe(pd.DataFrame(ex["datasets"])[["file", "cells", "tissue", "species", "note"]],
                          hide_index=True, use_container_width=True)
             names = [d["file"] for d in ex["datasets"]]
-            pick = st.selectbox("Example dataset", names)
+            pick = st.selectbox("Example dataset", names, key="example_pick")
             chosen = next(d for d in ex["datasets"] if d["file"] == pick)
     with tab_up:
         upload = st.file_uploader("Data file", type=["h5", "h5ad", "loom"], help="10x .h5, Scanpy .h5ad or .loom (raw counts)")
@@ -180,6 +241,8 @@ elif page == "Analyse data":
         ctx = {"species": species, "sample": sample}
         j = api.run_with_context(ss.file_id, tissue, disease, ctx)
         ss.job_id, ss.context = j["job_id"], {"tissue": tissue, **ctx}
+        ss.run_args = {"file_id": ss.file_id, "tissue": tissue, "disease": disease, "context": ctx,
+                       "name": chosen["file"] if (chosen and not use_upload) else upload.name}
         ss.pop("results_cache", None)
         goto("Progress")
 
@@ -192,7 +255,7 @@ elif page == "Progress":
         st.stop()
     s = api.status(ss.job_id)
     st.progress(s["progress"] / 100.0, text=f"{s['status']} · {s['message']}")
-    stages = ["Load", "Router", "Parameters", "Verify", "Cluster", "Annotate", "Report"]
+    stages = ["Load", "Router", "QC & PCA", "Choose resolution", "Cluster", "Literature check", "Annotate", "Report"]
     done_n = int(s["progress"] / 100 * len(stages))
     st.markdown("".join(f'<span class="step {"done" if i < done_n else ""}">{x}</span>' for i, x in enumerate(stages)),
                 unsafe_allow_html=True)
@@ -223,7 +286,10 @@ elif page == "Results":
     c1.metric("Clusters", d["n_clusters"])
     c2.metric("HIGH confidence", sum(a["confidence"] == "HIGH" for a in anns))
     c3.metric("Needs review", len(d["review_queue"]))
-    c4.metric("Resolution used", d.get("config", {}).get("resolution", "–"))
+    rc = d.get("resolution_choice") or {}
+    c4.metric("Resolution", d.get("config", {}).get("resolution", "–"),
+              help="Chosen from the data (stability selector)" if rc.get("method") == "stability selector"
+              else (rc.get("method") or "fixed value"))
     um = d.get("umap")
     if um:
         import plotly.express as px
@@ -250,7 +316,8 @@ elif page == "Results":
              "Votes": ", ".join(f"{k}: {v}" for k, v in a.get("method_votes", {}).items() if v),
              "Top markers": ", ".join(a["marker_genes"][:6])} for a in anns]
     st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
-    next_button("Evidence & decisions", "Next: how the parameters were chosen →")
+    resolution_panel(d)
+    next_button("Evidence & decisions", "Next: what the literature says →")
 
 # ------------------------------------------------------------------ Evidence
 elif page == "Evidence & decisions":
@@ -261,12 +328,39 @@ elif page == "Evidence & decisions":
     r = d.get("router")
     if r:
         use = r["use_rag"]
-        cls, head = ("v-ok", "Router: literature used") if use else ("v-warn", "Router: literature skipped, defaults kept")
+        cls, head = (("v-ok", "Router: the verified papers apply to this dataset") if use else
+                     ("v-warn", "Router: the verified papers do not fit this dataset (they are still shown as a check)"))
         facts = r.get("facts", {})
         vals = ", ".join(f"{v:g}" for v in facts.get("values", []))
         st.markdown(f'<div class="verdict {cls}"><b>{head}</b><br>{r["reason"]}<br>'
                     f'<span class="muted">Decided by {r["decided_by"]} · {facts.get("n_papers", 0)} verified papers for this '
                     f'tissue{f" (reported values {vals})" if vals else ""}</span></div>', unsafe_allow_html=True)
+    lc = d.get("literature_check") or {}
+    if lc:
+        st.markdown("#### What the literature says")
+        if lc.get("message"):
+            st.markdown(f'<div class="verdict {"v-ok" if lc.get("verdict") == "within_published_range" else "v-warn"}">'
+                        f'{lc["message"]}</div>', unsafe_allow_html=True)
+        src = lc.get("sources") or {}
+        rows = ([{"Source": "verified (reviewed)", "Value": v["value"], "Paper": v.get("pmid"), "Year": v.get("year"),
+                  "Title": (v.get("title") or "")[:90]} for v in src.get("verified", [])]
+                + [{"Source": "indexed corpus", "Value": v["value"], "Paper": v.get("pmcid"), "Year": v.get("year"),
+                    "Title": (v.get("title") or "")[:90]} for v in src.get("indexed", [])]
+                + [{"Source": "live PubMed (unverified)", "Value": f["value"], "Paper": f.get("pmcid"), "Year": f.get("year"),
+                    "Title": (f.get("title") or "")[:90]} for f in (src.get("live") or {}).get("findings", [])])
+        if rows:
+            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        live = src.get("live") or {}
+        st.caption(f"Live search: {live.get('status', 'off')}"
+                   + (f" · {live.get('papers_read', 0)} newest open-access papers read on {live.get('searched_on')}"
+                      if live.get("status") == "ok" else f" · {live.get('note', '')}")
+                   + ". Published values are shown for comparison only; none of them sets the resolution.")
+        quotes = [v for v in src.get("indexed", []) if v.get("sentence")] + list(live.get("findings", []))
+        if quotes:
+            with st.expander("Quoted sentences"):
+                for q in quotes:
+                    st.markdown(f'<div class="quote"><b>{q.get("pmcid")}</b> · {q["value"]:g}<br>{q["sentence"]}</div>',
+                                unsafe_allow_html=True)
     cfg = d.get("config", {})
     from src.schemas.config import PipelineConfig
     base = PipelineConfig().model_dump()
@@ -302,7 +396,8 @@ elif page == "Evidence & decisions":
                     st.markdown(f'<div class="quote"><b>{c.get("pmcid") or c.get("pmid")}</b> · {c["parameter"]} = {c["value"]}'
                                 f'<br>{c["snippet"]}</div>', unsafe_allow_html=True)
     elif r and not r["use_rag"]:
-        st.info("No literature claims: the router skipped retrieval for this dataset.")
+        st.caption("The verified papers did not fit this dataset, so no verified value was proposed; "
+                   "the resolution was chosen from the data and the papers above serve as a check.")
     if d.get("review_queue"):
         next_button("Review", f"Next: review {len(d['review_queue'])} low-confidence clusters →")
     else:

@@ -29,6 +29,16 @@ def run_analysis(adata: AnnData, cfg: PipelineConfig) -> AnnData:
         use_rep = "X_pca_harmony"
     adata = build_neighbors(adata, cfg.n_pcs, use_rep, cfg.random_state)
 
+    if cfg.resolution_mode == "stability":
+        from src.pipeline.stability import select_resolution
+        sel = select_resolution(adata)
+        sel["replaced"] = cfg.resolution                 # value proposed before (literature or default)
+        cfg.resolution = sel["resolution"]
+        adata.uns["resolution_selection"] = sel
+    elif cfg.resolution_mode == "user" and cfg.user_resolution is not None:
+        adata.uns["resolution_selection"] = {"resolution": float(cfg.user_resolution), "method": "chosen by user",
+                                             "replaced": cfg.resolution}
+        cfg.resolution = float(cfg.user_resolution)
     adata = run_leiden(adata, cfg.resolution, cfg.random_state)
     adata = run_umap(adata, cfg.random_state)
     adata = rank_markers(adata)

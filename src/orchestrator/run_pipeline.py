@@ -6,9 +6,15 @@ from src.orchestrator.graph import build_graph
 
 
 def run_pipeline(input_path: str, tissue: str = "general", disease: str = "",
-                 dataset_context: dict | None = None) -> PipelineState:
+                 dataset_context: dict | None = None, resolution_mode: str = "fixed",
+                 user_resolution: float | None = None) -> PipelineState:
+    """resolution_mode "stability": the data choose the Leiden resolution (the app's setting);
+    "fixed": cluster at the configured/verified value (benchmarks, tests)."""
+    from src.schemas.config import PipelineConfig
     graph = build_graph()
     initial = PipelineState(input_path=input_path, tissue=tissue, disease=disease,
+                            config=PipelineConfig(resolution_mode="user" if user_resolution is not None else resolution_mode,
+                                                  user_resolution=user_resolution),
                             dataset_context=dict(dataset_context or {}))
     final = graph.invoke(initial)
 
