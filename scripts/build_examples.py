@@ -29,8 +29,12 @@ DATASETS = [
     ("05_lung_TabulaSapiens_3k_subsample.h5ad", "data/raw/tabula_sapiens/ts_lung_10x.h5ad", "cell_type",
      "lung", "human", "whole lung tissue from deceased organ donors (Tabula Sapiens)",
      "Router uses RAG: verified lung evidence agrees on 0.5 (random 3,000-cell subsample)."),
+    ("06_bone_marrow_TabulaSapiens_3k_subsample.h5ad", "data/raw/tabula_sapiens/ts_bone_marrow_10x.h5ad", "cell_type",
+     "bone_marrow", "human", "bone marrow from deceased organ donors (Tabula Sapiens)",
+     "Router skips RAG: the verified bone-marrow papers are disease samples, this donor is healthy (random 3,000-cell subsample)."),
 ]
-SUBSAMPLE = {"05_lung_TabulaSapiens_3k_subsample.h5ad": 3000}
+# Demo scope: only the four tissues covered by the verified evidence (PBMC, pancreas, bone marrow, lung).
+SUBSAMPLE = {"05_lung_TabulaSapiens_3k_subsample.h5ad": 3000, "06_bone_marrow_TabulaSapiens_3k_subsample.h5ad": 3000}
 
 PAPERS = [
     ("VERIFIED_PBMC_gout_PMC13325085.pdf", "PMC13325085",
