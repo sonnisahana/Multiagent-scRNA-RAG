@@ -23,8 +23,9 @@ PREFILTER = ROOT / "benchmarks/evidence_review/llm_prefilter.v2.csv"
 CORPUS = ROOT / "data/kb/corpus_clean.v3.jsonl"
 SPLIT = re.compile(r"(?<=[.;])\s+(?=[A-Z(])")
 RELEVANT = re.compile(r"principal component|\bPCs?\b|\bdims?\b|dimension|\bmice\b|\bmouse\b|murine|human|patient|donor|"
-                      r"subset|sub-?cluster|re-?cluster|leiden|louvain|algorithm|harmony|integrat|organoid|xenograft|"
-                      r"spatial|Xenium|Visium|cell line|iPSC", re.I)
+                      r"subset|sub-?cluster|re-?cluster|harmony|integrat|organoid|xenograft|"
+                      r"spatial|Xenium|Visium|cell line|iPSC|PBMC|peripheral blood|bone marrow|islet|tumou?r|biops", re.I)
+MAX_LINES, MAX_CHARS = 9, 260
 
 
 def order(tissue: str) -> list[str]:
@@ -57,14 +58,15 @@ def main() -> None:
     for i, pmcid in enumerate(seq[start:start + count], start):
         p = corpus[pmcid]
         print(f"\n=== #{i} {pmcid} ({p['year']}) {p['title']}")
-        print("ABS:", p["abstract"][:350].replace("\n", " "))
+        print("ABS:", p["abstract"][:220].replace("\n", " "))
         for r in rows[pmcid]:
-            print(f"  CAND {r['candidate_id']} [{r['section'][:40]}] {r['passage'][:400]}")
-        seen = {r["passage"] for r in rows[pmcid]}
+            print(f"  CAND {r['candidate_id']} [{r['section'][:30]}] {r['passage'][:300]}")
+        seen, shown = {r["passage"] for r in rows[pmcid]}, 0
         for sec in p["methods"]:
             for s in SPLIT.split(sec["text"]):
-                if s not in seen and RELEVANT.search(s) and len(s) < 450:
-                    print(f"  ·[{sec['section'][:25]}] {s}")
+                if shown < MAX_LINES and s not in seen and RELEVANT.search(s) and len(s) < 600:
+                    print(f"  · {s[:MAX_CHARS]}")
+                    shown += 1
 
 
 if __name__ == "__main__":
